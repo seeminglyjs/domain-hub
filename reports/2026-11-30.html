@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 날짜별 읽을거리. 맨 위 핵심 3건, 그다음 개념 풀이 한 편(긴 글), 그 아래 도메인 · 기술 소식 해설 */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --fg: #1c1b19;
+  --muted: #615f59;
+  --line: #e4e1da;
+  --accent: #2f5fb3;
+  --domain: #0f7c74;
+  --tech: #5a4bc2;
+  --warn-bg: #fff3d6;
+  --warn-fg: #7a5600;
+  --chip-bg: #efede8;
+  --code-bg: #f1efe9;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+    --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+    --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+  --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+  --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 var(--font-body); padding: 0 16px; word-break: keep-all; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.range { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px/1.5 var(--font-mono); color: var(--muted); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tally a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); text-decoration: none; font-size: 13px; }
+.tally a:hover { border-color: var(--muted); }
+.tally b { font: 500 13px var(--font-mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+
+/* 핵심 */
+.highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hl { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.hl .rank { grid-row: span 3; font: 500 26px/1 var(--font-mono); color: var(--c); padding-top: 2px; }
+.hl .who { font-size: 12px; font-weight: 600; color: var(--c); }
+.hl .title { font-size: 17px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.hl .impact { color: var(--muted); min-width: 0; }
+
+/* 개념 풀이 */
+.concepts { display: grid; gap: 28px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 28px 32px; display: grid; gap: 18px; scroll-margin-top: 16px; }
+.concept .tag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; font-weight: 600; color: var(--c); }
+.concept .tag .area { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--c); }
+.concept h3 { margin: 0; font-size: clamp(21px, 4vw, 26px); line-height: 1.35; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.concept .oneline { margin: 0; font-size: 16px; line-height: 1.7; padding: 12px 16px; border-radius: 8px; background: var(--chip-bg); }
+.concept .related { margin: 0; font-size: 13px; color: var(--muted); }
+.concept .related::before { content: "그날 소식과 연결 · "; font-weight: 600; color: var(--fg); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.csec { display: grid; gap: 6px; scroll-margin-top: 16px; }
+.csec h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.csec h4 .n { font: 500 13px var(--font-mono); color: var(--c); margin-right: 8px; }
+.csec p { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.csec p + p { margin-top: 8px; }
+pre.code { margin: 6px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--code-bg); font: 13px/1.6 var(--font-mono); overflow-x: auto; max-width: 100%; }
+.code-note { font-size: 12px; color: var(--muted); }
+.glossary { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; padding: 14px 16px; border-radius: 8px; background: var(--chip-bg); font-size: 14px; }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.refs { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.refs a { overflow-wrap: anywhere; }
+
+/* 소식 해설 */
+.block { display: grid; gap: 0; scroll-margin-top: 16px; }
+.section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 10px; border-bottom: 2px solid var(--c); }
+.section-head h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.section-head .note { color: var(--muted); font-size: 13px; }
+.section-head .count { margin-left: auto; font: 13px var(--font-mono); color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 2px; }
+.filters button { font: 500 13px var(--font-body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item .cat { align-self: start; justify-self: start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.item .body { display: grid; gap: 6px; min-width: 0; }
+.item .title { font-weight: 600; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.item .detail { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.item .detail p { margin: 0; }
+.item .detail p + p { margin-top: 8px; }
+.item .impact { justify-self: start; max-width: 68ch; padding: 8px 12px; border-radius: 8px; background: var(--chip-bg); overflow-wrap: anywhere; }
+.item .impact::before { content: "확인할 점 · "; font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta .date { font-family: var(--font-mono); }
+.meta a { overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-fg); }
+.empty { padding: 18px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+footer { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+footer dt { font-weight: 600; color: var(--fg); }
+footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nodata { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .wrap { padding-block: 24px 48px; gap: 32px; }
+  .hl { grid-template-columns: 1fr; padding: 16px; }
+  .hl .rank { grid-row: auto; font-size: 18px; }
+  .concept { padding: 20px 18px; }
+  .item { grid-template-columns: 1fr; gap: 8px; }
+  .glossary, footer dl { grid-template-columns: 1fr; }
+  .glossary dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <p class="nodata">보고서 데이터가 없습니다.</p>
+</main>
+
+<!-- 루틴은 아래 JSON 한 덩어리만 바꿔 넣는다. 그 밖의 줄은 고치지 않는다. -->
+<script id="digest-data" type="application/json">{"date": "2026-11-30", "weekday": "월", "range": {"from": "11-27 10:00", "to": "11-30 10:00"}, "generatedAt": null, "highlights": [{"track": "tech", "title": "Pinecone 이 PostgreSQL 안에서 필터를 검색 도중에 적용하는 벡터 검색 확장 pg_pinecone 을 공개했다는 보도가 나왔습니다.", "impact": "pgvector 의 HNSW 인덱스에 좁은 필터를 함께 걸어 쓰는 서비스라면 필터 뒤 결과 건수가 요청한 건수보다 줄어드는지 먼저 확인합니다."}, {"track": "tech", "title": "Netflix 가 라이브러리 API 를 바꾸기 전에 그 API 를 실제로 호출하는 저장소와 위치를 찾아 주는 내부 도구 Quasar 를 소개했다는 보도가 나왔습니다.", "impact": "공용 라이브러리를 여러 서비스가 함께 쓰는 조직이라면 의존성 선언 목록이 아니라 실제 호출 위치로 삭제 영향을 판단하는지 확인합니다."}], "concepts": [{"track": "tech", "area": "과부하", "title": "재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기", "oneLine": "실패한 요청을 다시 보내는 재시도가 느려진 서버에 부하를 더 얹지 않도록 대기 시간을 늘리고 흩뜨리며 재시도 총량을 제한하는 설계입니다.", "related": null, "sections": [{"heading": "왜 필요한가", "body": "결제 서버가 잠깐 느려지면 그 서버를 부르는 서버들은 시간 초과(Timeout)를 겪습니다. 호출하는 쪽이 시간 초과 직후 같은 요청을 바로 다시 보내면 원래 요청량 위에 재시도 요청이 더해집니다.\n느려진 서버는 더 많은 요청을 받아 더 느려지고, 그 결과 시간 초과와 재시도가 다시 늘어납니다. 이렇게 재시도가 부하를 키우고 부하가 재시도를 키우는 되먹임을 재시도 폭풍(Retry Storm)이라고 부릅니다.\n재시도 폭풍은 처음 원인이 사라진 뒤에도 쌓인 재시도가 부하를 유지하므로 복구를 늦춥니다. 호출이 여러 계층을 거치면 계층마다 재시도가 곱해져 가장 아래의 DB 가 가장 큰 부하를 받습니다."}, {"heading": "동작 원리", "body": "첫째 장치는 지수 백오프(Exponential Backoff)입니다. 재시도할 때마다 대기 시간을 두 배씩 늘리고 상한을 둡니다. 예시 수치로 기본 대기 100ms 에 상한 2초라면 100ms · 200ms · 400ms 순서로 기다립니다.\n둘째 장치는 지터(Jitter)입니다. 같은 순간에 실패한 클라이언트들이 같은 백오프 식을 쓰면 같은 시각에 다시 몰려옵니다. AWS 의 재시도 글은 대기 시간에 무작위성을 더해 재시도를 시간상으로 흩뜨리는 방법으로 지터를 설명합니다.\n셋째 장치는 재시도 총량 제한입니다. 백오프는 재시도를 뒤로 미룰 뿐 재시도 건수를 줄이지 않습니다. Google SRE 책은 요청 하나당 최대 3회와 클라이언트 전체 재시도 비율 10% 미만이라는 두 가지 예산을 함께 쓰면 최악의 경우 약 3배이던 부하 증가가 일반적인 경우 약 1.1배로 줄어든다고 설명합니다.\n마지막으로 재시도는 한 계층에서만 합니다. AWS 글은 5단계 호출에서 계층마다 3회씩 재시도하면 가장 아래 DB 의 부하가 243배가 된다고 설명합니다.", "code": {"lang": "yaml", "text": "spec:\n  retryBudget:\n    retryRatio: 0.2\n    minRetriesPerSecond: 10\n    ttl: 10s", "note": "Linkerd 2.12 문서 'Configuring Retries' 의 ServiceProfile 재시도 예산 예시입니다. 기본 동작은 재시도가 요청 부하의 20% 와 초당 10건까지만 더해지는 것이며, ttl 10s 는 문서의 예시 값입니다."}}, {"heading": "예시 장면", "body": "가상의 배달 앱에서 주문 서버가 결제 서버를 부르고, 결제 서버가 DB 를 부르는 구조라고 가정합니다. 저녁 7시에 인덱스가 없는 조회 하나가 DB 응답을 2초로 늦춥니다.\n주문 서버와 결제 서버는 모두 시간 초과 1초 · 즉시 재시도 3회로 설정되어 있습니다. 주문 요청 하나가 결제 서버에 최대 4번, DB 에 최대 16번 도착하므로 DB 부하가 예시 수치로 십수 배까지 늘어납니다.\n7시 5분에 원인 조회를 멈춰도 이미 쌓인 재시도가 DB 를 계속 누르므로 응답 시간은 10분 넘게 돌아오지 않습니다.\n팀은 재시도를 주문 서버 한 곳에만 남기고 지터를 넣은 지수 백오프와 재시도 비율 상한을 둡니다. 결제 서버는 재시도하지 않고, DB 가 과부하이면 바로 실패를 돌려줍니다."}, {"heading": "실무에서 확인할 점", "body": "Spring Boot 서버에서 Resilience4j 의 Retry 를 쓴다면 기본값이 첫 호출을 포함한 최대 3회와 고정 대기 500ms 라는 점을 확인합니다. 지수 · 무작위 대기를 원하면 IntervalFunction.ofExponentialBackoff 나 ofRandomized 같은 대기 함수를 지정했는지 봅니다.\nNext.js 서버의 fetch 재시도 · 백엔드 호출 재시도 · 로드 밸런서 재시도가 한 요청 경로에 겹쳐 있는지 계층별로 적어 봅니다.\n서버 여러 대의 정기 작업이 같은 시각에 시작해 같은 외부 API 를 부른다면 시작 시각과 재시도 대기에 모두 지터를 넣습니다.\n재시도 건수를 전체 호출 건수와 따로 집계하는 지표를 두고, 장애 때 재시도 비율이 얼마까지 오르는지 확인합니다. 주문 생성처럼 두 번 실행되면 안 되는 요청은 재시도 전에 멱등 키(Idempotency Key)로 중복 실행을 막습니다."}, {"heading": "흔한 함정", "body": "첫째 함정은 모든 계층이 각자 재시도하는 것입니다. 계층마다 3회씩만 재시도해도 아래 계층으로 갈수록 요청이 곱해져 가장 약한 DB 가 먼저 무너집니다.\n둘째 함정은 지터 없이 고정 간격이나 같은 백오프 식으로 재시도하는 것입니다. 같은 순간에 실패한 요청들이 같은 순간에 다시 도착하므로 부하가 주기적인 파도처럼 몰립니다.\n셋째 함정은 재시도해도 결과가 같은 오류까지 재시도하는 것입니다. 잘못된 요청 오류나 과부하 응답을 재시도하면 성공 가능성 없이 부하만 늘어나므로, 재시도할 오류 종류를 명시하고 서버가 준 Retry-After 대기 시간을 따릅니다."}], "glossary": [{"term": "재시도 폭풍(Retry Storm)", "meaning": "느려진 서버에 재시도 요청이 몰려 부하와 실패가 서로를 키우는 현상입니다."}, {"term": "지수 백오프(Exponential Backoff)", "meaning": "재시도할 때마다 대기 시간을 일정 배수로 늘리고 상한을 두는 방식입니다."}, {"term": "지터(Jitter)", "meaning": "대기 시간에 무작위 값을 더해 여러 클라이언트의 재시도 시각을 흩뜨리는 방법입니다."}, {"term": "재시도 예산(Retry Budget)", "meaning": "전체 요청 가운데 재시도가 차지할 수 있는 비율이나 건수의 상한입니다."}, {"term": "멱등 키(Idempotency Key)", "meaning": "같은 요청이 여러 번 도착해도 한 번만 실행되도록 요청마다 붙이는 고유 값입니다."}, {"term": "Resilience4j", "meaning": "재시도 · 서킷 브레이커 · 호출 제한 같은 장애 대비 기능을 제공하는 Java 라이브러리입니다."}, {"term": "Linkerd", "meaning": "Kubernetes 에서 서비스 사이 통신에 재시도 · 시간 초과 · 암호화를 붙이는 서비스 메시(Service Mesh) 도구입니다."}], "sources": [{"label": "AWS Builder Center: Timeouts, retries, and backoff with jitter (Marc Brooker)", "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"}, {"label": "Google SRE Book: Handling Overload", "url": "https://sre.google/sre-book/handling-overload/"}, {"label": "Linkerd 2.12 문서: Configuring Retries", "url": "https://linkerd.io/2.12/tasks/configuring-retries/"}, {"label": "Resilience4j 문서: Retry", "url": "https://resilience4j.readme.io/docs/retry"}]}], "tech": [{"area": "데이터·DB", "title": "Pinecone 이 PostgreSQL 의 pgvector 컬럼 위에서 동작하는 오픈소스 벡터 검색 확장 pg_pinecone 을 공개했다는 보도가 나왔습니다.", "detail": "Pinecone(벡터 데이터베이스 서비스 회사)이 Apache 2.0 라이선스의 PostgreSQL 확장 pg_pinecone 을 내놓았고, Pinecone 계정 없이 쓸 수 있다고 InfoQ 가 보도했습니다.\n배경은 pgvector 의 HNSW(Hierarchical Navigable Small World, 그래프 기반 근사 최근접 검색) 인덱스가 후보를 찾은 뒤에 필터를 적용해, 조건이 좁은 필터에서는 돌려받는 결과가 줄어든다는 점입니다.\npg_pinecone 은 IVF(Inverted File, 벡터를 군집으로 나눠 일부 군집만 찾는 방식) 군집화와 차원당 약 1비트로 압축하는 RaBitQ 를 쓰고, 필터를 검색 도중에 적용합니다.\n보도에 실린 업체 측정에서는 768차원 벡터 100만 개의 인덱스 크기가 136MB 로 pgvector HNSW 의 약 2GB 보다 작았지만, 독립 검증 전의 수치입니다.\nPostgreSQL 안에서 벡터 검색과 조건 검색을 함께 처리하는 서비스가 인덱스 메모리와 필터 정확도를 비교할 때 참고할 수 있습니다.", "impact": "pgvector HNSW 에 좁은 필터를 함께 쓰는 조회가 있다면 요청한 건수만큼 결과가 돌아오는지와 인덱스가 메모리를 얼마나 쓰는지 먼저 측정합니다.", "date": "2026-11-29", "reported": true, "sources": [{"label": "InfoQ: Pinecone pg_pinecone", "url": "https://www.infoq.com/news/2026/11/pinecone-postgresql-vector/"}]}, {"area": "백엔드", "title": "Netflix 가 라이브러리 API 변경이 어느 저장소의 어느 호출 위치에 영향을 주는지 찾아 주는 내부 도구 Quasar 를 소개했다는 보도가 나왔습니다.", "detail": "Netflix 가 라이브러리의 API 심볼을 실제로 쓰는 저장소와 호출 위치를 찾아 주는 내부 도구 Quasar 를 소개했다고 InfoQ 가 보도했습니다.\n배경은 호환성 검사 도구가 메서드 삭제는 찾아도 누가 그 메서드를 부르는지는 알려 주지 않고, 의존성 그래프는 선언만 보여 준다는 점입니다.\nQuasar 는 CI 에서 만든 SCIP(코드 심볼의 정의와 참조를 담는 인덱스 형식) 인덱스를 S3 에 Parquet 파일로 두고 Athena(S3 파일에 SQL 을 실행하는 AWS 서비스)로 조회합니다.\n변경 요청마다 두 커밋 사이의 API 차이를 비교해 영향받는 저장소 · 버전 · 호출 위치를 보여 주며, 보도에는 지원 중단 메서드 하나를 지우는 변경이 137개 저장소에 영향을 준 사례가 실렸습니다.\n리플렉션이나 드문 경로의 호출은 놓칠 수 있다는 한계도 함께 소개되었으며, 공용 라이브러리를 관리하는 개발자에게 쓸모가 있습니다.", "impact": "공용 라이브러리의 메서드를 지우기 전에 의존성 선언이 아니라 실제 호출 위치를 검색하는 단계가 배포 절차에 있는지 확인합니다.", "date": "2026-11-27", "reported": true, "sources": [{"label": "InfoQ: Netflix Quasar", "url": "https://www.infoq.com/news/2026/11/netflix-quasar-api-impact/"}]}], "checked": {"tech": ["postgresql.org 뉴스", "InfoQ 뉴스", "Cloudflare 블로그", "spring.io 블로그", "inside.java", "Next.js 블로그", "Kubernetes 블로그", "GeekNews"]}}</script>
+
+<script>
+(function () {
+  var TRACK = {
+    domain: { name: "도메인", full: "의사결정 지원 · 데이터 플랫폼", color: "var(--domain)" },
+    tech: { name: "기술", full: "서버 · DB · 프레임워크 · 아키텍처 · 운영", color: "var(--tech)" }
+  };
+  var TECH_AREAS = ["백엔드", "프론트", "데이터·DB", "인프라·보안", "아키텍처·운영"];
+
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function links(sources) {
+    return (sources || []).map(function (s) {
+      var u = safeUrl(s.url);
+      return u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.label || hostOf(u) }) : null;
+    });
+  }
+  function paras(text) {
+    return String(text || "").split(/\n\s*\n|\n/).filter(function (t) { return t.trim(); }).map(function (t) { return el("p", { text: t.trim() }); });
+  }
+
+  var concepts = Array.isArray(data.concepts) ? data.concepts : [];
+  var domain = Array.isArray(data.domain) ? data.domain : [];
+  var tech = Array.isArray(data.tech) ? data.tech : [];
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+
+  // 머리
+  var tally = el("div", { class: "tally" }, [
+    el("a", { href: "#concepts", style: "--c:var(--accent)" }, [el("span", { class: "dot" }), el("span", { text: "개념 풀이" }), el("b", { text: String(concepts.length) })]),
+    el("a", { href: "#domain", style: "--c:" + TRACK.domain.color }, [el("span", { class: "dot" }), el("span", { text: "도메인 소식" }), el("b", { text: String(domain.length) })]),
+    el("a", { href: "#tech", style: "--c:" + TRACK.tech.color }, [el("span", { class: "dot" }), el("span", { text: "기술 소식" }), el("b", { text: String(tech.length) })])
+  ]);
+  app.appendChild(el("header", null, [
+    el("div", { class: "eyebrow", text: "지식 노트 · 도메인과 기술" }),
+    el("h1", { text: data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " 지식 노트" }),
+    el("div", { class: "range" }, [
+      el("span", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") }),
+      data.generatedAt ? el("span", { text: "작성 " + data.generatedAt }) : null,
+      el("a", { href: "../index.html", text: "지식 노트 색인 →" })
+    ]),
+    tally
+  ]));
+
+  // 핵심
+  var hls = data.highlights || [];
+  var hlSection = el("section", null, [el("h2", { text: "핵심" })]);
+  if (hls.length) {
+    hlSection.appendChild(el("ol", { class: "highlights" }, hls.slice(0, 3).map(function (h, i) {
+      var m = TRACK[h.track] || { name: "", color: "var(--accent)" };
+      return el("li", { class: "hl", style: "--c:" + m.color }, [
+        el("span", { class: "rank", text: String(i + 1).padStart(2, "0") }),
+        el("span", { class: "who", text: m.name }),
+        el("span", { class: "title", text: h.title || "" }),
+        h.impact ? el("span", { class: "impact", text: h.impact }) : null
+      ]);
+    })));
+  } else {
+    hlSection.appendChild(el("p", { class: "empty", text: "대상 기간에 영향이 큰 새 소식이 없습니다." }));
+  }
+  app.appendChild(hlSection);
+
+  // 개념 풀이
+  var cSection = el("section", { id: "concepts", style: "scroll-margin-top:16px" }, [el("h2", { text: "개념 풀이" })]);
+  if (!concepts.length) {
+    cSection.appendChild(el("p", { class: "empty", text: "이번 회차 개념 풀이 없음" }));
+  } else {
+    var wrap = el("div", { class: "concepts" });
+    concepts.forEach(function (c, ci) {
+      var m = TRACK[c.track] || { name: "", color: "var(--accent)" };
+      var cid = "c" + (ci + 1);
+      var secs = Array.isArray(c.sections) ? c.sections : [];
+      var art = el("article", { class: "concept", id: cid, style: "--c:" + m.color }, [
+        el("div", { class: "tag" }, [el("span", { text: m.name + " 개념" }), c.area ? el("span", { class: "area", text: c.area }) : null]),
+        el("h3", { text: c.title || "" }),
+        c.oneLine ? el("p", { class: "oneline", text: c.oneLine }) : null,
+        c.related ? el("p", { class: "related", text: c.related }) : null,
+        secs.length > 2 ? el("nav", { class: "toc", "aria-label": "목차" }, secs.map(function (s, si) {
+          return el("a", { href: "#" + cid + "-" + (si + 1), text: (si + 1) + ". " + (s.heading || "") });
+        })) : null
+      ]);
+      secs.forEach(function (s, si) {
+        var sec = el("section", { class: "csec", id: cid + "-" + (si + 1) }, [
+          el("h4", null, [el("span", { class: "n", text: String(si + 1).padStart(2, "0") }), document.createTextNode(s.heading || "")])
+        ].concat(paras(s.body)));
+        if (s.code && s.code.text) {
+          sec.appendChild(el("pre", { class: "code" }, [el("code", { text: s.code.text })]));
+          if (s.code.note) sec.appendChild(el("span", { class: "code-note", text: s.code.note }));
+        }
+        art.appendChild(sec);
+      });
+      var gl = Array.isArray(c.glossary) ? c.glossary : [];
+      if (gl.length) {
+        art.appendChild(el("dl", { class: "glossary" }, [].concat.apply([], gl.map(function (g) {
+          return [el("dt", { text: g.term || "" }), el("dd", { text: g.meaning || "" })];
+        }))));
+      }
+      var refs = links(c.sources).filter(Boolean);
+      if (refs.length) {
+        art.appendChild(el("div", null, [
+          el("h2", { text: "더 읽을 자료", style: "margin:0 0 6px" }),
+          el("ol", { class: "refs" }, refs.map(function (a) { return el("li", null, [a]); }))
+        ]));
+      }
+      wrap.appendChild(art);
+    });
+    cSection.appendChild(wrap);
+  }
+  app.appendChild(cSection);
+
+  // 소식 해설
+  function newsBlock(id, title, note, items, catKey, cats) {
+    var m = TRACK[id];
+    var block = el("section", { class: "block", id: id, style: "--c:" + m.color }, [
+      el("div", { class: "section-head" }, [
+        el("h3", { text: title }), el("span", { class: "note", text: note }), el("span", { class: "count", text: items.length + "건" })
+      ])
+    ]);
+    if (!items.length) {
+      block.appendChild(el("p", { class: "empty", text: "대상 기간 새 소식 없음" }));
+      return block;
+    }
+    var present = (cats || []).filter(function (cat) { return items.some(function (it) { return it[catKey] === cat; }); });
+    if (present.length > 1) {
+      var bar = el("div", { class: "filters", role: "group", "aria-label": "분야로 거르기" });
+      ["전체"].concat(present).forEach(function (cat) {
+        var b = el("button", { type: "button", "aria-pressed": String(cat === "전체"), text: cat });
+        b.addEventListener("click", function () {
+          bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          block.querySelectorAll(".item").forEach(function (row) {
+            row.hidden = !(cat === "전체" || row.getAttribute("data-cat") === cat);
+          });
+        });
+        bar.appendChild(b);
+      });
+      block.appendChild(bar);
+    }
+    block.appendChild(el("ul", { class: "items" }, items.map(function (it) {
+      var cat = it[catKey] || "기타";
+      return el("li", { class: "item", "data-cat": cat }, [
+        el("span", { class: "cat", text: cat }),
+        el("div", { class: "body" }, [
+          el("span", { class: "title", text: it.title || "" }),
+          it.detail ? el("div", { class: "detail" }, paras(it.detail)) : null,
+          it.impact ? el("span", { class: "impact", text: it.impact }) : null,
+          el("div", { class: "meta" }, [
+            el("span", { class: "date", text: it.date || "날짜 미확인" }),
+            it.reported ? el("span", { class: "badge", text: "보도" }) : null
+          ].concat(links(it.sources)))
+        ])
+      ]);
+    })));
+    return block;
+  }
+  app.appendChild(el("section", { style: "display:grid;gap:36px" }, [
+    el("h2", { text: "소식 해설", style: "margin:0" }),
+    newsBlock("domain", "도메인 소식", TRACK.domain.full, domain, "kind", ["사례", "방법론", "제품", "연구"]),
+    newsBlock("tech", "기술 소식", TRACK.tech.full, tech, "area", TECH_AREAS)
+  ]));
+
+  // 확인한 출처
+  var checked = data.checked || {};
+  var rows = [];
+  if ((checked.domain || []).length) rows.push([TRACK.domain.name, checked.domain]);
+  if ((checked.tech || []).length) rows.push([TRACK.tech.name, checked.tech]);
+  if (rows.length) {
+    app.appendChild(el("footer", null, [
+      el("h2", { text: "확인한 출처", style: "margin:0" }),
+      el("dl", null, [].concat.apply([], rows.map(function (r) {
+        return [el("dt", { text: r[0] }), el("dd", { class: "mono", text: r[1].join(" · ") })];
+      })))
+    ]));
+  }
+})();
+</script>
+</body>
+</html>
