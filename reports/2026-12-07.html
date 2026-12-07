@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 날짜별 읽을거리. 맨 위 핵심 3건, 그다음 개념 풀이 한 편(긴 글), 그 아래 도메인 · 기술 소식 해설 */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --fg: #1c1b19;
+  --muted: #615f59;
+  --line: #e4e1da;
+  --accent: #2f5fb3;
+  --domain: #0f7c74;
+  --tech: #5a4bc2;
+  --warn-bg: #fff3d6;
+  --warn-fg: #7a5600;
+  --chip-bg: #efede8;
+  --code-bg: #f1efe9;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+    --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+    --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+  --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+  --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 var(--font-body); padding: 0 16px; word-break: keep-all; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.range { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px/1.5 var(--font-mono); color: var(--muted); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tally a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); text-decoration: none; font-size: 13px; }
+.tally a:hover { border-color: var(--muted); }
+.tally b { font: 500 13px var(--font-mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+
+/* 핵심 */
+.highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hl { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.hl .rank { grid-row: span 3; font: 500 26px/1 var(--font-mono); color: var(--c); padding-top: 2px; }
+.hl .who { font-size: 12px; font-weight: 600; color: var(--c); }
+.hl .title { font-size: 17px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.hl .impact { color: var(--muted); min-width: 0; }
+
+/* 개념 풀이 */
+.concepts { display: grid; gap: 28px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 28px 32px; display: grid; gap: 18px; scroll-margin-top: 16px; }
+.concept .tag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; font-weight: 600; color: var(--c); }
+.concept .tag .area { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--c); }
+.concept h3 { margin: 0; font-size: clamp(21px, 4vw, 26px); line-height: 1.35; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.concept .oneline { margin: 0; font-size: 16px; line-height: 1.7; padding: 12px 16px; border-radius: 8px; background: var(--chip-bg); }
+.concept .related { margin: 0; font-size: 13px; color: var(--muted); }
+.concept .related::before { content: "그날 소식과 연결 · "; font-weight: 600; color: var(--fg); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.csec { display: grid; gap: 6px; scroll-margin-top: 16px; }
+.csec h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.csec h4 .n { font: 500 13px var(--font-mono); color: var(--c); margin-right: 8px; }
+.csec p { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.csec p + p { margin-top: 8px; }
+pre.code { margin: 6px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--code-bg); font: 13px/1.6 var(--font-mono); overflow-x: auto; max-width: 100%; }
+.code-note { font-size: 12px; color: var(--muted); }
+.glossary { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; padding: 14px 16px; border-radius: 8px; background: var(--chip-bg); font-size: 14px; }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.refs { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.refs a { overflow-wrap: anywhere; }
+
+/* 소식 해설 */
+.block { display: grid; gap: 0; scroll-margin-top: 16px; }
+.section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 10px; border-bottom: 2px solid var(--c); }
+.section-head h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.section-head .note { color: var(--muted); font-size: 13px; }
+.section-head .count { margin-left: auto; font: 13px var(--font-mono); color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 2px; }
+.filters button { font: 500 13px var(--font-body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item .cat { align-self: start; justify-self: start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.item .body { display: grid; gap: 6px; min-width: 0; }
+.item .title { font-weight: 600; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.item .detail { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.item .detail p { margin: 0; }
+.item .detail p + p { margin-top: 8px; }
+.item .impact { justify-self: start; max-width: 68ch; padding: 8px 12px; border-radius: 8px; background: var(--chip-bg); overflow-wrap: anywhere; }
+.item .impact::before { content: "확인할 점 · "; font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta .date { font-family: var(--font-mono); }
+.meta a { overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-fg); }
+.empty { padding: 18px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+footer { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+footer dt { font-weight: 600; color: var(--fg); }
+footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nodata { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .wrap { padding-block: 24px 48px; gap: 32px; }
+  .hl { grid-template-columns: 1fr; padding: 16px; }
+  .hl .rank { grid-row: auto; font-size: 18px; }
+  .concept { padding: 20px 18px; }
+  .item { grid-template-columns: 1fr; gap: 8px; }
+  .glossary, footer dl { grid-template-columns: 1fr; }
+  .glossary dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <p class="nodata">보고서 데이터가 없습니다.</p>
+</main>
+
+<!-- 루틴은 아래 JSON 한 덩어리만 바꿔 넣는다. 그 밖의 줄은 고치지 않는다. -->
+<script id="digest-data" type="application/json">{"date": "2026-12-07", "weekday": "월", "range": {"from": "12-04 10:00", "to": "12-07 10:00"}, "generatedAt": null, "highlights": [{"track": "tech", "title": "Datadog 이 여러 CPU 코어를 쓰는 PostgreSQL 트랜잭션 단위 커넥션 풀러이자 프록시인 PG Proxy 를 오픈소스로 공개했습니다.", "impact": "PgBouncer 단일 프로세스가 CPU 한 코어에서 막히는 서비스라면 풀러 CPU 사용률을 먼저 확인합니다."}, {"track": "tech", "title": "Spring Vault 4.1 의 ManagedSecret 이 DB 비밀번호 회전 때 HikariCP 풀의 자격 증명을 바꾸고 기존 연결을 정리하는 방법을 보여 줍니다.", "impact": "비밀번호를 주기적으로 바꾸는 서비스라면 회전 직후 기존 풀 연결이 권한 오류를 내는지 확인합니다."}, {"track": "tech", "title": "Cloudflare 가 리더 없이 합의하는 알고리즘 QuePaxa 를 실험용 합의 서비스에 적용했습니다.", "impact": "리더 기반 합의 시스템을 지역 사이에 걸쳐 운영한다면 리더 장애 감지 시간 동안 쓰기가 멈추는 구간을 측정합니다."}], "concepts": [{"track": "tech", "area": "대용량 처리", "title": "키셋 페이지네이션(Keyset Pagination): OFFSET 없이 큰 테이블을 끝까지 나눠 읽기", "oneLine": "마지막으로 읽은 행의 정렬 키 값을 기억해 두고, 다음 페이지는 그 값보다 뒤의 행만 인덱스로 바로 찾아 읽는 방식입니다.", "related": null, "sections": [{"heading": "왜 필요한가", "body": "주문 내역 1,000만 행을 100행씩 나눠 내보내는 정기 작업이 있다고 가정합니다.\nLIMIT 100 OFFSET n 으로 읽으면 처음 몇 페이지는 빠르지만 뒤로 갈수록 한 페이지를 읽는 시간이 계속 늘어납니다.\nPostgreSQL 공식 문서는 OFFSET 으로 건너뛴 행도 서버 안에서 모두 계산해야 하므로 큰 OFFSET 은 비효율적일 수 있다고 적고 있습니다.\n즉 900만 번째 행부터 100행을 읽으려면 앞의 900만 행을 읽고 정렬한 뒤 버리게 됩니다.\n읽는 도중 새 행이 들어오거나 지워지면 같은 행이 두 번 나오거나 어떤 행은 한 번도 나오지 않는 문제도 함께 생깁니다."}, {"heading": "동작 원리", "body": "키셋 페이지네이션은 탐색 방식(Seek Method)이라고도 부르며, 위치 번호 대신 마지막으로 본 행의 정렬 키 값을 다음 요청의 조건으로 씁니다.\n첫 페이지는 ORDER BY created_at, id LIMIT 100 으로 읽고, 마지막 행의 (created_at, id) 값을 기억합니다.\n다음 페이지는 WHERE (created_at, id) > (마지막 created_at, 마지막 id) 조건을 붙여 같은 정렬과 LIMIT 으로 읽습니다.\nPostgreSQL 의 행 생성자 비교(Row Constructor Comparison)는 왼쪽 원소부터 비교하다가 처음 다른 쌍에서 결과를 정하므로, 이 조건은 created_at 이 더 크거나 같은 created_at 에서 id 가 더 큰 행을 뜻합니다.\n(created_at, id) 순서의 B-트리 인덱스(B-tree Index)가 있으면 DB 는 인덱스에서 시작 위치를 바로 찾아 100행만 읽으므로, 몇 번째 페이지든 읽는 양이 거의 같습니다.\n예시 수치로, 1,000만 행 테이블의 마지막 페이지를 OFFSET 으로 읽으면 약 1,000만 행을 거치지만 키셋으로 읽으면 인덱스 탐색 한 번과 100행만 거칩니다."}, {"heading": "예시 장면", "body": "가상의 쇼핑몰이 매일 새벽 2시에 전체 주문 내역을 데이터 창고로 내보내는 정기 작업을 돌립니다.\n처음에는 OFFSET 방식으로 짰고, 주문이 300만 행일 때는 20분 만에 끝났습니다.\n주문이 1,200만 행으로 늘자 뒤쪽 페이지 한 번이 수 초씩 걸리면서 작업이 오전 업무 시간까지 이어졌고, 그동안 DB CPU 가 높게 유지되었습니다.\n작업을 (created_at, id) 키셋 방식으로 바꾸자 페이지마다 읽는 시간이 처음부터 끝까지 거의 일정해졌습니다.\n중간에 작업이 죽어도 마지막으로 처리한 (created_at, id) 를 저장해 두었기 때문에 그 지점부터 다시 시작할 수 있었습니다."}, {"heading": "실무에서 확인할 점", "body": "PostgreSQL 에서 EXPLAIN (ANALYZE, BUFFERS) 로 페이지 질의를 돌려, 뒤쪽 페이지에서 읽은 행 수와 버퍼 수가 앞쪽 페이지와 같은지 확인합니다.\npg_stat_statements 에서 OFFSET 이 들어간 질의의 평균 실행 시간이 테이블 크기에 따라 늘고 있는지 확인합니다.\n정렬 키에 고유한 열(보통 기본 키 id)을 마지막 동점 해소 열(Tie-breaker Column)로 붙이고, 인덱스 열 순서를 ORDER BY 순서와 맞춥니다.\nSpring Boot 의 배치나 API 에서는 다음 요청에 넘길 커서(Cursor)를 마지막 행의 정렬 키 값으로 만들고, 클라이언트에는 페이지 번호 대신 이 커서를 돌려줍니다.\n서버 여러 대가 같은 내보내기 작업을 나눠 맡는다면 키 범위로 구간을 나누고, 구간별 마지막 처리 키를 DB 나 Redis 같은 공유 저장소에 저장해 재시작 지점으로 씁니다."}, {"heading": "흔한 함정", "body": "created_at 처럼 값이 겹칠 수 있는 열 하나만 정렬 키로 쓰면, 같은 시각에 들어온 행이 페이지 경계에서 누락되거나 두 번 나옵니다.\n정렬 방향이 섞인 경우(created_at DESC, id ASC)에는 행 생성자 비교를 그대로 쓸 수 없으므로 조건을 OR 로 풀어 쓰고 같은 방향의 인덱스를 만들어야 합니다.\n정렬 키에 NULL 이 들어 있으면 행 비교 결과가 알 수 없음(NULL)이 되어 그 행들이 조용히 누락될 수 있으므로, 정렬 키는 NOT NULL 열로 고릅니다.\n키셋 방식은 임의의 페이지 번호로 바로 이동할 수 없으므로, 화면에 페이지 번호 목록이 꼭 필요한 곳에는 맞지 않습니다."}], "glossary": [{"term": "키셋 페이지네이션(Keyset Pagination)", "meaning": "마지막으로 읽은 행의 정렬 키 값보다 뒤의 행만 조건으로 골라 다음 페이지를 읽는 방식입니다."}, {"term": "오프셋(OFFSET)", "meaning": "결과의 앞쪽 n개 행을 건너뛰라는 SQL 절이며, 건너뛴 행도 DB 가 읽고 정렬해야 합니다."}, {"term": "행 생성자 비교(Row Constructor Comparison)", "meaning": "(a, b) > (c, d) 처럼 여러 값을 한 번에 왼쪽부터 차례로 비교하는 PostgreSQL 의 비교 방식입니다."}, {"term": "동점 해소 열(Tie-breaker Column)", "meaning": "정렬 키 값이 같은 행들의 순서를 하나로 정하기 위해 정렬 끝에 붙이는 고유한 열입니다."}, {"term": "B-트리 인덱스(B-tree Index)", "meaning": "값을 정렬된 상태로 저장해 특정 값의 위치를 빠르게 찾고 그 뒤를 순서대로 읽게 해 주는 인덱스 구조입니다."}, {"term": "커서(Cursor)", "meaning": "API 에서 다음 페이지를 요청할 때 넘기는 위치 표시 값이며, 키셋 방식에서는 마지막 행의 정렬 키 값입니다."}, {"term": "pg_stat_statements", "meaning": "PostgreSQL 에서 질의별 실행 횟수와 평균 실행 시간을 모아 보여 주는 확장입니다."}], "sources": [{"label": "PostgreSQL 문서: LIMIT and OFFSET", "url": "https://www.postgresql.org/docs/current/queries-limit.html"}, {"label": "PostgreSQL 문서: Row Constructor Comparison", "url": "https://www.postgresql.org/docs/current/functions-comparisons.html"}, {"label": "Markus Winand, Use The Index, Luke: No Offset", "url": "https://use-the-index-luke.com/no-offset"}, {"label": "GitLab 개발 문서: Pagination performance guidelines", "url": "https://docs.gitlab.com/development/database/pagination_performance_guidelines/"}]}], "tech": [{"area": "데이터·DB", "title": "Datadog 이 PostgreSQL 커넥션 풀링과 읽기·쓰기 라우팅을 한 프로세스로 묶은 PG Proxy 를 오픈소스로 공개했습니다.", "detail": "Datadog 이 Go 로 만든 PostgreSQL 프록시이자 트랜잭션 단위 커넥션 풀러(Connection Pooler)인 PG Proxy 를 공개했습니다.\n이전에는 PgBouncer(PostgreSQL 용 경량 커넥션 풀러)로 풀링을, HAProxy(TCP 부하 분산기)로 분산을, Envoy(서비스 프록시)로 상태 확인을 나눠 맡겨 설정과 지표가 흩어져 있었습니다.\nPG Proxy 는 오래 열린 클라이언트 연결 여러 개가 작은 백엔드 연결 풀을 공유하게 하고, 클라이언트별 이름 있는 준비된 문장(Prepared Statement)을 기억해 배정된 백엔드 연결에 다시 준비합니다.\n동적 라우팅을 켜면 읽기 전용 트랜잭션은 복제본으로, 쓰기는 주 서버로 보냅니다.\nInfoQ 보도에 따르면 PgBouncer 의 단일 스레드 모델과 달리 여러 CPU 코어를 쓰며, Datadog 운영 환경에서 열린 클라이언트 연결 60만 개 이상을 처리합니다.\n부하 차단(Load Shedding) 기능과 Datadog 모니터링 연동은 공개 버전에 들어 있지 않습니다.", "impact": "PgBouncer 가 CPU 한 코어를 다 써서 대기가 늘어나는 서비스라면 풀러 프로세스의 CPU 사용률과 클라이언트 대기 수를 먼저 확인합니다.", "date": "2026-12-06", "reported": false, "sources": [{"label": "InfoQ: Datadog Open-Sources PG Proxy", "url": "https://www.infoq.com/news/2026/12/datadog-pg-proxy/"}]}, {"area": "백엔드", "title": "Spring Vault 4.1 의 ManagedSecret 으로 DB 비밀번호가 바뀔 때 HikariCP 풀을 새 자격 증명으로 갈아타게 하는 방법이 소개되었습니다.", "detail": "Spring 팀의 Mark Paluch 가 HashiCorp Vault(비밀 값 관리 서버)와 Spring Vault 로 DB 자격 증명을 다루는 글의 1부를 공개했습니다.\nVault 가 비밀번호를 회전(Rotation)하면 이전 자격 증명이 폐기되는데, HikariCP(Spring Boot 의 기본 JDBC 커넥션 풀 라이브러리)는 오래 열린 연결을 재사용하므로 권한 오류가 날 수 있습니다.\nSpring Vault 4.1 의 ManagedSecret 은 비밀을 처음 만들 때와 회전할 때마다 등록한 람다를 부릅니다.\n글의 예제는 이 람다에서 HikariConfigMXBean 의 setUsername · setPassword 로 새 값을 넣고 softEvictConnections() 로 기존 연결을 차례로 교체합니다.\n시작 순서상 설정 단계에서 초기 비밀을 먼저 받으므로, 별도로 선언한 ManagedSecret 은 회전과 오류 이벤트만 받는다는 점도 설명합니다.", "impact": "DB 비밀번호를 주기적으로 회전하는 Spring Boot 서비스라면 회전 직후 기존 풀 연결이 교체되는지와 권한 오류 로그가 없는지 확인합니다.", "date": "2026-12-04", "reported": false, "sources": [{"label": "Spring 블로그: Managed Secrets with Spring Vault revisited", "url": "https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited"}]}, {"area": "아키텍처·운영", "title": "Cloudflare 가 리더 없이 동작하는 합의 알고리즘 QuePaxa 를 실험용 분산 합의 서비스 Meerkat 에 적용했습니다.", "detail": "Cloudflare 가 실험 중인 분산 합의 서비스 Meerkat 에 QuePaxa(EPFL 이 SOSP 2023 에서 발표한 리더 없는 합의 알고리즘)를 쓰고 있다고 InfoQ 가 전했습니다.\nRaft(리더를 뽑아 로그를 복제하는 합의 알고리즘) 같은 리더 기반 방식은 리더가 느려지거나 끊기면 장애를 감지할 때까지 쓰기가 멈춥니다.\nQuePaxa 는 어느 노드든 값을 제안할 수 있고, 짧은 제한 시간이 지나면 다른 노드가 리더 장애 판정을 기다리지 않고 바로 진행합니다.\n장애를 잘못 판단해도 가용성이 아니라 처리량을 잃는 구조이며, 정상 경로 1 RTT(왕복 시간)가 경합 시 3 RTT 로 늘어난다는 지적도 있습니다.\nCloudflare 는 여러 대륙에 걸친 시험에서 리더가 죽거나 느려져도 Meerkat 이 완전히 멈춘 적이 없다고 보고했습니다.", "impact": "etcd 처럼 리더 기반 합의 저장소를 쓰는 서비스라면 리더 교체 동안 쓰기가 멈추는 시간과 선출 제한 시간 설정값을 확인합니다.", "date": "2026-12-05", "reported": false, "sources": [{"label": "InfoQ: Cloudflare Adopts QuePaxa", "url": "https://www.infoq.com/news/2026/12/quepaxa-consensus-algorithm/"}]}, {"area": "인프라·보안", "title": "Google 이 큰 Git 저장소의 체크아웃과 빌드를 줄이는 ABFS 를 오픈소스로 공개했습니다.", "detail": "Google 이 Android 빌드용으로 만든 ABFS(Another Build File Service, 가상 파일 시스템 기반 소스 제공 서비스)를 공개했습니다.\n로컬에 전체 소스를 내려받는 대신 콘텐츠 주소 파일 시스템(Content-Addressable File System)인 CASFS 를 써서 체크아웃 때는 메타데이터만 받고 파일 내용은 처음 읽을 때 내려받습니다.\nCASFS 는 Linux 커널 모듈 · 로컬 데몬 · 서버 인프라로 구성됩니다.\n빌드 캐시는 두 단계로, 먼저 명령 · 환경 · 선언된 입력의 해시로 후보를 찾고, 이어서 이전 빌드가 실제로 읽은 파일이 지금과 같은지 확인한 뒤에만 결과를 재사용합니다.\nGoogle 발표 기준으로 Android 체크아웃이 약 36분에서 8초 미만으로, 전체 빌드가 약 80분에서 2분 남짓으로 줄었습니다.", "impact": "저장소가 커서 CI 체크아웃이 오래 걸리는 팀이라면 체크아웃 단계 시간을 따로 재고 부분 클론(Partial Clone)만으로 줄어드는지 먼저 확인합니다.", "date": "2026-12-05", "reported": false, "sources": [{"label": "InfoQ: Google Open-Sources ABFS", "url": "https://www.infoq.com/news/2026/12/google-abfs-large-git-repos/"}]}, {"area": "데이터·DB", "title": "Azure HorizonDB 가 계산과 저장을 분리한 PostgreSQL 호환 DB 로 13개 리전에서 정식 제공되었습니다.", "detail": "Microsoft 의 Azure HorizonDB(PostgreSQL 호환 관리형 DB)가 13개 리전에서 정식 제공(GA, General Availability)되었고 DB 최대 크기는 128 TB 입니다.\n로그가 곧 DB(Database-as-a-Log) 설계로, 계산 노드는 WAL(Write-Ahead Log, 변경 기록 로그)만 저장 계층에 쓰고 저장 노드가 이 로그로 데이터 페이지를 다시 만듭니다.\n이 구조에서는 쓰기 경로에 체크포인트(Checkpoint) 입출력이 없습니다.\n클러스터 하나에 쓰기 노드 1개와 읽기 노드 최대 15개가 같은 데이터를 공유합니다.\nMicrosoft 는 자체 관리 PostgreSQL 대비 OLTP 처리량 최대 8배와 1 ms 미만 커밋 지연을 주장하지만 제공 업체 측정치입니다.\nInfoQ 가 정리한 제한으로는 다른 리전 읽기 노드 미지원, 메이저 버전 제자리 업그레이드 불가, 커넥션 풀러 미내장이 있습니다.", "impact": "관리형 PostgreSQL 이전을 검토한다면 커넥션 풀러를 따로 둬야 하는지와 메이저 버전 업그레이드 경로를 먼저 확인합니다.", "date": "2026-12-04", "reported": false, "sources": [{"label": "InfoQ: Azure HorizonDB Reaches General Availability", "url": "https://www.infoq.com/news/2026/12/azure-horizondb-postgresql-ga/"}]}, {"area": "백엔드", "title": "JDK 28 이 기능 동결 단계에 들어갔고, Inside Java 가 구조적 동시성 확정과 ZGC 개선을 포함한 변경을 정리했습니다.", "detail": "JDK 28 이 1단계 기능 동결(Rampdown Phase One)에 들어가 이번 버전에 들어갈 기능이 정해졌습니다.\nInside Java Newscast(Oracle Java 팀의 영상 소식) 118회가 이 변경을 정리했습니다.\n정식 기능으로 확정된 것은 PEM 인코딩 API(JEP 542)와 구조적 동시성(Structured Concurrency, JEP 543)입니다.\nZGC(Java 의 저지연 가비지 컬렉터) 개선 JEP 여러 건과 AOT 코드 컴파일(Ahead-of-Time, JEP 544)도 들어갑니다.\n값 클래스(Value Class, JEP 401)와 지연 상수(Lazy Constant, JEP 547)는 미리보기로, JSON API(JEP 540)와 Vector API(JEP 548)는 인큐베이터로 들어갑니다.", "impact": "가상 스레드와 함께 여러 하위 작업을 묶어 처리하는 코드가 있다면 JDK 28 에서 정식이 된 구조적 동시성 API 로 옮길 범위를 확인합니다.", "date": "2026-12-05", "reported": false, "sources": [{"label": "Inside Java Newscast #118: Everything Great in JDK 28", "url": "https://inside.java/newscast/118/"}]}], "checked": {"tech": ["InfoQ 뉴스", "spring.io 블로그", "Cloudflare 블로그", "inside.java", "postgresql.org 뉴스", "kubernetes.io 블로그", "GeekNews"]}}</script>
+
+<script>
+(function () {
+  var TRACK = {
+    domain: { name: "도메인", full: "의사결정 지원 · 데이터 플랫폼", color: "var(--domain)" },
+    tech: { name: "기술", full: "서버 · DB · 프레임워크 · 아키텍처 · 운영", color: "var(--tech)" }
+  };
+  var TECH_AREAS = ["백엔드", "프론트", "데이터·DB", "인프라·보안", "아키텍처·운영"];
+
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function links(sources) {
+    return (sources || []).map(function (s) {
+      var u = safeUrl(s.url);
+      return u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.label || hostOf(u) }) : null;
+    });
+  }
+  function paras(text) {
+    return String(text || "").split(/\n\s*\n|\n/).filter(function (t) { return t.trim(); }).map(function (t) { return el("p", { text: t.trim() }); });
+  }
+
+  var concepts = Array.isArray(data.concepts) ? data.concepts : [];
+  var domain = Array.isArray(data.domain) ? data.domain : [];
+  var tech = Array.isArray(data.tech) ? data.tech : [];
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+
+  // 머리
+  var tally = el("div", { class: "tally" }, [
+    el("a", { href: "#concepts", style: "--c:var(--accent)" }, [el("span", { class: "dot" }), el("span", { text: "개념 풀이" }), el("b", { text: String(concepts.length) })]),
+    el("a", { href: "#domain", style: "--c:" + TRACK.domain.color }, [el("span", { class: "dot" }), el("span", { text: "도메인 소식" }), el("b", { text: String(domain.length) })]),
+    el("a", { href: "#tech", style: "--c:" + TRACK.tech.color }, [el("span", { class: "dot" }), el("span", { text: "기술 소식" }), el("b", { text: String(tech.length) })])
+  ]);
+  app.appendChild(el("header", null, [
+    el("div", { class: "eyebrow", text: "지식 노트 · 도메인과 기술" }),
+    el("h1", { text: data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " 지식 노트" }),
+    el("div", { class: "range" }, [
+      el("span", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") }),
+      data.generatedAt ? el("span", { text: "작성 " + data.generatedAt }) : null,
+      el("a", { href: "../index.html", text: "지식 노트 색인 →" })
+    ]),
+    tally
+  ]));
+
+  // 핵심
+  var hls = data.highlights || [];
+  var hlSection = el("section", null, [el("h2", { text: "핵심" })]);
+  if (hls.length) {
+    hlSection.appendChild(el("ol", { class: "highlights" }, hls.slice(0, 3).map(function (h, i) {
+      var m = TRACK[h.track] || { name: "", color: "var(--accent)" };
+      return el("li", { class: "hl", style: "--c:" + m.color }, [
+        el("span", { class: "rank", text: String(i + 1).padStart(2, "0") }),
+        el("span", { class: "who", text: m.name }),
+        el("span", { class: "title", text: h.title || "" }),
+        h.impact ? el("span", { class: "impact", text: h.impact }) : null
+      ]);
+    })));
+  } else {
+    hlSection.appendChild(el("p", { class: "empty", text: "대상 기간에 영향이 큰 새 소식이 없습니다." }));
+  }
+  app.appendChild(hlSection);
+
+  // 개념 풀이
+  var cSection = el("section", { id: "concepts", style: "scroll-margin-top:16px" }, [el("h2", { text: "개념 풀이" })]);
+  if (!concepts.length) {
+    cSection.appendChild(el("p", { class: "empty", text: "이번 회차 개념 풀이 없음" }));
+  } else {
+    var wrap = el("div", { class: "concepts" });
+    concepts.forEach(function (c, ci) {
+      var m = TRACK[c.track] || { name: "", color: "var(--accent)" };
+      var cid = "c" + (ci + 1);
+      var secs = Array.isArray(c.sections) ? c.sections : [];
+      var art = el("article", { class: "concept", id: cid, style: "--c:" + m.color }, [
+        el("div", { class: "tag" }, [el("span", { text: m.name + " 개념" }), c.area ? el("span", { class: "area", text: c.area }) : null]),
+        el("h3", { text: c.title || "" }),
+        c.oneLine ? el("p", { class: "oneline", text: c.oneLine }) : null,
+        c.related ? el("p", { class: "related", text: c.related }) : null,
+        secs.length > 2 ? el("nav", { class: "toc", "aria-label": "목차" }, secs.map(function (s, si) {
+          return el("a", { href: "#" + cid + "-" + (si + 1), text: (si + 1) + ". " + (s.heading || "") });
+        })) : null
+      ]);
+      secs.forEach(function (s, si) {
+        var sec = el("section", { class: "csec", id: cid + "-" + (si + 1) }, [
+          el("h4", null, [el("span", { class: "n", text: String(si + 1).padStart(2, "0") }), document.createTextNode(s.heading || "")])
+        ].concat(paras(s.body)));
+        if (s.code && s.code.text) {
+          sec.appendChild(el("pre", { class: "code" }, [el("code", { text: s.code.text })]));
+          if (s.code.note) sec.appendChild(el("span", { class: "code-note", text: s.code.note }));
+        }
+        art.appendChild(sec);
+      });
+      var gl = Array.isArray(c.glossary) ? c.glossary : [];
+      if (gl.length) {
+        art.appendChild(el("dl", { class: "glossary" }, [].concat.apply([], gl.map(function (g) {
+          return [el("dt", { text: g.term || "" }), el("dd", { text: g.meaning || "" })];
+        }))));
+      }
+      var refs = links(c.sources).filter(Boolean);
+      if (refs.length) {
+        art.appendChild(el("div", null, [
+          el("h2", { text: "더 읽을 자료", style: "margin:0 0 6px" }),
+          el("ol", { class: "refs" }, refs.map(function (a) { return el("li", null, [a]); }))
+        ]));
+      }
+      wrap.appendChild(art);
+    });
+    cSection.appendChild(wrap);
+  }
+  app.appendChild(cSection);
+
+  // 소식 해설
+  function newsBlock(id, title, note, items, catKey, cats) {
+    var m = TRACK[id];
+    var block = el("section", { class: "block", id: id, style: "--c:" + m.color }, [
+      el("div", { class: "section-head" }, [
+        el("h3", { text: title }), el("span", { class: "note", text: note }), el("span", { class: "count", text: items.length + "건" })
+      ])
+    ]);
+    if (!items.length) {
+      block.appendChild(el("p", { class: "empty", text: "대상 기간 새 소식 없음" }));
+      return block;
+    }
+    var present = (cats || []).filter(function (cat) { return items.some(function (it) { return it[catKey] === cat; }); });
+    if (present.length > 1) {
+      var bar = el("div", { class: "filters", role: "group", "aria-label": "분야로 거르기" });
+      ["전체"].concat(present).forEach(function (cat) {
+        var b = el("button", { type: "button", "aria-pressed": String(cat === "전체"), text: cat });
+        b.addEventListener("click", function () {
+          bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          block.querySelectorAll(".item").forEach(function (row) {
+            row.hidden = !(cat === "전체" || row.getAttribute("data-cat") === cat);
+          });
+        });
+        bar.appendChild(b);
+      });
+      block.appendChild(bar);
+    }
+    block.appendChild(el("ul", { class: "items" }, items.map(function (it) {
+      var cat = it[catKey] || "기타";
+      return el("li", { class: "item", "data-cat": cat }, [
+        el("span", { class: "cat", text: cat }),
+        el("div", { class: "body" }, [
+          el("span", { class: "title", text: it.title || "" }),
+          it.detail ? el("div", { class: "detail" }, paras(it.detail)) : null,
+          it.impact ? el("span", { class: "impact", text: it.impact }) : null,
+          el("div", { class: "meta" }, [
+            el("span", { class: "date", text: it.date || "날짜 미확인" }),
+            it.reported ? el("span", { class: "badge", text: "보도" }) : null
+          ].concat(links(it.sources)))
+        ])
+      ]);
+    })));
+    return block;
+  }
+  app.appendChild(el("section", { style: "display:grid;gap:36px" }, [
+    el("h2", { text: "소식 해설", style: "margin:0" }),
+    newsBlock("domain", "도메인 소식", TRACK.domain.full, domain, "kind", ["사례", "방법론", "제품", "연구"]),
+    newsBlock("tech", "기술 소식", TRACK.tech.full, tech, "area", TECH_AREAS)
+  ]));
+
+  // 확인한 출처
+  var checked = data.checked || {};
+  var rows = [];
+  if ((checked.domain || []).length) rows.push([TRACK.domain.name, checked.domain]);
+  if ((checked.tech || []).length) rows.push([TRACK.tech.name, checked.tech]);
+  if (rows.length) {
+    app.appendChild(el("footer", null, [
+      el("h2", { text: "확인한 출처", style: "margin:0" }),
+      el("dl", null, [].concat.apply([], rows.map(function (r) {
+        return [el("dt", { text: r[0] }), el("dd", { class: "mono", text: r[1].join(" · ") })];
+      })))
+    ]));
+  }
+})();
+</script>
+</body>
+</html>
