@@ -156,7 +156,7 @@ footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
    {"term": "데이터 계약(Data Contract)", "meaning": "데이터를 만드는 쪽이 쓰는 쪽에게 구조 · 품질 · 갱신 주기 · 책임자를 문서로 약속하고 기계로 검사하는 방식입니다."},
    {"term": "스키마(Schema)", "meaning": "컬럼 이름 · 자료형 · 빈 값 허용 여부처럼 데이터의 구조를 정한 정의입니다."},
    {"term": "깨지는 변경(Breaking Change)", "meaning": "컬럼 삭제나 자료형 변경처럼 기존 소비자가 고치지 않으면 실패하게 되는 변경입니다."},
-   {"term": "모델 계약(Model Contract)", "meaning": "dbt 에서 모델 결과의 컬럼 이름 · 자료형 · 제약을 약속하고, 맞지 않으면 빌드를 실패시키는 설정입니다."},
+   {"term": "모델 계약(Model Contract)", "meaning": "dbt 에서 모델 결과의 컬럼 이름 · 자료형 · 제약을 약속하는 설정입니다. 빌드 전에 컬럼 이름이나 자료형이 다르면 빌드를 실패시키고, 제약은 데이터 플랫폼이 지원하는 범위에서만 강제됩니다."},
    {"term": "ODCS(Open Data Contract Standard)", "meaning": "Bitol 프로젝트가 공개한, 데이터 계약을 YAML 파일로 적는 표준입니다."},
    {"term": "서비스 수준 약속(Service-Level Agreement)", "meaning": "갱신 주기 · 가용성처럼 데이터나 서비스가 지켜야 할 수준을 정한 약속으로, 흔히 SLA 라고 줄여 씁니다."},
    {"term": "마이그레이션(Migration)", "meaning": "DB 의 테이블 · 컬럼 구조를 바꾸는 스크립트와 그 적용 과정입니다."}
