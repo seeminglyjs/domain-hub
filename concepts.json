@@ -1,5 +1,5 @@
 {
- "updatedOn": "2026-12-07",
+ "updatedOn": "2026-12-09",
  "concepts": [
   {
    "id": "2026-11-10-tech",
@@ -1791,6 +1791,166 @@
      "url": "https://docs.gitlab.com/development/database/pagination_performance_guidelines/"
     }
    ]
+  },
+  {
+   "id": "2026-12-08-tech",
+   "date": "2026-12-08",
+   "track": "tech",
+   "area": "AI·머신러닝",
+   "slug": "prompt-caching-prefix-reuse",
+   "title": "프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기",
+   "oneLine": "요청의 앞부분(접두사, Prefix)이 이전 요청과 똑같으면 그 부분에서 만든 KV 캐시를 다시 써서 입력 토큰 비용과 첫 토큰 지연을 줄이는 방법입니다.",
+   "related": null,
+   "path": "notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md",
+   "report": "reports/2026-12-08.html",
+   "sections": [
+    {
+     "heading": "왜 필요한가",
+     "body": "고객 상담 챗봇이 요청마다 3만 토큰짜리 상품 안내서와 규칙 문서를 시스템 프롬프트로 함께 보낸다고 가정합니다(예시 수치).\n질문은 몇십 토큰뿐인데 모델은 요청마다 3만 토큰을 처음부터 다시 읽고 계산합니다.\n입력 토큰 요금이 질문 수에 비례해 늘고, 긴 입력을 처리하는 동안 첫 토큰이 늦게 나옵니다.\n대화가 길어질수록 앞선 대화 기록도 매번 다시 보내므로 같은 낭비가 쌓입니다.\n프롬프트 캐싱(Prompt Caching)은 이렇게 앞부분이 반복되는 요청에서 이미 한 계산을 재사용해 이 낭비를 줄입니다."
+    },
+    {
+     "heading": "동작 원리",
+     "body": "모델은 입력 토큰을 읽으면서 토큰마다 어텐션(Attention)에 쓸 키와 값 벡터를 만들고, 이를 GPU 메모리에 KV 캐시(KV Cache)로 둡니다.\n토큰 하나의 키와 값은 그 앞에 있는 토큰들에만 의존하므로, 앞부분이 글자 하나까지 같은 두 요청은 그 구간의 KV 캐시도 똑같습니다.\n그래서 서버는 앞부분의 KV 캐시를 해시로 찾아 저장해 두고, 다음 요청이 같은 앞부분으로 시작하면 그 구간 계산을 건너뛰고 뒤쪽 새 토큰만 계산합니다.\nvLLM(오픈소스 LLM 추론 서버)은 KV 캐시를 고정 크기 블록으로 나누고, 부모 블록 해시 · 블록 안 토큰 · 추가 값(LoRA ID 등)을 묶어 블록 해시를 만들며, 꽉 찬 블록만 캐시하고 남는 블록은 LRU(Least Recently Used, 가장 오래 안 쓴 것부터 버림) 방식으로 비웁니다.\n상용 API 도 같은 원리이며, Claude API 문서는 표시한 지점까지 100% 같은 앞부분이어야 적중한다고 적고 있습니다.\n중간의 한 글자만 달라도 그 뒤 전체가 새 계산이 되므로, 변하지 않는 내용을 앞에, 자주 바뀌는 내용을 뒤에 두는 순서가 적중률을 정합니다."
+    },
+    {
+     "heading": "예시 장면",
+     "body": "가상의 여행 예약 서비스가 3만 토큰의 요금 규정과 도구 정의를 앞에 두고 사용자 질문을 뒤에 붙여 AI API 를 호출합니다(예시 수치).\n09:00 첫 요청은 캐시가 없어 앞부분 3만 토큰을 캐시에 기록하며, Claude API 기준으로 5분 유지 캐시 쓰기는 기본 입력 단가의 1.25배가 붙습니다.\n09:01 두 번째 요청부터는 같은 앞부분을 캐시에서 읽고, 캐시 읽기는 기본 입력 단가의 0.1배로 계산됩니다.\n09:30 개발자가 시스템 프롬프트 첫 줄에 현재 시각을 넣도록 바꾸자 요청마다 앞부분이 달라져 적중률이 0 이 되고, 비용과 첫 토큰 지연이 캐싱 전으로 돌아갑니다.\n시각을 질문 뒤쪽으로 옮기자 적중이 다시 회복됩니다."
+    },
+    {
+     "heading": "실무에서 확인할 점",
+     "body": "AI API 응답의 사용량 필드에서 적중 여부를 직접 확인합니다: Claude API 는 cache_creation_input_tokens 와 cache_read_input_tokens, OpenAI API 는 usage.input_tokens_details.cached_tokens 를 줍니다.\n이 값을 요청 로그와 지표로 남겨 적중률(캐시에서 읽은 토큰 ÷ 전체 입력 토큰)을 대시보드로 봅니다.\n최소 길이를 확인합니다: Claude API 는 모델마다 512~4,096 토큰 미만이면 오류 없이 캐시하지 않고, OpenAI 는 최신 모델 기준 1,024 토큰부터 캐시합니다.\n유지 시간을 확인합니다: Claude API 기본은 5분(쓸 때마다 갱신)과 1시간 선택이 있고, 요청 간격이 유지 시간보다 길면 매번 쓰기 비용만 냅니다.\nOpenAI 문서는 캐시가 기계 단위로 있고 같은 앞부분이 분당 약 15회를 넘으면 다른 기계로 흩어질 수 있다고 적으므로, 서버 여러 대에서 같은 앞부분을 보낼 때는 prompt_cache_key 로 묶는 방법을 검토합니다.\nvLLM 으로 모델을 직접 띄우면 캐시된 블록이 GPU 메모리의 KV 캐시 영역을 함께 쓰므로, 동시 요청이 늘 때 축출이 잦아지는지 적중률과 함께 봅니다."
+    },
+    {
+     "heading": "흔한 함정",
+     "body": "시각 · 요청 ID · 사용자 이름처럼 매번 바뀌는 값을 시스템 프롬프트 앞쪽에 넣으면 앞부분이 매번 달라져 캐시가 전혀 적중하지 않습니다.\n도구 목록의 순서나 설명을 요청마다 다르게 만들면 같은 결과가 됩니다: Claude API 문서는 도구 정의 변경이 tools · system · messages 캐시를 모두 무효화한다고 적습니다.\n같은 앞부분으로 병렬 요청을 한꺼번에 보내면 첫 응답이 시작되기 전까지 캐시 항목이 없어, 모두 쓰기 비용을 냅니다; 첫 요청 하나로 캐시를 만든 뒤 나머지를 보냅니다.\n여러 고객이 한 추론 서버를 함께 쓰는데 캐시를 격리하지 않으면, 응답 시간 차이로 다른 고객의 앞부분을 추측하는 공격 여지가 생기므로 vLLM 의 cache_salt 같은 격리 값을 씁니다."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "접두사(Prefix)",
+     "meaning": "요청의 처음부터 어느 지점까지 이어진 앞부분으로, 프롬프트 캐싱은 이 구간이 완전히 같을 때만 재사용합니다."
+    },
+    {
+     "term": "KV 캐시(KV Cache)",
+     "meaning": "모델이 앞선 토큰마다 계산한 어텐션의 키와 값 벡터를 GPU 메모리에 저장해 두는 공간입니다."
+    },
+    {
+     "term": "첫 토큰 지연(Time To First Token)",
+     "meaning": "요청을 보낸 뒤 모델이 첫 출력 토큰을 내놓기까지 걸리는 시간입니다."
+    },
+    {
+     "term": "캐시 적중률(Cache Hit Rate)",
+     "meaning": "전체 입력 토큰 가운데 캐시에서 읽어 계산을 건너뛴 토큰의 비율입니다."
+    },
+    {
+     "term": "vLLM",
+     "meaning": "KV 캐시를 블록 단위로 관리하며 자동 접두사 캐싱을 지원하는 오픈소스 LLM 추론 서버입니다."
+    },
+    {
+     "term": "LRU(Least Recently Used)",
+     "meaning": "공간이 모자랄 때 가장 오래 쓰지 않은 항목부터 버리는 축출 방식입니다."
+    },
+    {
+     "term": "캐시 솔트(Cache Salt)",
+     "meaning": "같은 값을 가진 요청끼리만 캐시를 공유하도록 해시에 섞는 격리 값입니다."
+    }
+   ],
+   "sources": [
+    {
+     "label": "Claude API 문서: Prompt caching",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+     "label": "OpenAI API 문서: Prompt caching",
+     "url": "https://developers.openai.com/api/docs/guides/prompt-caching"
+    },
+    {
+     "label": "vLLM 설계 문서: Automatic Prefix Caching",
+     "url": "https://docs.vllm.ai/en/latest/design/prefix_caching/"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-09-tech",
+   "date": "2026-12-09",
+   "track": "tech",
+   "area": "서버",
+   "slug": "keep-alive-idle-timeout-ordering",
+   "title": "연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유",
+   "oneLine": "로드 밸런서와 서버가 같은 TCP 연결을 재사용할 때, 서버 쪽 유휴 타임아웃을 로드 밸런서보다 길게 두어야 이미 닫힌 연결로 요청을 보내는 일을 막을 수 있습니다.",
+   "related": "Kueue 소식처럼 자원을 확보한 뒤에 일을 받는 설계와, 서버가 연결을 닫기 전에 앞단이 먼저 정리하게 하는 이 개념은 순서를 맞춘다는 점에서 이어집니다.",
+   "path": "notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md",
+   "report": "reports/2026-12-09.html",
+   "sections": [
+    {
+     "heading": "왜 필요한가",
+     "body": "로드 밸런서 뒤에서 도는 웹 서비스에서 하루에 몇 건씩 원인을 알 수 없는 502 Bad Gateway 가 나는 경우가 있습니다.\n서버 로그에는 해당 요청이 아예 기록되지 않아서, 서버는 멀쩡하다고 판단하기 쉽습니다.\n이 오류는 트래픽이 한산한 시간에 더 자주 보이고, 부하를 올려 재현하려 하면 오히려 사라집니다.\n원인은 로드 밸런서와 서버가 같은 TCP 연결을 재사용하면서, 서버가 먼저 연결을 닫는 순간 로드 밸런서가 그 연결로 요청을 보내는 데 있습니다."
+    },
+    {
+     "heading": "동작 원리",
+     "body": "HTTP/1.1 의 연결 재사용(Keep-Alive)은 요청 하나가 끝난 뒤에도 TCP 연결을 닫지 않고 다음 요청에 다시 쓰는 방식입니다.\n연결을 새로 맺는 비용(TCP 핸드셰이크, TLS 협상)을 아끼려고 로드 밸런서는 서버 쪽 연결을 풀에 모아 두고 재사용합니다.\n양쪽은 각자 유휴 타임아웃(Idle Timeout)을 갖고 있어서, 정해진 시간 동안 요청이 없으면 자기 쪽에서 연결을 닫습니다.\n서버가 먼저 닫으면 FIN 패킷이 로드 밸런서에 도착하기 전의 아주 짧은 틈에 로드 밸런서가 그 연결로 요청을 보낼 수 있고, 서버는 RST 로 응답해 요청이 실패합니다.\n로드 밸런서 쪽 타임아웃이 더 짧으면 연결을 닫는 쪽이 항상 로드 밸런서이므로, 로드 밸런서가 닫힌 연결을 재사용하는 일이 생기지 않습니다.\nAWS 의 ALB(Application Load Balancer, AWS 의 HTTP 로드 밸런서) 문서는 유휴 타임아웃 기본값을 60초로 두고, 애플리케이션의 유휴 타임아웃을 로드 밸런서보다 길게 설정하라고 권고합니다."
+    },
+    {
+     "heading": "예시 장면",
+     "body": "가상의 예약 서비스가 ALB 뒤에 Spring Boot 서버 세 대를 두고, 서버의 연결 재사용 대기 시간을 20초로 두었다고 가정합니다(예시 수치입니다).\n새벽 3시 00분 00초에 요청 하나가 서버 A 와의 연결 1번으로 처리되고, 그 뒤로 이 연결에는 요청이 없습니다.\n3시 00분 20초에 서버 A 가 연결 1번을 닫으려고 FIN 을 보내는데, 같은 순간 새 예약 조회 요청이 들어와 ALB 가 아직 열려 있다고 알고 있는 연결 1번을 선택합니다.\n서버 A 는 이미 닫은 연결로 들어온 요청에 RST 로 응답하고, ALB 는 사용자에게 502 를 돌려줍니다.\n서버의 대기 시간을 65초로 늘리면 ALB 가 60초에 먼저 연결을 정리하므로 같은 장면이 다시 생기지 않습니다."
+    },
+    {
+     "heading": "실무에서 확인할 점",
+     "body": "Spring Boot 의 내장 Tomcat 은 server.tomcat.keep-alive-timeout 으로 다음 요청을 기다리는 시간을 정하고, 이 값을 지정하지 않으면 connectionTimeout 값을 씁니다.\nTomcat 문서에 따르면 connectionTimeout 의 코드 기본값은 60000ms 이고, Tomcat 배포판의 기본 server.xml 은 20000ms 로 둡니다. 실제로 쓰이는 값을 설정 파일에서 직접 확인합니다.\nNode.js 로 띄운 Next.js 서버는 http 서버의 keepAliveTimeout 기본값이 5초라서, 로드 밸런서 뒤에 두면 이 값을 로드 밸런서보다 길게 올려야 합니다.\nnginx 를 서버 앞의 리버스 프록시로 둘 때는 upstream 의 keepalive_timeout(기본 60초)이 뒤쪽 애플리케이션의 대기 시간보다 짧은지 확인합니다.\n지표로는 로드 밸런서의 502 건수와 서버 접근 로그 건수를 같은 시간대로 비교합니다. 로드 밸런서에만 502 가 찍히고 서버에는 기록이 없다면 이 문제를 먼저 의심합니다.\n규칙은 한 줄로 정리할 수 있습니다: 앞단으로 갈수록 유휴 타임아웃을 짧게, 뒷단으로 갈수록 길게 둡니다."
+    },
+    {
+     "heading": "흔한 함정",
+     "body": "로드 밸런서의 유휴 타임아웃만 늘리고 서버 값은 그대로 두면, 서버가 먼저 닫는 틈이 오히려 넓어져 502 가 늘어납니다.\n요청 처리 시간 제한(읽기 타임아웃)과 연결 재사용 대기 시간을 같은 설정으로 착각해, 엉뚱한 값을 늘리고 문제가 사라지지 않는 경우가 많습니다.\n로드 밸런서와 서버 사이에 nginx · 서비스 메시 프록시가 한 단계 더 있으면 각 구간마다 순서를 맞춰야 하며, 한 구간만 맞추면 다른 구간에서 같은 오류가 납니다."
+    }
+   ],
+   "glossary": [
+    {
+     "term": "연결 재사용(Keep-Alive)",
+     "meaning": "HTTP 요청이 끝난 뒤에도 TCP 연결을 닫지 않고 다음 요청에 다시 쓰는 방식입니다."
+    },
+    {
+     "term": "유휴 타임아웃(Idle Timeout)",
+     "meaning": "연결에 오가는 데이터가 없을 때 연결을 닫기 전까지 기다리는 시간입니다."
+    },
+    {
+     "term": "ALB",
+     "meaning": "Application Load Balancer 의 약자로, AWS 가 제공하는 HTTP · HTTPS 로드 밸런서입니다."
+    },
+    {
+     "term": "FIN · RST",
+     "meaning": "FIN 은 TCP 연결을 정상적으로 닫겠다는 신호이고, RST 는 연결을 즉시 끊는 신호입니다."
+    },
+    {
+     "term": "Tomcat",
+     "meaning": "Spring Boot 가 기본으로 내장해 HTTP 요청을 받는 Java 서버입니다."
+    },
+    {
+     "term": "리버스 프록시(Reverse Proxy)",
+     "meaning": "클라이언트 요청을 대신 받아 뒤쪽 서버로 넘겨 주는 서버입니다."
+    }
+   ],
+   "sources": [
+    {
+     "label": "AWS ELB 문서: Edit attributes for your Application Load Balancer (Connection idle timeout)",
+     "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html"
+    },
+    {
+     "label": "Apache Tomcat 10.1 문서: The HTTP Connector (keepAliveTimeout · connectionTimeout)",
+     "url": "https://tomcat.apache.org/tomcat-10.1-doc/config/http.html"
+    },
+    {
+     "label": "Spring Boot 문서: Common Application Properties (server.tomcat.keep-alive-timeout)",
+     "url": "https://docs.spring.io/spring-boot/appendix/application-properties/index.html"
+    },
+    {
+     "label": "nginx 문서: ngx_http_upstream_module (keepalive_timeout)",
+     "url": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html#keepalive"
+    },
+    {
+     "label": "Node.js 문서: http server.keepAliveTimeout",
+     "url": "https://nodejs.org/api/http.html#serverkeepalivetimeout"
+    }
+   ]
   }
  ],
  "weeks": [
@@ -1813,6 +1973,8 @@
   "2026-12-02",
   "2026-12-03",
   "2026-12-04",
-  "2026-12-07"
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09"
  ]
 }

@@ -5,6 +5,7 @@
 | 용어 | 뜻 | 나온 글 |
 |---|---|---|
 | @Cacheable | Spring 에서 메서드 결과를 캐시에 저장하고 같은 인자로 다시 호출하면 저장된 값을 돌려주게 하는 애너테이션입니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) |
+| ALB | Application Load Balancer 의 약자로, AWS 가 제공하는 HTTP · HTTPS 로드 밸런서입니다. | [연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유](notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md) |
 | ANALYZE | 테이블의 값 분포 통계를 새로 모아 질의 계획기가 알맞은 실행 계획을 고르게 하는 PostgreSQL 명령입니다. | [대량 적재(Bulk Loading) — PostgreSQL 에 수백만 행을 빠르게 넣기](notes/tech/high-volume-processing/2026-11-18-bulk-loading.md) |
 | AnalysisTemplate | Argo Rollouts 에서 어떤 지표를 얼마 간격으로 재고 무엇을 성공 · 실패로 볼지 정의하는 리소스입니다. | [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) |
 | Argo Rollouts | Kubernetes 에서 카나리 · 블루그린 배포와 지표 기반 승격 · 롤백을 수행하는 오픈소스 컨트롤러입니다. | [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) |
@@ -13,8 +14,11 @@
 | COPY | 테이블과 파일 · DB 연결(STDIN · STDOUT) 사이에서 여러 행을 한 명령으로 넣거나 꺼내는 PostgreSQL 전용 명령입니다. | [대량 적재(Bulk Loading) — PostgreSQL 에 수백만 행을 빠르게 넣기](notes/tech/high-volume-processing/2026-11-18-bulk-loading.md) |
 | DTO 프로젝션(DTO Projection) | 엔티티 전체 대신 화면에 필요한 열만 골라 전용 객체로 조회하는 방식입니다. | [요청 끝까지 열린 영속성 컨텍스트(OSIV, Open Session in View): Spring 이 DB 커넥션을 오래 잡는 이유](notes/tech/framework/2026-11-23-open-session-in-view.md) |
 | Debezium | DB 변경 로그를 읽어 Kafka 로 보내는 오픈소스 변경 데이터 캡처(CDC, Change Data Capture) 도구입니다. | [트랜잭셔널 아웃박스(Transactional Outbox): DB 저장과 발행할 메시지 기록을 한 트랜잭션으로 묶기](notes/tech/architecture/2026-12-02-transactional-outbox.md) |
+| FIN · RST | FIN 은 TCP 연결을 정상적으로 닫겠다는 신호이고, RST 는 연결을 즉시 끊는 신호입니다. | [연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유](notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md) |
 | HikariCP | Spring Boot 가 기본으로 쓰는 JDBC 커넥션 풀 라이브러리입니다. | [요청 끝까지 열린 영속성 컨텍스트(OSIV, Open Session in View): Spring 이 DB 커넥션을 오래 잡는 이유](notes/tech/framework/2026-11-23-open-session-in-view.md) · [가상 스레드(Virtual Thread)와 고정(Pinning): 적은 OS 스레드로 많은 요청을 기다리게 하기](notes/tech/language/2026-11-25-virtual-threads-and-pinning.md) |
 | JFR | JDK Flight Recorder 의 약자이며, JVM 안에서 이벤트를 낮은 비용으로 기록하는 내장 도구입니다. | [가상 스레드(Virtual Thread)와 고정(Pinning): 적은 OS 스레드로 많은 요청을 기다리게 하기](notes/tech/language/2026-11-25-virtual-threads-and-pinning.md) |
+| KV 캐시(KV Cache) | 모델이 앞선 토큰마다 계산한 어텐션의 키와 값 벡터를 GPU 메모리에 저장해 두는 공간입니다. | [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
+| LRU(Least Recently Used) | 공간이 모자랄 때 가장 오래 쓰지 않은 항목부터 버리는 축출 방식입니다. | [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
 | Linkerd | Kubernetes 에서 서비스 사이 통신에 재시도 · 시간 초과 · 암호화를 붙이는 서비스 메시(Service Mesh) 도구입니다. | [재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기](notes/tech/overload/2026-11-30-retry-storm-backoff-jitter-budget.md) |
 | Marquez | OpenLineage 이벤트를 받아 메타데이터를 모으고 보여 주는 LF AI & Data 재단의 참조 구현입니다. | [데이터 계보(Data Lineage) — 숫자가 어디서 왔는지 거슬러 찾기](notes/domain/data-quality-lineage/2026-11-13-data-lineage.md) |
 | MetricFlow | dbt Semantic Layer 에서 지표 정의를 읽고 요청에 맞는 조인 · 집계 SQL 을 만들어 데이터 웨어하우스에서 실행하게 하는 엔진입니다. | [시맨틱 레이어(Semantic Layer) — 지표 정의를 한 곳에 두기](notes/domain/semantic-layer/2026-11-10-semantic-layer.md) |
@@ -28,7 +32,7 @@
 | SIGTERM | 프로세스에 정상 종료를 요청하는 신호이며, 프로세스가 받아서 정리 작업을 할 수 있습니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | ShedLock | 정기 작업이 여러 서버에서 겹쳐 돌지 않도록 DB · Redis 등에 락을 거는 Java 라이브러리입니다. | [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) |
 | TTL(Time To Live) | 캐시 항목이 저장된 뒤 만료될 때까지의 시간입니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) |
-| Tomcat | Spring Boot 웹 애플리케이션이 기본으로 내장하는 Java 웹 서버이자 서블릿 컨테이너입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) |
+| Tomcat | Spring Boot 웹 애플리케이션이 기본으로 내장하는 Java 웹 서버이자 서블릿 컨테이너입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) · [연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유](notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md) |
 | Unity Catalog | Databricks 의 데이터 · 권한 · 계보 관리 기능으로, Databricks 에서 실행한 쿼리의 계보를 자동으로 남깁니다. | [데이터 계보(Data Lineage) — 숫자가 어디서 왔는지 거슬러 찾기](notes/domain/data-quality-lineage/2026-11-13-data-lineage.md) |
 | VLDB(Very Large Data Bases) | 데이터베이스 분야의 국제 학회로, 이 글의 확률적 조기 만료 논문이 실린 곳입니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) |
 | WAL(Write-Ahead Log) | PostgreSQL 이 데이터 파일을 바꾸기 전에 변경 내용을 먼저 적어 두는 기록 파일로, 계속 보관하면 시점 복구에 씁니다. | [복구 시간 목표 · 복구 시점 목표(RTO · RPO, Recovery Time · Point Objective) — 얼마나 빨리, 어디까지 되살릴지 정하기](notes/tech/incident-response/2026-11-16-rto-rpo.md) |
@@ -42,7 +46,7 @@
 | pg_stat_statements | PostgreSQL 에서 질의별 실행 횟수와 평균 실행 시간을 모아 보여 주는 확장입니다. | [키셋 페이지네이션(Keyset Pagination): OFFSET 없이 큰 테이블을 끝까지 나눠 조회하기](notes/tech/high-volume-processing/2026-12-07-keyset-pagination.md) |
 | preStop 훅(preStop Hook) | Kubernetes 가 컨테이너에 종료 신호를 보내기 전에 컨테이너 안에서 실행하는 명령이나 HTTP 호출입니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | somaxconn | Linux 에서 listen 대기열 길이의 상한을 정하는 커널 설정 값(net.core.somaxconn)입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) |
-| vLLM | PagedAttention 으로 KV 캐시를 작은 블록 단위로 관리하는 오픈소스 언어 모델 서빙 엔진입니다. | [KV 캐시(KV Cache): 문맥이 길어질수록 GPU 메모리를 더 많이 차지하는 이유](notes/tech/ai-ml/2026-11-26-kv-cache-gpu-memory.md) · [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) · [추측 디코딩(Speculative Decoding): 작은 모델이 초안을 쓰고 큰 모델이 한 번에 검증하기](notes/tech/ai-ml/2026-12-03-speculative-decoding.md) |
+| vLLM | PagedAttention 으로 KV 캐시를 작은 블록 단위로 관리하는 오픈소스 언어 모델 서빙 엔진입니다. | [KV 캐시(KV Cache): 문맥이 길어질수록 GPU 메모리를 더 많이 차지하는 이유](notes/tech/ai-ml/2026-11-26-kv-cache-gpu-memory.md) · [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) · [추측 디코딩(Speculative Decoding): 작은 모델이 초안을 쓰고 큰 모델이 한 번에 검증하기](notes/tech/ai-ml/2026-12-03-speculative-decoding.md) · [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
 | 가비지 컬렉션(Garbage Collection) | JVM 같은 런타임이 쓰지 않는 메모리를 회수하는 작업으로, 이 동안 애플리케이션 스레드가 잠시 멈출 수 있습니다. | [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) |
 | 가상 스레드(Virtual Thread) | Java 21 부터 정식 기능이 된, 운영체제 스레드보다 훨씬 가볍게 많이 만들 수 있는 JVM 관리 스레드입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) · [가상 스레드(Virtual Thread)와 고정(Pinning): 적은 OS 스레드로 많은 요청을 기다리게 하기](notes/tech/language/2026-11-25-virtual-threads-and-pinning.md) |
 | 거절 샘플링(Rejection Sampling) | 후보를 확률에 따라 받아들이거나 거절해 원하는 분포를 정확히 따르게 하는 샘플링 방법입니다. | [추측 디코딩(Speculative Decoding): 작은 모델이 초안을 쓰고 큰 모델이 한 번에 검증하기](notes/tech/ai-ml/2026-12-03-speculative-decoding.md) |
@@ -68,6 +72,7 @@
 | 동점 해소 열(Tie-breaker Column) | 정렬 키 값이 같은 행들의 순서를 하나로 정하기 위해 정렬 끝에 붙이는 고유한 열입니다. | [키셋 페이지네이션(Keyset Pagination): OFFSET 없이 큰 테이블을 끝까지 나눠 조회하기](notes/tech/high-volume-processing/2026-12-07-keyset-pagination.md) |
 | 디코드(Decode) | 토큰을 하나씩 만들며 KV 캐시를 한 칸씩 늘려 가는 단계입니다. | [KV 캐시(KV Cache): 문맥이 길어질수록 GPU 메모리를 더 많이 차지하는 이유](notes/tech/ai-ml/2026-11-26-kv-cache-gpu-memory.md) |
 | 라우터(Router) | 토큰마다 각 전문가에 점수를 매기고 계산에 쓸 전문가를 고르는 작은 네트워크입니다. | [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) |
+| 리버스 프록시(Reverse Proxy) | 클라이언트 요청을 대신 받아 뒤쪽 서버로 넘겨 주는 서버입니다. | [연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유](notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md) |
 | 리스(Lease) | 정해진 시간이 지나면 저절로 풀리는 락으로, 락을 쥔 서버가 죽어도 영원히 잠기지 않게 합니다. | [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) |
 | 리틀의 법칙(Little's Law) | 시스템 안의 평균 요청 수는 평균 도착률과 평균 체류 시간의 곱과 같다는 대기 이론의 관계식입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) |
 | 마이그레이션(Migration) | DB 의 테이블 · 컬럼 구조를 바꾸는 스크립트와 그 적용 과정입니다. | [데이터 계약(Data Contract) — 데이터를 넘기는 쪽과 받는 쪽의 약속](notes/domain/data-contracts/2026-11-11-data-contract.md) |
@@ -97,11 +102,13 @@
 | 어텐션(Attention) | 새 토큰이 앞 토큰들 가운데 어느 것을 얼마나 참고할지 계산하는 트랜스포머의 핵심 층입니다. | [KV 캐시(KV Cache): 문맥이 길어질수록 GPU 메모리를 더 많이 차지하는 이유](notes/tech/ai-ml/2026-11-26-kv-cache-gpu-memory.md) |
 | 엔드포인트 슬라이스(EndpointSlice) | Kubernetes 서비스가 요청을 보낼 파드 주소 목록을 담는 객체입니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | 연결 대기열(Accept Queue) | 운영체제가 연결 수립을 끝냈지만 서버 프로그램이 아직 받아 가지 않은 연결을 쌓아 두는 자리입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) |
+| 연결 재사용(Keep-Alive) | HTTP 요청이 끝난 뒤에도 TCP 연결을 닫지 않고 다음 요청에 다시 쓰는 방식입니다. | [연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유](notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md) |
 | 영속성 컨텍스트(Persistence Context) | JPA 가 조회해 온 엔티티를 기억하고 변경을 추적하는 작업 공간입니다. | [요청 끝까지 열린 영속성 컨텍스트(OSIV, Open Session in View): Spring 이 DB 커넥션을 오래 잡는 이유](notes/tech/framework/2026-11-23-open-session-in-view.md) |
 | 오프셋(OFFSET) | 결과의 앞쪽 n개 행을 건너뛰라는 SQL 절이며, 건너뛴 행도 DB 가 정렬 순서대로 모두 읽어야 합니다. | [키셋 페이지네이션(Keyset Pagination): OFFSET 없이 큰 테이블을 끝까지 나눠 조회하기](notes/tech/high-volume-processing/2026-12-07-keyset-pagination.md) |
 | 온톨로지(Ontology) | 어떤 분야의 개념과 개념 사이 관계를 정해 둔 체계로, 여기서는 업무 용어의 승인된 의미를 담습니다. | [시맨틱 레이어(Semantic Layer) — 지표 정의를 한 곳에 두기](notes/domain/semantic-layer/2026-11-10-semantic-layer.md) |
 | 용량 계수(Capacity Factor) | 전문가 하나가 한 배치에서 받을 수 있는 토큰 수를 평균의 몇 배까지 허용할지 정하는 값입니다. | [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) |
 | 웜 스탠바이(Warm Standby) | 작은 규모로 계속 돌아가는 사본을 복구 지역에 두고, 장애 때 규모만 키우는 재해 복구 방식입니다. | [복구 시간 목표 · 복구 시점 목표(RTO · RPO, Recovery Time · Point Objective) — 얼마나 빨리, 어디까지 되살릴지 정하기](notes/tech/incident-response/2026-11-16-rto-rpo.md) |
+| 유휴 타임아웃(Idle Timeout) | 연결에 오가는 데이터가 없을 때 연결을 닫기 전까지 기다리는 시간입니다. | [연결 재사용(Keep-Alive)과 유휴 타임아웃(Idle Timeout) 순서: 로드 밸런서 뒤에서 가끔 502 가 나는 이유](notes/tech/server/2026-12-09-keep-alive-idle-timeout-ordering.md) |
 | 이중 쓰기(Dual Write) | DB 와 메시지 브로커처럼 서로 다른 두 저장소에 따로 쓰면서 둘 다 성공하기를 기대하는 방식입니다. | [트랜잭셔널 아웃박스(Transactional Outbox): DB 저장과 발행할 메시지 기록을 한 트랜잭션으로 묶기](notes/tech/architecture/2026-12-02-transactional-outbox.md) |
 | 자격 조건(Eligibility) | 법이나 업무상 반드시 지켜야 하는 조건으로, 어긋나는 후보를 가장 먼저 제외합니다. | [다음 최선 행동(Next Best Action) — 걸러내기와 점수 매기기로 지금 할 제안 하나 고르기](notes/domain/recommendation-systems/2026-11-17-next-best-action.md) |
 | 자동 롤백(Automated Rollback) | 지표 판정이 실패하면 사람의 조작 없이 기존 버전으로 트래픽을 되돌리는 동작입니다. | [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) |
@@ -114,6 +121,7 @@
 | 적합성 조건(Suitability) | 고객에게 실제로 도움이 되는 제안인지를 보고 맞지 않는 후보를 제외하는 조건입니다. | [다음 최선 행동(Next Best Action) — 걸러내기와 점수 매기기로 지금 할 제안 하나 고르기](notes/domain/recommendation-systems/2026-11-17-next-best-action.md) |
 | 전문가 병렬화(Expert Parallelism) | 전문가를 여러 GPU 에 나눠 두고 토큰을 그 전문가가 있는 GPU 로 보내 계산하는 방식입니다. | [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) |
 | 전문가(Expert) | MoE 층 안에서 토큰을 처리하는 여러 피드포워드 블록 가운데 하나입니다. | [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) |
+| 접두사(Prefix) | 요청의 처음부터 어느 지점까지 이어진 앞부분으로, 프롬프트 캐싱은 이 구간이 완전히 같을 때만 재사용합니다. | [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
 | 접촉 정책(Contact Policy) | 노출 · 클릭 · 무시 횟수를 기간별로 집계해 같은 행동을 일정 기간 노출하지 않는 규칙입니다. | [다음 최선 행동(Next Best Action) — 걸러내기와 점수 매기기로 지금 할 제안 하나 고르기](notes/domain/recommendation-systems/2026-11-17-next-best-action.md) |
 | 종료 유예 시간(terminationGracePeriodSeconds) | Kubernetes 가 파드 종료를 시작한 뒤 SIGKILL 을 보내기까지 기다리는 최대 시간이며, 기본값은 30초입니다. preStop 훅이 실행되는 시간도 이 안에 포함됩니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | 죽은 튜플(Dead Tuple) | 지워졌고 어떤 트랜잭션에게도 더 이상 보이지 않아 회수할 수 있는 행 버전입니다. | [다중 버전 동시성 제어(MVCC, Multi-Version Concurrency Control) 와 VACUUM: PostgreSQL 에 죽은 튜플(Dead Tuple)이 쌓이는 이유](notes/tech/database/2026-11-20-postgresql-mvcc-vacuum-dead-tuples.md) |
@@ -125,12 +133,15 @@
 | 지터(Jitter) | 대기 시간에 무작위 값을 더해 여러 클라이언트의 재시도 시각을 흩뜨리는 방법입니다. | [재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기](notes/tech/overload/2026-11-30-retry-storm-backoff-jitter-budget.md) |
 | 지표(Metric) | 매출 · 객단가처럼 원천 값을 집계해 업무 판단에 쓰는 숫자입니다. | [시맨틱 레이어(Semantic Layer) — 지표 정의를 한 곳에 두기](notes/domain/semantic-layer/2026-11-10-semantic-layer.md) |
 | 직접 버퍼(Direct Buffer) | NIO 가 입출력 복사를 줄이려고 힙 바깥에 잡는 메모리 버퍼입니다. | [컨테이너 메모리 제한(Container Memory Limit)과 JVM: 힙 밖 메모리(Off-Heap Memory)까지 계산해야 OOM Kill 을 피한다](notes/tech/system/2026-11-24-container-memory-limit-jvm-off-heap.md) |
+| 첫 토큰 지연(Time To First Token) | 요청을 보낸 뒤 모델이 첫 출력 토큰을 내놓기까지 걸리는 시간입니다. | [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
 | 체크포인트(Checkpoint) | 메모리에서 바뀐 데이터 페이지를 모두 디스크에 기록하는 시점으로, 잦아지면 디스크 쓰기가 늘어납니다. | [대량 적재(Bulk Loading) — PostgreSQL 에 수백만 행을 빠르게 넣기](notes/tech/high-volume-processing/2026-11-18-bulk-loading.md) |
 | 초안 모델(Draft Model) | 대상 모델보다 작고 빠르며 다음 토큰 후보를 먼저 제안하는 모델입니다. | [추측 디코딩(Speculative Decoding): 작은 모델이 초안을 쓰고 큰 모델이 한 번에 검증하기](notes/tech/ai-ml/2026-12-03-speculative-decoding.md) |
 | 최소 한 번 전달(At-Least-Once Delivery) | 메시지가 사라지지는 않지만 같은 메시지가 두 번 이상 전달될 수 있는 보장 수준입니다. | [트랜잭셔널 아웃박스(Transactional Outbox): DB 저장과 발행할 메시지 기록을 한 트랜잭션으로 묶기](notes/tech/architecture/2026-12-02-transactional-outbox.md) |
 | 카나리 배포(Canary Release) | 새 버전을 일부 서버나 일부 트래픽에만 먼저 내보내 평가한 뒤 단계적으로 넓히는 배포 방식입니다. | [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) |
 | 캐리어 스레드(Carrier Thread) | 가상 스레드를 실제로 실행하는 플랫폼 스레드이며, 기본적으로 CPU 코어 수만큼 있습니다. | [가상 스레드(Virtual Thread)와 고정(Pinning): 적은 OS 스레드로 많은 요청을 기다리게 하기](notes/tech/language/2026-11-25-virtual-threads-and-pinning.md) |
 | 캐시 미스(Cache Miss) | 요청한 값이 캐시에 없어 원래 저장소에서 다시 읽거나 계산해야 하는 상황입니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) |
+| 캐시 솔트(Cache Salt) | 같은 값을 가진 요청끼리만 캐시를 공유하도록 해시에 섞는 격리 값입니다. | [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
+| 캐시 적중률(Cache Hit Rate) | 전체 입력 토큰 가운데 캐시에서 읽어 계산을 건너뛴 토큰의 비율입니다. | [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) |
 | 커넥션 풀(Connection Pool) | DB 연결을 미리 몇 개 열어 두고 요청마다 빌려 쓰는 구조로, 개수가 정해져 있어 다 쓰이면 나머지 요청이 기다립니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) · [요청 끝까지 열린 영속성 컨텍스트(OSIV, Open Session in View): Spring 이 DB 커넥션을 오래 잡는 이유](notes/tech/framework/2026-11-23-open-session-in-view.md) |
 | 커서(Cursor) | API 에서 클라이언트가 다음 페이지를 요청할 때 전달하는 위치 표시 값이며, 키셋 방식에서는 직전 페이지 마지막 행의 정렬 키 값입니다. | [키셋 페이지네이션(Keyset Pagination): OFFSET 없이 큰 테이블을 끝까지 나눠 조회하기](notes/tech/high-volume-processing/2026-12-07-keyset-pagination.md) |
 | 컨테이너 메모리 제한(Container Memory Limit) | 컨테이너 하나가 쓸 수 있는 메모리 상한이며, 메모리 사용량이 제한에 닿고 페이지 캐시 같은 메모리를 회수해도 줄일 수 없으면 커널이 그 안의 프로세스를 강제로 종료합니다. | [컨테이너 메모리 제한(Container Memory Limit)과 JVM: 힙 밖 메모리(Off-Heap Memory)까지 계산해야 OOM Kill 을 피한다](notes/tech/system/2026-11-24-container-memory-limit-jvm-off-heap.md) |
