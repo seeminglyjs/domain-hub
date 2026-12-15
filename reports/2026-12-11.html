@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 날짜별 읽을거리. 맨 위 핵심 3건, 그다음 개념 풀이 한 편(긴 글), 그 아래 도메인 · 기술 소식 해설 */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --fg: #1c1b19;
+  --muted: #615f59;
+  --line: #e4e1da;
+  --accent: #2f5fb3;
+  --domain: #0f7c74;
+  --tech: #5a4bc2;
+  --warn-bg: #fff3d6;
+  --warn-fg: #7a5600;
+  --chip-bg: #efede8;
+  --code-bg: #f1efe9;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+    --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+    --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+  --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+  --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 var(--font-body); padding: 0 16px; word-break: keep-all; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.range { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px/1.5 var(--font-mono); color: var(--muted); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tally a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); text-decoration: none; font-size: 13px; }
+.tally a:hover { border-color: var(--muted); }
+.tally b { font: 500 13px var(--font-mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+
+/* 핵심 */
+.highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hl { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.hl .rank { grid-row: span 3; font: 500 26px/1 var(--font-mono); color: var(--c); padding-top: 2px; }
+.hl .who { font-size: 12px; font-weight: 600; color: var(--c); }
+.hl .title { font-size: 17px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.hl .impact { color: var(--muted); min-width: 0; }
+
+/* 개념 풀이 */
+.concepts { display: grid; gap: 28px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 28px 32px; display: grid; gap: 18px; scroll-margin-top: 16px; }
+.concept .tag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; font-weight: 600; color: var(--c); }
+.concept .tag .area { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--c); }
+.concept h3 { margin: 0; font-size: clamp(21px, 4vw, 26px); line-height: 1.35; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.concept .oneline { margin: 0; font-size: 16px; line-height: 1.7; padding: 12px 16px; border-radius: 8px; background: var(--chip-bg); }
+.concept .related { margin: 0; font-size: 13px; color: var(--muted); }
+.concept .related::before { content: "그날 소식과 연결 · "; font-weight: 600; color: var(--fg); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.csec { display: grid; gap: 6px; scroll-margin-top: 16px; }
+.csec h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.csec h4 .n { font: 500 13px var(--font-mono); color: var(--c); margin-right: 8px; }
+.csec p { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.csec p + p { margin-top: 8px; }
+pre.code { margin: 6px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--code-bg); font: 13px/1.6 var(--font-mono); overflow-x: auto; max-width: 100%; }
+.code-note { font-size: 12px; color: var(--muted); }
+.glossary { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; padding: 14px 16px; border-radius: 8px; background: var(--chip-bg); font-size: 14px; }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.refs { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.refs a { overflow-wrap: anywhere; }
+
+/* 소식 해설 */
+.block { display: grid; gap: 0; scroll-margin-top: 16px; }
+.section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 10px; border-bottom: 2px solid var(--c); }
+.section-head h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.section-head .note { color: var(--muted); font-size: 13px; }
+.section-head .count { margin-left: auto; font: 13px var(--font-mono); color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 2px; }
+.filters button { font: 500 13px var(--font-body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item .cat { align-self: start; justify-self: start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.item .body { display: grid; gap: 6px; min-width: 0; }
+.item .title { font-weight: 600; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.item .detail { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.item .detail p { margin: 0; }
+.item .detail p + p { margin-top: 8px; }
+.item .impact { justify-self: start; max-width: 68ch; padding: 8px 12px; border-radius: 8px; background: var(--chip-bg); overflow-wrap: anywhere; }
+.item .impact::before { content: "확인할 점 · "; font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta .date { font-family: var(--font-mono); }
+.meta a { overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-fg); }
+.empty { padding: 18px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+footer { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+footer dt { font-weight: 600; color: var(--fg); }
+footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nodata { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .wrap { padding-block: 24px 48px; gap: 32px; }
+  .hl { grid-template-columns: 1fr; padding: 16px; }
+  .hl .rank { grid-row: auto; font-size: 18px; }
+  .concept { padding: 20px 18px; }
+  .item { grid-template-columns: 1fr; gap: 8px; }
+  .glossary, footer dl { grid-template-columns: 1fr; }
+  .glossary dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <p class="nodata">보고서 데이터가 없습니다.</p>
+</main>
+
+<!-- 루틴은 아래 JSON 한 덩어리만 바꿔 넣는다. 그 밖의 줄은 고치지 않는다. -->
+<script id="digest-data" type="application/json">{"date": "2026-12-11", "weekday": "금", "range": {"from": "12-10 10:00", "to": "12-11 10:00"}, "generatedAt": null, "highlights": [{"track": "tech", "title": "PostgreSQL 19 의 REPACK (CONCURRENTLY) 가 오래된 스냅샷에서 테이블을 빈 것처럼 보이게 하는 문제를 막는 확장 pg_repack_safe 1.0.0 이 나왔습니다.", "impact": "PostgreSQL 19 로 올릴 계획이라면 REPEATABLE READ 트랜잭션 · pg_dump · 논리 복제 초기 복사가 REPACK 과 겹치는 시간대가 있는지 먼저 확인합니다."}, {"track": "tech", "title": "Kubernetes 용 PostgreSQL 오퍼레이터 CloudNativePG 1.31.0 과 1.30.3 이 나왔고, 역할 비밀번호 검증 값이 로그에 남을 수 있던 보안 문제가 함께 공지되었습니다.", "impact": "initdb import 의 monolith 방식으로 클러스터를 만든 적이 있다면 그때 로그를 보관하는지 확인하고, 보관했다면 비밀번호를 바꿉니다."}, {"track": "tech", "title": "LinkedIn 이 베어메탈 서버 50만 대 위에서 직접 운영하는 Kubernetes 플랫폼을 유지보수 구역 단위로 나눠 패치한다고 설명했습니다.", "impact": "노드를 비우는 작업이 상태를 가진 워크로드를 안전하게 옮기는지 확인하는 단계가 배포 파이프라인에 있는지 점검합니다."}], "concepts": [{"track": "tech", "area": "DB", "title": "트랜잭션 격리 수준(Transaction Isolation Level)과 갱신 손실(Lost Update): PostgreSQL Read Committed 에서 재고 숫자가 틀어지는 이유", "oneLine": "트랜잭션 격리 수준은 동시에 도는 트랜잭션이 서로의 변경을 어디까지 보게 할지 정하는 규칙이며, 수준마다 막아 주는 이상 현상과 애플리케이션이 맡아야 할 일이 다릅니다.", "related": "오늘 소식의 pg_repack_safe 는 REPEATABLE READ 같은 오래된 스냅샷 읽기를 직렬화 실패(Serialization Failure)로 바꿔 재시도하게 하므로, 격리 수준과 재시도 처리를 함께 알아야 이해할 수 있습니다.", "sections": [{"heading": "왜 필요한가", "body": "쇼핑몰에서 재고가 1개 남은 상품을 두 사람이 거의 동시에 주문하는 상황을 생각합니다.\n두 요청은 각각 재고를 읽고 1이라는 값을 확인한 뒤, 애플리케이션에서 1을 차감한 0을 저장합니다.\n두 요청 모두 오류 없이 끝나지만 실제로는 두 개가 팔렸고, 재고는 0으로 남아 한 건의 차감이 사라집니다.\n이 현상을 갱신 손실(Lost Update)이라고 부르며, 트랜잭션을 썼는데도 생깁니다.\n트랜잭션 격리 수준(Transaction Isolation Level)을 알아야 어떤 이상 현상을 DB 가 막아 주고 어떤 것을 코드가 막아야 하는지 판단할 수 있습니다."}, {"heading": "동작 원리", "body": "SQL 표준은 Read Uncommitted · Read Committed · Repeatable Read · Serializable 네 단계를 정의합니다.\nPostgreSQL 의 기본 수준은 Read Committed 이며, Read Uncommitted 를 지정해도 Read Committed 와 똑같이 동작합니다.\nRead Committed 에서는 문장(statement)마다 새 스냅샷을 잡으므로, 같은 트랜잭션 안에서 SELECT 를 두 번 하면 그 사이 커밋된 값이 보일 수 있습니다.\nRead Committed 의 UPDATE 가 다른 트랜잭션이 먼저 고친 행을 만나면, 앞 트랜잭션이 끝날 때까지 기다린 뒤 새로 커밋된 행 버전에 WHERE 조건을 다시 평가하고 맞으면 그 버전에 갱신을 적용합니다.\nRepeatable Read 는 트랜잭션 전체에 하나의 스냅샷을 쓰고, 시작 뒤 다른 트랜잭션이 바꾼 행을 고치려 하면 could not serialize access due to concurrent update 오류로 트랜잭션을 롤백합니다.\nSerializable 은 직렬화 스냅샷 격리(SSI, Serializable Snapshot Isolation)로 동작하며, 읽기 의존 관계를 술어 잠금(Predicate Lock)으로 추적하다가 직렬 실행과 맞지 않는 조합이 생기면 직렬화 실패를 냅니다."}, {"heading": "예시 장면", "body": "가상의 예약 서비스에서 남은 좌석 수를 관리하는 장면이며, 수치는 예시입니다.\n10:00:00.000 에 요청 A 와 요청 B 가 Read Committed 트랜잭션을 열고 각각 SELECT 로 남은 좌석 3을 읽습니다.\n10:00:00.010 에 A 가 애플리케이션에서 계산한 2를 UPDATE seats SET remain = 2 로 저장하고 커밋합니다.\n10:00:00.012 에 B 도 같은 방식으로 2를 저장하고 커밋하며, 두 건이 팔렸는데 남은 좌석은 2로 남습니다.\n같은 장면에서 UPDATE seats SET remain = remain - 1 WHERE remain > 0 처럼 DB 안에서 계산하면, B 는 A 의 커밋을 기다린 뒤 새 값 2에 조건을 다시 평가해 1을 저장하므로 숫자가 맞습니다.\nB 를 Repeatable Read 로 돌리면 B 의 UPDATE 는 직렬화 실패로 롤백되고, 애플리케이션이 트랜잭션 전체를 처음부터 다시 실행해야 합니다."}, {"heading": "실무에서 확인할 점", "body": "Spring 의 @Transactional 은 isolation 속성의 기본값이 Isolation.DEFAULT 이므로, PostgreSQL 에서는 따로 지정하지 않으면 Read Committed 로 동작합니다.\n읽고 계산하고 쓰는 코드(JPA 엔티티를 읽어 값을 바꾸고 저장하는 흐름 포함)가 있으면, 원자적인 UPDATE 식 · SELECT ... FOR UPDATE 행 잠금 · 버전 컬럼을 이용한 낙관적 잠금(Optimistic Locking) 가운데 하나로 바꿨는지 확인합니다.\nRepeatable Read 나 Serializable 을 쓰는 코드는 SQLSTATE 40001 직렬화 실패를 잡아 트랜잭션 전체를 다시 실행하는 재시도 경로가 있어야 하며, 재시도 횟수 상한과 지터(Jitter)를 함께 둡니다.\nSerializable 을 쓰면 pg_locks 의 SIReadLock 행 수와 직렬화 실패 비율을 지표로 보고, 순차 스캔이 테이블 단위 술어 잠금을 만들어 실패율을 높이지 않는지 실행 계획을 확인합니다.\n서버가 여러 대여도 격리는 DB 가 보장하므로, 애플리케이션 메모리의 락(synchronized 등)으로는 다른 서버의 요청을 막을 수 없다는 점을 확인합니다."}, {"heading": "흔한 함정", "body": "트랜잭션으로 감쌌으니 동시성이 안전하다고 여기고 Read Committed 에서 읽고 계산하고 쓰면, 오류 없이 갱신 손실이 생겨 숫자가 조용히 틀어집니다.\n격리 수준만 Repeatable Read 나 Serializable 로 올리고 재시도 코드를 넣지 않으면, 부하가 오를 때 직렬화 실패가 그대로 사용자 오류로 나갑니다.\n재시도를 트랜잭션 안의 마지막 문장만 다시 실행하는 식으로 짜면, 이미 롤백된 앞부분의 읽기 결과를 그대로 써서 잘못된 값을 저장하게 됩니다."}], "glossary": [{"term": "트랜잭션 격리 수준(Transaction Isolation Level)", "meaning": "동시에 실행되는 트랜잭션이 서로의 변경을 어느 시점까지 볼 수 있는지 정하는 규칙입니다."}, {"term": "갱신 손실(Lost Update)", "meaning": "두 트랜잭션이 같은 값을 읽고 각자 계산한 결과를 쓰면서 한쪽의 변경이 덮여 사라지는 현상입니다."}, {"term": "스냅샷(Snapshot)", "meaning": "어떤 시점에 커밋된 데이터만 보이도록 PostgreSQL 이 읽기 기준으로 잡는 데이터 상태입니다."}, {"term": "직렬화 실패(Serialization Failure)", "meaning": "격리 수준이 약속한 결과를 지킬 수 없을 때 PostgreSQL 이 트랜잭션을 롤백하며 내는 오류로, SQLSTATE 40001 로 돌려줍니다."}, {"term": "직렬화 스냅샷 격리(SSI, Serializable Snapshot Isolation)", "meaning": "스냅샷 위에서 트랜잭션 사이의 읽기·쓰기 의존을 추적해 직렬 실행과 어긋나는 조합을 실패시키는 방식입니다."}, {"term": "술어 잠금(Predicate Lock)", "meaning": "Serializable 트랜잭션이 무엇을 읽었는지 기록하는 표시로, 다른 트랜잭션을 기다리게 하지 않고 의존 관계 판단에만 씁니다."}, {"term": "낙관적 잠금(Optimistic Locking)", "meaning": "행에 버전 값을 두고 저장할 때 버전이 그대로인지 확인해 그 사이 다른 변경이 있었으면 실패시키는 방식입니다."}], "sources": [{"label": "PostgreSQL 문서: Transaction Isolation", "url": "https://www.postgresql.org/docs/current/transaction-iso.html"}, {"label": "PostgreSQL 문서: Explicit Locking", "url": "https://www.postgresql.org/docs/current/explicit-locking.html"}, {"label": "Spring Framework 문서: Using @Transactional", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"}]}], "tech": [{"area": "데이터·DB", "title": "PostgreSQL 19 의 REPACK (CONCURRENTLY) 가 오래된 스냅샷에서 테이블을 빈 것처럼 보이게 하는 문제를 막는 확장 pg_repack_safe 1.0.0 이 나왔습니다.", "detail": "dataStone 이 PostgreSQL 19 전용 확장 pg_repack_safe 1.0.0 을 MIT 라이선스로 공개했습니다.\nPostgreSQL 19 의 REPACK (CONCURRENTLY, 서비스를 멈추지 않고 테이블을 새로 쓰는 명령)는 MVCC 규칙을 완전히 지키지 않아, 재작성 전에 잡은 스냅샷으로 읽으면 테이블이 오류 없이 빈 것처럼 보일 수 있습니다.\n이 문제는 REPEATABLE READ 트랜잭션 · 커서 · pg_dump · 논리 복제의 초기 복사처럼 오래된 스냅샷을 쓰는 읽기에서 실제로 일어납니다.\n확장은 이런 읽기를 빈 결과 대신 SQLSTATE 40001 직렬화 실패로 바꿔, 애플리케이션이 재시도하도록 만듭니다.\n발표 자료는 단순 select 위주의 pgbench 에서 쿼리당 오버헤드가 3% 이하라고 밝히며, primary 와 모든 standby 의 shared_preload_libraries 에 넣어야 합니다.", "impact": "PostgreSQL 19 에서 REPACK (CONCURRENTLY) 를 정기 작업으로 돌릴 계획이라면, 같은 시간대에 도는 백업 · 보고용 긴 트랜잭션이 있는지와 40001 재시도 경로가 있는지 확인합니다.", "date": "2026-12-10", "reported": false, "sources": [{"label": "PostgreSQL 뉴스: pg_repack_safe 1.0.0", "url": "https://www.postgresql.org/about/news/pg_repack_safe-100-a-safe-guard-for-repack-concurrently-3467/"}]}, {"area": "인프라·보안", "title": "Kubernetes 용 PostgreSQL 오퍼레이터 CloudNativePG 1.31.0 과 1.30.3 이 나왔고, 역할 비밀번호 검증 값이 로그에 남을 수 있던 보안 문제가 함께 공지되었습니다.", "detail": "CloudNativePG(Kubernetes 위에서 PostgreSQL 클러스터를 운영하는 오퍼레이터)가 1.31.0 과 유지보수 릴리스 1.30.3 을 냈습니다.\n1.31.0 은 Kubernetes Lease(여러 주체 가운데 하나만 권한을 갖게 하는 Kubernetes 리소스)를 이용해 failover 와 switchover 의 안전성을 높였고, PostgreSQL 19 를 지원합니다.\nOpenTelemetry(로그 · 지표 · 추적을 내보내는 표준) 로그 내보내기, 선언형 DB · 역할 권한 관리, Kubernetes 1.33 이상에서 인스턴스 Pod 를 다시 띄우지 않고 CPU · 메모리를 바꾸는 inPlace 리사이즈가 추가되었습니다.\n보안 공지 GHSA-725c-v6f3-3fwv 는 bootstrap.initdb.import 의 monolith 방식에서 역할 비밀번호 검증 값이 로그에 남을 수 있었다고 밝힙니다.\n업그레이드하면 PUBLIC 의 CONNECT 권한이 회수되고 인스턴스 Pod 의 서비스 계정 토큰 자동 마운트가 꺼지므로, 기존 접속 권한 구성을 다시 봐야 합니다.", "impact": "CloudNativePG 를 쓴다면 업그레이드 전에 PUBLIC 에 기대던 DB 접속 권한이 있는지와 import 방식으로 만든 클러스터의 로그 보관 여부를 확인합니다.", "date": "2026-12-10", "reported": false, "sources": [{"label": "PostgreSQL 뉴스: CloudNativePG 1.31.0 and 1.30.3 Released", "url": "https://www.postgresql.org/about/news/cloudnativepg-1310-and-1303-released-3480/"}]}, {"area": "아키텍처·운영", "title": "LinkedIn 이 베어메탈 서버 50만 대 위에서 직접 운영하는 Kubernetes 플랫폼을 유지보수 구역 단위로 나눠 패치한다고 설명했습니다.", "detail": "InfoQ 가 LinkedIn 의 엔지니어링 블로그와 QCon SF 2026 발표를 바탕으로, 서버 50만 대 규모의 자체 운영 Kubernetes 플랫폼을 정리했습니다.\n플랫폼은 서버 할당을 맡는 기계 계층 · 클러스터 관리 계층 · 워크로드 플랫폼 계층의 3계층으로 나뉩니다.\n데이터센터마다 유지보수 구역을 20개 두고 한 번에 한 구역씩 작업하므로, 작업이 잘못되어도 영향은 데이터센터 용량의 약 5% 로 묶입니다.\n노드를 비울 때는 노드를 새 작업 배치에서 제외(cordon)한 뒤 각 처리기가 워크로드를 옮기고, 상태를 가진 워크로드는 별도 관리자가 옮겨도 안전한지 확인한 뒤에만 넘깁니다.\n클러스터 하나를 약 6,000 노드로 키우고 etcd(Kubernetes 의 설정 저장소) 저장 한도를 32 GiB 로 잡는 등, 업스트림 권장값보다 크게 운영하는 수치도 공개했습니다.", "impact": "노드 교체나 OS 패치를 할 때 한 번에 비우는 노드 범위가 전체 용량의 몇 % 인지와, DB 같은 상태 저장 워크로드의 이동 전 확인 단계가 있는지 점검합니다.", "date": "2026-12-10", "reported": false, "sources": [{"label": "InfoQ: LinkedIn Runs Self-Managed Kubernetes Across 500,000 Bare-Metal Servers", "url": "https://www.infoq.com/news/2026/12/linkedin-kubernetes-bare-metal/"}]}, {"area": "아키텍처·운영", "title": "Cloudflare 가 Git 저장소 서비스 Artifacts 를 90일 만에 4,000만 개 저장소로 키우며 저장소마다 Durable Object 하나를 두는 구조를 설명했습니다.", "detail": "Cloudflare 가 Git 저장소 서비스 Artifacts 의 정식 제공과 함께 확장 과정을 공개했습니다.\nArtifacts 는 저장소마다 Durable Object(Cloudflare Workers 에서 키 하나에 실행 주체 하나와 저장소를 묶어 주는 기능) 하나를 두고, 그 안의 SQLite 에 Git 객체와 커밋 정보를 저장합니다.\n같은 브랜치에 동시에 들어온 push 는 Durable Object 안에서 차례로 처리되어 하나만 성공합니다.\nGit 처리 엔진을 TypeScript 로 다시 작성해 128 MB 메모리 제한 안에서 push 와 clone 을 스트리밍으로 처리하도록 바꿨습니다.\n저장소는 90일 동안 약 5배 늘어 4,000만 개를 넘었고, 하루 생성 50만 건 · 파일 읽기 API p50 약 42 ms 라는 수치를 함께 밝혔습니다.", "impact": "작은 단위 데이터가 아주 많고 단위별 동시 쓰기를 막아야 하는 서비스라면, 단위마다 쓰기를 한 곳으로 모으는 설계와 처리 단위당 메모리 상한을 함께 검토합니다.", "date": "2026-12-10", "reported": false, "sources": [{"label": "Cloudflare 블로그: What we learned from scaling Git to 40 million repos in 3 months", "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/"}]}, {"area": "백엔드", "title": "Spring Cloud Vault 5.1 이 Vault 에서 발급한 TLS 인증서를 SSL 번들로 등록하고 만료 전에 자동으로 바꾸는 방법이 소개되었습니다.", "detail": "Spring 블로그가 Vault(비밀 값과 인증서를 발급 · 관리하는 HashiCorp 도구)의 PKI 엔진으로 발급한 인증서를 자동 갱신하는 방법을 소개했습니다.\n이 글은 DB 비밀번호 같은 관리형 비밀 값을 다룬 앞 글에 이어지는 두 번째 글입니다.\nSpring Cloud Vault 5.1 은 ManagedCertificate 와 CertificateContainer 를 바탕으로, 설정만으로 Spring Boot 의 SSL 번들(TLS 키와 인증서 묶음)을 등록합니다.\nspring.cloud.vault.ssl.lifecycle.expiry-threshold 설정으로 만료 전 어느 시점에 새 인증서로 바꿀지 정합니다.\n상호 TLS(mTLS, 서버와 클라이언트가 서로 인증서를 확인하는 방식)는 server.ssl.client-auth: need 와 Spring Security 의 X.509 인증으로 구성합니다.", "impact": "서비스 사이 통신에 인증서를 손으로 교체하고 있다면, 만료 알림에 의존하는 대신 만료 기준 시점과 교체 뒤 연결 재수립 동작을 시험 환경에서 확인합니다.", "date": "2026-12-10", "reported": false, "sources": [{"label": "Spring 블로그: Managed Certificates with Spring Vault", "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates"}]}, {"area": "프론트", "title": "Next.js 팀이 릴리스마다 보안과 빌드 · 런타임 성능 회귀를 자동으로 잡는 검증 체계를 공개했습니다.", "detail": "Next.js 블로그가 릴리스 전에 보안 · 성능 회귀를 자동으로 찾는 체계를 설명했습니다.\n매일 도는 canary(정식 출시 전 시험 버전) 벤치마크는 앱 예제 48개, 약 1,800만 줄을 격리된 환경에서 이전 빌드와 비교하고, 약 2.5% 넘게 나빠지면 알림을 냅니다.\n같은 커밋을 두 번 돌려 측정 오차를 추정하고, 회귀가 나오면 이분 탐색으로 원인이 된 변경을 찾습니다.\n이미지 최적화는 메모리 안전한 Rust 라이브러리를 메모리 · 시간 제한이 걸린 격리 환경에서 돌리는 방식으로 바뀌었습니다.\n글은 Next.js 16.5 에서 콜드 빌드가 15.8% 빨라지고 서버 번들이 16.1% 작아졌다는 수치와, 보안 권고가 2026년에 51건 이상이었다는 수치를 함께 밝힙니다.", "impact": "Next.js 를 자체 서버에서 운영한다면 이미지 최적화 경로의 메모리 사용량과 최근 보안 권고 대상 버전에 해당하는지를 업그레이드 전에 확인합니다.", "date": "2026-12-10", "reported": false, "sources": [{"label": "Next.js 블로그: How Next.js makes your apps safer, faster, and better with every release", "url": "https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release"}]}], "checked": {"tech": ["InfoQ 뉴스", "spring.io 블로그", "inside.java", "PostgreSQL 뉴스 보관함", "Cloudflare 블로그", "Kubernetes 블로그", "Next.js 블로그", "AWS What's New 피드"]}}</script>
+
+<script>
+(function () {
+  var TRACK = {
+    domain: { name: "도메인", full: "의사결정 지원 · 데이터 플랫폼", color: "var(--domain)" },
+    tech: { name: "기술", full: "서버 · DB · 프레임워크 · 아키텍처 · 운영", color: "var(--tech)" }
+  };
+  var TECH_AREAS = ["백엔드", "프론트", "데이터·DB", "인프라·보안", "아키텍처·운영"];
+
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function links(sources) {
+    return (sources || []).map(function (s) {
+      var u = safeUrl(s.url);
+      return u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.label || hostOf(u) }) : null;
+    });
+  }
+  function paras(text) {
+    return String(text || "").split(/\n\s*\n|\n/).filter(function (t) { return t.trim(); }).map(function (t) { return el("p", { text: t.trim() }); });
+  }
+
+  var concepts = Array.isArray(data.concepts) ? data.concepts : [];
+  var domain = Array.isArray(data.domain) ? data.domain : [];
+  var tech = Array.isArray(data.tech) ? data.tech : [];
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+
+  // 머리
+  var tally = el("div", { class: "tally" }, [
+    el("a", { href: "#concepts", style: "--c:var(--accent)" }, [el("span", { class: "dot" }), el("span", { text: "개념 풀이" }), el("b", { text: String(concepts.length) })]),
+    el("a", { href: "#domain", style: "--c:" + TRACK.domain.color }, [el("span", { class: "dot" }), el("span", { text: "도메인 소식" }), el("b", { text: String(domain.length) })]),
+    el("a", { href: "#tech", style: "--c:" + TRACK.tech.color }, [el("span", { class: "dot" }), el("span", { text: "기술 소식" }), el("b", { text: String(tech.length) })])
+  ]);
+  app.appendChild(el("header", null, [
+    el("div", { class: "eyebrow", text: "지식 노트 · 도메인과 기술" }),
+    el("h1", { text: data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " 지식 노트" }),
+    el("div", { class: "range" }, [
+      el("span", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") }),
+      data.generatedAt ? el("span", { text: "작성 " + data.generatedAt }) : null,
+      el("a", { href: "../index.html", text: "지식 노트 색인 →" })
+    ]),
+    tally
+  ]));
+
+  // 핵심
+  var hls = data.highlights || [];
+  var hlSection = el("section", null, [el("h2", { text: "핵심" })]);
+  if (hls.length) {
+    hlSection.appendChild(el("ol", { class: "highlights" }, hls.slice(0, 3).map(function (h, i) {
+      var m = TRACK[h.track] || { name: "", color: "var(--accent)" };
+      return el("li", { class: "hl", style: "--c:" + m.color }, [
+        el("span", { class: "rank", text: String(i + 1).padStart(2, "0") }),
+        el("span", { class: "who", text: m.name }),
+        el("span", { class: "title", text: h.title || "" }),
+        h.impact ? el("span", { class: "impact", text: h.impact }) : null
+      ]);
+    })));
+  } else {
+    hlSection.appendChild(el("p", { class: "empty", text: "대상 기간에 영향이 큰 새 소식이 없습니다." }));
+  }
+  app.appendChild(hlSection);
+
+  // 개념 풀이
+  var cSection = el("section", { id: "concepts", style: "scroll-margin-top:16px" }, [el("h2", { text: "개념 풀이" })]);
+  if (!concepts.length) {
+    cSection.appendChild(el("p", { class: "empty", text: "이번 회차 개념 풀이 없음" }));
+  } else {
+    var wrap = el("div", { class: "concepts" });
+    concepts.forEach(function (c, ci) {
+      var m = TRACK[c.track] || { name: "", color: "var(--accent)" };
+      var cid = "c" + (ci + 1);
+      var secs = Array.isArray(c.sections) ? c.sections : [];
+      var art = el("article", { class: "concept", id: cid, style: "--c:" + m.color }, [
+        el("div", { class: "tag" }, [el("span", { text: m.name + " 개념" }), c.area ? el("span", { class: "area", text: c.area }) : null]),
+        el("h3", { text: c.title || "" }),
+        c.oneLine ? el("p", { class: "oneline", text: c.oneLine }) : null,
+        c.related ? el("p", { class: "related", text: c.related }) : null,
+        secs.length > 2 ? el("nav", { class: "toc", "aria-label": "목차" }, secs.map(function (s, si) {
+          return el("a", { href: "#" + cid + "-" + (si + 1), text: (si + 1) + ". " + (s.heading || "") });
+        })) : null
+      ]);
+      secs.forEach(function (s, si) {
+        var sec = el("section", { class: "csec", id: cid + "-" + (si + 1) }, [
+          el("h4", null, [el("span", { class: "n", text: String(si + 1).padStart(2, "0") }), document.createTextNode(s.heading || "")])
+        ].concat(paras(s.body)));
+        if (s.code && s.code.text) {
+          sec.appendChild(el("pre", { class: "code" }, [el("code", { text: s.code.text })]));
+          if (s.code.note) sec.appendChild(el("span", { class: "code-note", text: s.code.note }));
+        }
+        art.appendChild(sec);
+      });
+      var gl = Array.isArray(c.glossary) ? c.glossary : [];
+      if (gl.length) {
+        art.appendChild(el("dl", { class: "glossary" }, [].concat.apply([], gl.map(function (g) {
+          return [el("dt", { text: g.term || "" }), el("dd", { text: g.meaning || "" })];
+        }))));
+      }
+      var refs = links(c.sources).filter(Boolean);
+      if (refs.length) {
+        art.appendChild(el("div", null, [
+          el("h2", { text: "더 읽을 자료", style: "margin:0 0 6px" }),
+          el("ol", { class: "refs" }, refs.map(function (a) { return el("li", null, [a]); }))
+        ]));
+      }
+      wrap.appendChild(art);
+    });
+    cSection.appendChild(wrap);
+  }
+  app.appendChild(cSection);
+
+  // 소식 해설
+  function newsBlock(id, title, note, items, catKey, cats) {
+    var m = TRACK[id];
+    var block = el("section", { class: "block", id: id, style: "--c:" + m.color }, [
+      el("div", { class: "section-head" }, [
+        el("h3", { text: title }), el("span", { class: "note", text: note }), el("span", { class: "count", text: items.length + "건" })
+      ])
+    ]);
+    if (!items.length) {
+      block.appendChild(el("p", { class: "empty", text: "대상 기간 새 소식 없음" }));
+      return block;
+    }
+    var present = (cats || []).filter(function (cat) { return items.some(function (it) { return it[catKey] === cat; }); });
+    if (present.length > 1) {
+      var bar = el("div", { class: "filters", role: "group", "aria-label": "분야로 거르기" });
+      ["전체"].concat(present).forEach(function (cat) {
+        var b = el("button", { type: "button", "aria-pressed": String(cat === "전체"), text: cat });
+        b.addEventListener("click", function () {
+          bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          block.querySelectorAll(".item").forEach(function (row) {
+            row.hidden = !(cat === "전체" || row.getAttribute("data-cat") === cat);
+          });
+        });
+        bar.appendChild(b);
+      });
+      block.appendChild(bar);
+    }
+    block.appendChild(el("ul", { class: "items" }, items.map(function (it) {
+      var cat = it[catKey] || "기타";
+      return el("li", { class: "item", "data-cat": cat }, [
+        el("span", { class: "cat", text: cat }),
+        el("div", { class: "body" }, [
+          el("span", { class: "title", text: it.title || "" }),
+          it.detail ? el("div", { class: "detail" }, paras(it.detail)) : null,
+          it.impact ? el("span", { class: "impact", text: it.impact }) : null,
+          el("div", { class: "meta" }, [
+            el("span", { class: "date", text: it.date || "날짜 미확인" }),
+            it.reported ? el("span", { class: "badge", text: "보도" }) : null
+          ].concat(links(it.sources)))
+        ])
+      ]);
+    })));
+    return block;
+  }
+  app.appendChild(el("section", { style: "display:grid;gap:36px" }, [
+    el("h2", { text: "소식 해설", style: "margin:0" }),
+    newsBlock("domain", "도메인 소식", TRACK.domain.full, domain, "kind", ["사례", "방법론", "제품", "연구"]),
+    newsBlock("tech", "기술 소식", TRACK.tech.full, tech, "area", TECH_AREAS)
+  ]));
+
+  // 확인한 출처
+  var checked = data.checked || {};
+  var rows = [];
+  if ((checked.domain || []).length) rows.push([TRACK.domain.name, checked.domain]);
+  if ((checked.tech || []).length) rows.push([TRACK.tech.name, checked.tech]);
+  if (rows.length) {
+    app.appendChild(el("footer", null, [
+      el("h2", { text: "확인한 출처", style: "margin:0" }),
+      el("dl", null, [].concat.apply([], rows.map(function (r) {
+        return [el("dt", { text: r[0] }), el("dd", { class: "mono", text: r[1].join(" · ") })];
+      })))
+    ]));
+  }
+})();
+</script>
+</body>
+</html>

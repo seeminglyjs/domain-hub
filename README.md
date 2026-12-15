@@ -2,7 +2,7 @@
 
 의사결정 지원 · 데이터 플랫폼 도메인 지식과 서버 · DB · 아키텍처 · 운영 기술을 평일마다 정리한 지식 노트입니다. 모든 글에 출처 링크가 붙어 있으며, 정확한 내용은 출처 원문에서 확인해야 합니다. 저장소를 내려받은 뒤 `index.html` 을 브라우저로 열면 분야별 색인 화면(찾기 · 펼치기 · 용어 색인)으로 볼 수 있습니다.
 
-개념 풀이 23편 · 용어 161개 · 2026-12-09 갱신 · [용어 색인](glossary.md) · [날짜별 노트](#날짜별-노트)
+개념 풀이 27편 · 용어 186개 · 2026-12-15 갱신 · [용어 색인](glossary.md) · [날짜별 노트](#날짜별-노트)
 
 ## 분야별 편수
 
@@ -17,8 +17,8 @@
 | 도메인 | 데이터 계약 | 1 |
 | 도메인 | 사람 검토 자동화 | 0 |
 | 기술 | 서버 | 2 |
-| 기술 | DB | 1 |
-| 기술 | 프레임워크 | 1 |
+| 기술 | DB | 2 |
+| 기술 | 프레임워크 | 2 |
 | 기술 | 시스템 | 1 |
 | 기술 | 아키텍처 | 2 |
 | 기술 | 언어 | 1 |
@@ -26,7 +26,7 @@
 | 기술 | 대용량 처리 | 2 |
 | 기술 | 과부하 | 2 |
 | 기술 | 장애 대응 | 2 |
-| 기술 | AI·머신러닝 | 4 |
+| 기술 | AI·머신러닝 | 6 |
 
 ## 도메인
 
@@ -61,11 +61,15 @@
 
 ### DB
 
+- [트랜잭션 격리 수준(Transaction Isolation Level)과 갱신 손실(Lost Update): PostgreSQL Read Committed 에서 재고 숫자가 틀어지는 이유](notes/tech/database/2026-12-11-transaction-isolation-lost-update.md) · 2026-12-11  
+  트랜잭션 격리 수준은 동시에 도는 트랜잭션이 서로의 변경을 어디까지 보게 할지 정하는 규칙이며, 수준마다 막아 주는 이상 현상과 애플리케이션이 맡아야 할 일이 다릅니다.
 - [다중 버전 동시성 제어(MVCC, Multi-Version Concurrency Control) 와 VACUUM: PostgreSQL 에 죽은 튜플(Dead Tuple)이 쌓이는 이유](notes/tech/database/2026-11-20-postgresql-mvcc-vacuum-dead-tuples.md) · 2026-11-20  
   PostgreSQL 은 UPDATE · DELETE 때 옛 행 버전을 바로 지우지 않고 남겨 둡니다. VACUUM 이 이 공간을 제때 회수해 다시 쓰게 해야 테이블과 인덱스가 계속 커지지 않습니다.
 
 ### 프레임워크
 
+- [트랜잭션 전파(Transaction Propagation) REQUIRES_NEW 와 커넥션 풀 교착(Deadlock): 요청 하나가 커넥션 두 개를 잡을 때](notes/tech/framework/2026-12-14-transaction-propagation-requires-new-pool-deadlock.md) · 2026-12-14  
+  Spring 의 REQUIRES_NEW 는 바깥 트랜잭션의 커넥션을 쥔 채 커넥션을 하나 더 빌리므로, 동시 요청이 풀 크기에 닿으면 모든 요청이 서로를 기다리며 멈출 수 있습니다.
 - [요청 끝까지 열린 영속성 컨텍스트(OSIV, Open Session in View): Spring 이 DB 커넥션을 오래 잡는 이유](notes/tech/framework/2026-11-23-open-session-in-view.md) · 2026-11-23  
   OSIV 는 HTTP 요청 처리 전체 동안 JPA 영속성 컨텍스트를 열어 두는 방식이며, 그만큼 DB 커넥션을 오래 붙잡아 커넥션 풀을 빨리 고갈시킬 수 있습니다.
 
@@ -114,6 +118,10 @@
 
 ### AI·머신러닝
 
+- [연속 배칭(Continuous Batching): 매 토큰 단계마다 묶음을 다시 짜서 GPU 를 쉬지 않게 하기](notes/tech/ai-ml/2026-12-15-continuous-batching.md) · 2026-12-15  
+  연속 배칭은 LLM 추론 서버가 요청 묶음의 구성을 요청 단위가 아니라 토큰 생성 단계마다 바꿔, 먼저 끝난 요청의 자리에 대기 요청을 바로 넣는 스케줄링 방식입니다.
+- [양자화(Quantization): 가중치를 적은 비트로 저장해 GPU 메모리와 메모리 대역폭을 줄이기](notes/tech/ai-ml/2026-12-10-quantization.md) · 2026-12-10  
+  모델 가중치를 16비트 실수 대신 8비트나 4비트 정수로 저장해, 같은 GPU 에 더 큰 모델이나 더 많은 동시 요청을 올리는 기법입니다.
 - [프롬프트 캐싱(Prompt Caching): 같은 앞부분을 가진 요청의 계산을 다시 하지 않기](notes/tech/ai-ml/2026-12-08-prompt-caching-prefix-reuse.md) · 2026-12-08  
   요청의 앞부분(접두사, Prefix)이 이전 요청과 똑같으면 그 부분에서 만든 KV 캐시를 다시 써서 입력 토큰 비용과 첫 토큰 지연을 줄이는 방법입니다.
 - [추측 디코딩(Speculative Decoding): 작은 모델이 초안을 쓰고 큰 모델이 한 번에 검증하기](notes/tech/ai-ml/2026-12-03-speculative-decoding.md) · 2026-12-03  
@@ -125,6 +133,10 @@
 
 ## 날짜별 노트
 
+- [2026-12-15](daily/2026-12-15.md)
+- [2026-12-14](daily/2026-12-14.md)
+- [2026-12-11](daily/2026-12-11.md)
+- [2026-12-10](daily/2026-12-10.md)
 - [2026-12-09](daily/2026-12-09.md)
 - [2026-12-08](daily/2026-12-08.md)
 - [2026-12-07](daily/2026-12-07.md)

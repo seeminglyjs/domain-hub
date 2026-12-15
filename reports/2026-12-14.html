@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 날짜별 읽을거리. 맨 위 핵심 3건, 그다음 개념 풀이 한 편(긴 글), 그 아래 도메인 · 기술 소식 해설 */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --fg: #1c1b19;
+  --muted: #615f59;
+  --line: #e4e1da;
+  --accent: #2f5fb3;
+  --domain: #0f7c74;
+  --tech: #5a4bc2;
+  --warn-bg: #fff3d6;
+  --warn-fg: #7a5600;
+  --chip-bg: #efede8;
+  --code-bg: #f1efe9;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+    --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+    --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+  --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+  --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 var(--font-body); padding: 0 16px; word-break: keep-all; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.range { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px/1.5 var(--font-mono); color: var(--muted); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tally a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); text-decoration: none; font-size: 13px; }
+.tally a:hover { border-color: var(--muted); }
+.tally b { font: 500 13px var(--font-mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+
+/* 핵심 */
+.highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hl { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.hl .rank { grid-row: span 3; font: 500 26px/1 var(--font-mono); color: var(--c); padding-top: 2px; }
+.hl .who { font-size: 12px; font-weight: 600; color: var(--c); }
+.hl .title { font-size: 17px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.hl .impact { color: var(--muted); min-width: 0; }
+
+/* 개념 풀이 */
+.concepts { display: grid; gap: 28px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 28px 32px; display: grid; gap: 18px; scroll-margin-top: 16px; }
+.concept .tag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; font-weight: 600; color: var(--c); }
+.concept .tag .area { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--c); }
+.concept h3 { margin: 0; font-size: clamp(21px, 4vw, 26px); line-height: 1.35; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.concept .oneline { margin: 0; font-size: 16px; line-height: 1.7; padding: 12px 16px; border-radius: 8px; background: var(--chip-bg); }
+.concept .related { margin: 0; font-size: 13px; color: var(--muted); }
+.concept .related::before { content: "그날 소식과 연결 · "; font-weight: 600; color: var(--fg); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.csec { display: grid; gap: 6px; scroll-margin-top: 16px; }
+.csec h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.csec h4 .n { font: 500 13px var(--font-mono); color: var(--c); margin-right: 8px; }
+.csec p { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.csec p + p { margin-top: 8px; }
+pre.code { margin: 6px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--code-bg); font: 13px/1.6 var(--font-mono); overflow-x: auto; max-width: 100%; }
+.code-note { font-size: 12px; color: var(--muted); }
+.glossary { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; padding: 14px 16px; border-radius: 8px; background: var(--chip-bg); font-size: 14px; }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.refs { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.refs a { overflow-wrap: anywhere; }
+
+/* 소식 해설 */
+.block { display: grid; gap: 0; scroll-margin-top: 16px; }
+.section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 10px; border-bottom: 2px solid var(--c); }
+.section-head h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.section-head .note { color: var(--muted); font-size: 13px; }
+.section-head .count { margin-left: auto; font: 13px var(--font-mono); color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 2px; }
+.filters button { font: 500 13px var(--font-body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item .cat { align-self: start; justify-self: start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.item .body { display: grid; gap: 6px; min-width: 0; }
+.item .title { font-weight: 600; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.item .detail { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.item .detail p { margin: 0; }
+.item .detail p + p { margin-top: 8px; }
+.item .impact { justify-self: start; max-width: 68ch; padding: 8px 12px; border-radius: 8px; background: var(--chip-bg); overflow-wrap: anywhere; }
+.item .impact::before { content: "확인할 점 · "; font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta .date { font-family: var(--font-mono); }
+.meta a { overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-fg); }
+.empty { padding: 18px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+footer { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+footer dt { font-weight: 600; color: var(--fg); }
+footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nodata { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .wrap { padding-block: 24px 48px; gap: 32px; }
+  .hl { grid-template-columns: 1fr; padding: 16px; }
+  .hl .rank { grid-row: auto; font-size: 18px; }
+  .concept { padding: 20px 18px; }
+  .item { grid-template-columns: 1fr; gap: 8px; }
+  .glossary, footer dl { grid-template-columns: 1fr; }
+  .glossary dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <p class="nodata">보고서 데이터가 없습니다.</p>
+</main>
+
+<!-- 루틴은 아래 JSON 한 덩어리만 바꿔 넣는다. 그 밖의 줄은 고치지 않는다. -->
+<script id="digest-data" type="application/json">{"date": "2026-12-14", "weekday": "월", "range": {"from": "12-11 10:00", "to": "12-14 10:00"}, "generatedAt": null, "highlights": [{"track": "tech", "title": "Canva 가 큐 워커의 동시 처리 수를 실패율에 맞춰 스스로 줄이고 늘리는 워커 백프레셔(Worker Backpressure)를 공유 큐 라이브러리에 넣었습니다.", "impact": "큐 소비자가 하류 서비스 장애 중에도 같은 속도로 메시지를 꺼내는지, 실패율이 오를 때 동시 처리 수를 낮추는 장치가 있는지 확인합니다."}, {"track": "tech", "title": "PostgreSQL 이 2027년 2월부터 마이너 업데이트를 짝수 달 두 번째 목요일, 해마다 여섯 번 내기로 했습니다.", "impact": "PostgreSQL 패치 적용 주기를 분기 단위로 잡아 둔 운영 팀은 2027년 일정을 두 달 주기로 다시 잡습니다."}, {"track": "tech", "title": "AWS 가 Envoy 프록시를 고객 VPC 안에서 대신 운영하고 패치하는 Elastic Load Balancing for Envoy 를 정식 출시했습니다.", "impact": "Envoy 를 직접 운영하는 팀은 쓰고 있는 설정이 관리형 서비스의 제한(관리 화면 미노출 · 60초 고정 드레이닝 등)에 걸리지 않는지 먼저 확인합니다."}], "concepts": [{"track": "tech", "area": "프레임워크", "title": "트랜잭션 전파(Transaction Propagation) REQUIRES_NEW 와 커넥션 풀 교착(Deadlock): 요청 하나가 커넥션 두 개를 잡을 때", "oneLine": "Spring 의 REQUIRES_NEW 는 바깥 트랜잭션의 커넥션을 쥔 채 커넥션을 하나 더 빌리므로, 동시 요청이 풀 크기에 닿으면 모든 요청이 서로를 기다리며 멈출 수 있습니다.", "related": null, "sections": [{"heading": "왜 필요한가", "body": "주문을 저장하는 도중에 감사 로그(Audit Log)는 주문이 실패해도 남겨야 하는 경우가 있습니다.\n이럴 때 로그 저장을 바깥 트랜잭션과 따로 커밋하려고 별도 트랜잭션을 엽니다.\n평소에는 문제가 없다가, 트래픽이 몰린 순간 모든 요청이 30초씩 멈추고 커넥션을 얻지 못했다는 오류가 한꺼번에 쏟아집니다.\nDB 는 한가하고 느린 쿼리도 없는데 서버가 멈춘 것처럼 보입니다.\n원인은 요청 하나가 커넥션 풀(Connection Pool)에서 커넥션을 두 개 빌려야 끝나는 구조에 있습니다."}, {"heading": "동작 원리", "body": "트랜잭션 전파(Transaction Propagation)는 이미 트랜잭션이 열린 상태에서 다른 트랜잭션 메서드를 부를 때 어떻게 할지 정하는 규칙입니다.\n기본값 REQUIRED 는 바깥 트랜잭션에 합류하므로 같은 커넥션 하나를 씁니다.\nREQUIRES_NEW 는 바깥 트랜잭션을 잠시 멈추고 독립된 물리 트랜잭션을 새로 엽니다.\n바깥 트랜잭션은 끝나지 않았으므로 그 커넥션을 풀에 돌려주지 않고, 안쪽 트랜잭션은 풀에서 커넥션을 하나 더 빌립니다.\n예시 수치로 풀 크기가 10이고 동시 요청 10개가 모두 바깥 커넥션을 잡은 상태라면, 10개 모두 안쪽 커넥션을 기다리고 아무도 커넥션을 돌려주지 않습니다.\nSpring 공식 문서는 이 경우 풀이 고갈되어 교착(Deadlock)이 날 수 있으니, 풀 크기가 동시 스레드 수보다 최소 1개 이상 크지 않으면 REQUIRES_NEW 를 쓰지 말라고 적어 두었습니다."}, {"heading": "예시 장면", "body": "가상의 예약 서비스가 예약 저장 메서드 안에서 REQUIRES_NEW 로 예약 시도 기록을 남긴다고 가정합니다.\n예시 수치로 Tomcat 작업 스레드는 200개이고 HikariCP 풀은 기본값 10개입니다.\n이벤트 오픈 직후 요청 10개가 동시에 들어와 각자 바깥 트랜잭션용 커넥션을 하나씩 가져가서 풀이 비게 됩니다.\n10개 스레드가 모두 기록용 커넥션을 기다리는 동안 뒤따른 요청 190개도 바깥 커넥션을 기다리며 줄을 섭니다.\nHikariCP 기본 대기 시간 30초가 지나면 안쪽 대기가 예외로 끝나고 바깥 트랜잭션이 롤백되면서 커넥션이 풀리지만, 곧 다음 요청이 같은 상태를 만듭니다.\nHikariCP 위키는 스레드 하나가 동시에 잡는 커넥션 수를 Cm, 최대 스레드 수를 Tn 이라 할 때 교착을 피하는 최소 풀 크기를 Tn × (Cm - 1) + 1 로 설명합니다."}, {"heading": "실무에서 확인할 점", "body": "Spring Boot 코드에서 Propagation.REQUIRES_NEW 를 쓰는 곳을 모두 찾고, 바깥 트랜잭션 안에서 호출되는 경로인지 확인합니다.\nSpring Boot Actuator 의 hikaricp.connections.pending(커넥션을 기다리는 스레드 수)과 hikaricp.connections.active 지표를 봅니다. active 가 풀 크기에 붙어 있고 pending 이 늘어나는데 DB CPU 가 낮다면 이 교착을 의심합니다.\nPostgreSQL 에서는 pg_stat_activity 의 state 가 idle in transaction 인 세션이 풀 크기만큼 머무는지 확인합니다.\n풀 크기는 서버 대수와 곱해 PostgreSQL max_connections 를 넘지 않도록 잡아야 하므로, 풀을 무작정 키우기보다 안쪽 작업을 바깥 트랜잭션이 커밋된 뒤로 옮길 수 있는지 먼저 봅니다.\n바깥 작업이 실패해도 안쪽만 되돌리면 되는 경우에는 같은 커넥션에서 세이브포인트(Savepoint)를 쓰는 NESTED 전파가 대안이 될 수 있으며, 이 방식은 JDBC 기반 트랜잭션 관리자에서만 동작합니다."}, {"heading": "흔한 함정", "body": "같은 클래스 안에서 this 로 REQUIRES_NEW 메서드를 부르면 프록시를 거치지 않아 새 트랜잭션이 열리지 않습니다. 개발자는 따로 커밋된다고 믿지만 실제로는 바깥과 함께 롤백됩니다.\n커밋 뒤 이벤트 리스너(@TransactionalEventListener, AFTER_COMMIT) 안에서 다시 REQUIRES_NEW 로 저장하는 구조도 바깥 커넥션이 아직 풀에 돌아가지 않은 시점에 커넥션을 하나 더 빌릴 수 있어 같은 문제가 납니다.\n부하 시험을 풀 크기보다 적은 동시 요청으로만 돌리면 교착이 재현되지 않아, 운영에서 처음 트래픽이 몰린 날에야 드러납니다."}], "glossary": [{"term": "트랜잭션 전파(Transaction Propagation)", "meaning": "이미 열린 트랜잭션 안에서 다른 트랜잭션 메서드를 부를 때 합류할지, 새로 열지 등을 정하는 Spring 의 규칙입니다."}, {"term": "REQUIRES_NEW", "meaning": "바깥 트랜잭션을 멈춰 두고 새 커넥션으로 독립된 트랜잭션을 여는 Spring 전파 설정입니다."}, {"term": "NESTED", "meaning": "같은 커넥션과 물리 트랜잭션 안에 세이브포인트를 두어 안쪽 범위만 되돌릴 수 있게 하는 Spring 전파 설정입니다."}, {"term": "세이브포인트(Savepoint)", "meaning": "트랜잭션 중간에 표시해 두고 그 지점까지만 롤백할 수 있게 하는 DB 기능입니다."}, {"term": "교착(Deadlock)", "meaning": "둘 이상의 작업이 서로가 쥔 자원을 기다리느라 어느 쪽도 진행하지 못하는 상태입니다."}, {"term": "HikariCP", "meaning": "Spring Boot 가 기본으로 쓰는 JDBC 커넥션 풀 라이브러리입니다."}, {"term": "idle in transaction", "meaning": "트랜잭션을 연 채 쿼리를 실행하지 않고 기다리는 PostgreSQL 세션 상태입니다."}], "sources": [{"label": "Spring Framework 문서: Transaction Propagation", "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html"}, {"label": "HikariCP 위키: About Pool Sizing", "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing"}, {"label": "Vlad Mihalcea: Spring Transaction and Connection Management", "url": "https://vladmihalcea.com/spring-transaction-connection-management/"}]}], "tech": [{"area": "아키텍처·운영", "title": "Canva 가 큐 워커의 동시 처리 수를 실패율에 따라 자동으로 줄이는 워커 백프레셔(Worker Backpressure)를 공개했습니다.", "detail": "Canva(온라인 디자인 서비스)가 수천 개 큐가 함께 쓰는 공유 큐 라이브러리에 워커 백프레셔(Worker Backpressure)를 넣었습니다.\n하류 서비스가 아플 때도 워커가 같은 속도로 메시지를 꺼내면 실패와 재시도가 누적되어 장애를 키우기 때문입니다.\n워커는 메시지마다 성공과 실패를 기록하고, 컨트롤러가 0.0(전속)에서 1.0(완전 후퇴) 사이의 후퇴 계수를 유지합니다. 실패율이 설정한 목표값을 넘으면 동시 처리 수를 줄이고, 실패가 줄면 다시 늘립니다.\n약 4시간 이어진 클라우드 공급자 장애에서 성공 1,610,173건에 오류 498건, DLQ(Dead Letter Queue, 처리 실패 메시지를 따로 모으는 큐) 이동 1건으로 끝났다고 합니다.\n외부 조정자 없이 워커마다 판단하므로, 불안정한 하류 서비스를 부르는 큐 소비자를 운영하는 팀에 참고가 됩니다.", "impact": "큐 소비자가 실패율이나 지연을 보고 동시 처리 수를 낮추는지, 아니면 재시도만 반복하는지 확인합니다.", "date": "2026-12-11", "reported": false, "sources": [{"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/canva-worker-backpressure/"}, {"label": "Canva Engineering", "url": "https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/"}]}, {"area": "데이터·DB", "title": "PostgreSQL 이 2027년 2월부터 마이너 업데이트를 짝수 달 두 번째 목요일에 내기로 했습니다.", "detail": "PostgreSQL Global Development Group 이 마이너 업데이트 일정을 2027년 2월부터 해마다 여섯 번(2 · 4 · 6 · 8 · 10 · 12월 두 번째 목요일)으로 바꿉니다.\n2027년 날짜는 2월 11일 · 4월 8일 · 6월 10일 · 8월 12일 · 10월 14일 · 12월 9일입니다.\n발표문은 버그와 보안 수정을 더 빨리 내보내려는 목적이며, 최근 6개월 동안 지난 10년보다 많은 보안 취약점을 고쳤다고 설명합니다.\n마이너 업데이트는 같은 메이저 버전 안에서 수정만 담으므로 대개 재시작만으로 적용할 수 있습니다.\n패치 창구를 미리 잡아 두는 DBA 와 운영 팀에 직접 영향이 있습니다.", "impact": "운영 중인 PostgreSQL 의 마이너 패치 주기와 점검 일정을 두 달 주기 발표일에 맞춰 다시 잡습니다.", "date": "2026-12-11", "reported": false, "sources": [{"label": "PostgreSQL 뉴스", "url": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/"}]}, {"area": "인프라·보안", "title": "AWS 가 Envoy 를 관리형으로 운영하는 Elastic Load Balancing for Envoy 를 정식 출시했습니다.", "detail": "AWS 가 Envoy(오픈소스 L7 프록시)를 고객 VPC 안의 전용 EC2 인스턴스에서 대신 운영하는 Elastic Load Balancing for Envoy 를 14개 리전에 정식 출시했습니다.\nEnvoy 를 직접 운영하면 확장 · 보안 패치 · 새 버전 검증을 팀이 떠안아야 했는데, 이 일을 AWS 가 맡습니다.\n사용자는 Envoy 시작 설정 YAML 과 버전, 서로 다른 가용 영역의 서브넷 두 개 이상을 넘겨 만듭니다.\n관리 화면(admin) 인터페이스는 열리지 않고, 연결 드레이닝(Connection Draining)은 60초로 고정이며, 드레이닝 중에 설정을 바꾸면 가장 오래된 Envoy 프로세스가 바로 종료되어 남은 연결이 끊길 수 있습니다.\n미국 동부(오하이오) 기준 시간당 $0.0275 에 처리 단위당 요금이 붙어 유휴 상태에서도 월 약 $19.80 이 나옵니다.", "impact": "Envoy 를 직접 운영 중이라면 쓰고 있는 필터 · 로깅 방식 · 드레이닝 시간이 관리형의 제한과 맞는지 먼저 대조합니다.", "date": "2026-12-12", "reported": false, "sources": [{"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/elb-envoy-generally-available/"}, {"label": "AWS 문서", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/elbproxy/what-is.html"}]}, {"area": "인프라·보안", "title": "AWS 가 대형 게임 출시 때 CloudFront 다운로드 트래픽이 평소 일일 최대치의 4.1배까지 오른 사례를 공개했습니다.", "detail": "AWS 가 200GB 가 넘는 게임 GTA VI 출시 다운로드를 CloudFront(AWS 의 CDN)가 처리한 과정을 공개했습니다.\n출시는 지역별 자정마다 18시간에 걸쳐 차례로 열렸고, 사전 다운로드 · 순차 출시 · 출시 뒤 업데이트의 세 단계로 수요가 몰렸습니다.\nCloudFront 다운로드 최고치는 평소 일일 최대치의 4.1배였고, 캐시 적중률은 엣지 98.4% · 통신사 내부 POP(Point of Presence, 사용자 가까이 둔 캐시 서버 거점) 99.5% 였습니다.\nAWS 는 캐시를 여러 층으로 두기 · 큰 파일을 캐시 가능한 조각으로 나누기 · 서명 URL 같은 권한 검사를 엣지에서 하기를 설계 방법으로 꼽았습니다.\n출시일처럼 예고된 순간 트래픽을 받는 서비스가 원본 서버 부하를 어떻게 막는지 볼 수 있는 사례입니다.", "impact": "예고된 트래픽 폭증이 있는 서비스라면 큰 정적 파일의 캐시 적중률과 원본 서버까지 오는 요청 비율을 미리 측정해 둡니다.", "date": "2026-12-13", "reported": false, "sources": [{"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/cloudfront-gta-vi-launch/"}, {"label": "AWS 블로그", "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/how-amazon-cloudfront-helped-deliver-grand-theft-auto-vi-to-players/"}]}, {"area": "데이터·DB", "title": "DuckLabs 가 DuckDB 쿼리 하나를 여러 노드에 나눠 실행하는 DuckDB Scales 를 Amazon Athena 프리뷰로 내놓았습니다.", "detail": "DuckLabs 가 DuckDB(프로세스 안에서 도는 분석용 DB)의 SQL 을 그대로 쓰면서 쿼리 하나를 여러 노드에 나눠 실행하는 DuckDB Scales 를 공개했습니다.\nAmazon Athena(S3 데이터에 SQL 을 실행하는 AWS 서버리스 쿼리 서비스)에서 프리뷰로 먼저 제공되고, 오픈소스 공개는 2027년 상반기로 예정되어 있습니다.\n코디네이터가 실행 계획을 단계로 나누고, 워커는 맡은 입력 파일을 처리한 중간 결과를 공유 저장소의 파일로 주고받으며 워커끼리 직접 통신하지 않습니다.\n작업은 멱등(Idempotent)이라 중복 실행돼도 첫 성공만 반영하고, 작은 쿼리는 단일 프로세스 실행과 분산 실행을 함께 시작해 먼저 끝난 쪽을 씁니다.\n100TB · 866억 행 집계 쿼리에서 워커 64개가 37.5초, 256개가 11.1초 걸렸다고 합니다.", "impact": "S3 에 누적된 대량 로그를 분석 중이라면 단일 노드 DuckDB 로 버티던 쿼리를 Athena 프리뷰에서 비교해 볼 수 있는지 확인합니다.", "date": "2026-12-13", "reported": false, "sources": [{"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/ducklabs-db-scales/"}, {"label": "Athena 문서", "url": "https://docs.aws.amazon.com/athena/latest/ug/use-duckdb.html"}]}], "checked": {"tech": ["InfoQ 뉴스 목록", "spring.io 블로그", "Inside Java", "PostgreSQL 뉴스 아카이브", "Spring Framework 문서", "HikariCP 위키"]}}</script>
+
+<script>
+(function () {
+  var TRACK = {
+    domain: { name: "도메인", full: "의사결정 지원 · 데이터 플랫폼", color: "var(--domain)" },
+    tech: { name: "기술", full: "서버 · DB · 프레임워크 · 아키텍처 · 운영", color: "var(--tech)" }
+  };
+  var TECH_AREAS = ["백엔드", "프론트", "데이터·DB", "인프라·보안", "아키텍처·운영"];
+
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function links(sources) {
+    return (sources || []).map(function (s) {
+      var u = safeUrl(s.url);
+      return u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.label || hostOf(u) }) : null;
+    });
+  }
+  function paras(text) {
+    return String(text || "").split(/\n\s*\n|\n/).filter(function (t) { return t.trim(); }).map(function (t) { return el("p", { text: t.trim() }); });
+  }
+
+  var concepts = Array.isArray(data.concepts) ? data.concepts : [];
+  var domain = Array.isArray(data.domain) ? data.domain : [];
+  var tech = Array.isArray(data.tech) ? data.tech : [];
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+
+  // 머리
+  var tally = el("div", { class: "tally" }, [
+    el("a", { href: "#concepts", style: "--c:var(--accent)" }, [el("span", { class: "dot" }), el("span", { text: "개념 풀이" }), el("b", { text: String(concepts.length) })]),
+    el("a", { href: "#domain", style: "--c:" + TRACK.domain.color }, [el("span", { class: "dot" }), el("span", { text: "도메인 소식" }), el("b", { text: String(domain.length) })]),
+    el("a", { href: "#tech", style: "--c:" + TRACK.tech.color }, [el("span", { class: "dot" }), el("span", { text: "기술 소식" }), el("b", { text: String(tech.length) })])
+  ]);
+  app.appendChild(el("header", null, [
+    el("div", { class: "eyebrow", text: "지식 노트 · 도메인과 기술" }),
+    el("h1", { text: data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " 지식 노트" }),
+    el("div", { class: "range" }, [
+      el("span", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") }),
+      data.generatedAt ? el("span", { text: "작성 " + data.generatedAt }) : null,
+      el("a", { href: "../index.html", text: "지식 노트 색인 →" })
+    ]),
+    tally
+  ]));
+
+  // 핵심
+  var hls = data.highlights || [];
+  var hlSection = el("section", null, [el("h2", { text: "핵심" })]);
+  if (hls.length) {
+    hlSection.appendChild(el("ol", { class: "highlights" }, hls.slice(0, 3).map(function (h, i) {
+      var m = TRACK[h.track] || { name: "", color: "var(--accent)" };
+      return el("li", { class: "hl", style: "--c:" + m.color }, [
+        el("span", { class: "rank", text: String(i + 1).padStart(2, "0") }),
+        el("span", { class: "who", text: m.name }),
+        el("span", { class: "title", text: h.title || "" }),
+        h.impact ? el("span", { class: "impact", text: h.impact }) : null
+      ]);
+    })));
+  } else {
+    hlSection.appendChild(el("p", { class: "empty", text: "대상 기간에 영향이 큰 새 소식이 없습니다." }));
+  }
+  app.appendChild(hlSection);
+
+  // 개념 풀이
+  var cSection = el("section", { id: "concepts", style: "scroll-margin-top:16px" }, [el("h2", { text: "개념 풀이" })]);
+  if (!concepts.length) {
+    cSection.appendChild(el("p", { class: "empty", text: "이번 회차 개념 풀이 없음" }));
+  } else {
+    var wrap = el("div", { class: "concepts" });
+    concepts.forEach(function (c, ci) {
+      var m = TRACK[c.track] || { name: "", color: "var(--accent)" };
+      var cid = "c" + (ci + 1);
+      var secs = Array.isArray(c.sections) ? c.sections : [];
+      var art = el("article", { class: "concept", id: cid, style: "--c:" + m.color }, [
+        el("div", { class: "tag" }, [el("span", { text: m.name + " 개념" }), c.area ? el("span", { class: "area", text: c.area }) : null]),
+        el("h3", { text: c.title || "" }),
+        c.oneLine ? el("p", { class: "oneline", text: c.oneLine }) : null,
+        c.related ? el("p", { class: "related", text: c.related }) : null,
+        secs.length > 2 ? el("nav", { class: "toc", "aria-label": "목차" }, secs.map(function (s, si) {
+          return el("a", { href: "#" + cid + "-" + (si + 1), text: (si + 1) + ". " + (s.heading || "") });
+        })) : null
+      ]);
+      secs.forEach(function (s, si) {
+        var sec = el("section", { class: "csec", id: cid + "-" + (si + 1) }, [
+          el("h4", null, [el("span", { class: "n", text: String(si + 1).padStart(2, "0") }), document.createTextNode(s.heading || "")])
+        ].concat(paras(s.body)));
+        if (s.code && s.code.text) {
+          sec.appendChild(el("pre", { class: "code" }, [el("code", { text: s.code.text })]));
+          if (s.code.note) sec.appendChild(el("span", { class: "code-note", text: s.code.note }));
+        }
+        art.appendChild(sec);
+      });
+      var gl = Array.isArray(c.glossary) ? c.glossary : [];
+      if (gl.length) {
+        art.appendChild(el("dl", { class: "glossary" }, [].concat.apply([], gl.map(function (g) {
+          return [el("dt", { text: g.term || "" }), el("dd", { text: g.meaning || "" })];
+        }))));
+      }
+      var refs = links(c.sources).filter(Boolean);
+      if (refs.length) {
+        art.appendChild(el("div", null, [
+          el("h2", { text: "더 읽을 자료", style: "margin:0 0 6px" }),
+          el("ol", { class: "refs" }, refs.map(function (a) { return el("li", null, [a]); }))
+        ]));
+      }
+      wrap.appendChild(art);
+    });
+    cSection.appendChild(wrap);
+  }
+  app.appendChild(cSection);
+
+  // 소식 해설
+  function newsBlock(id, title, note, items, catKey, cats) {
+    var m = TRACK[id];
+    var block = el("section", { class: "block", id: id, style: "--c:" + m.color }, [
+      el("div", { class: "section-head" }, [
+        el("h3", { text: title }), el("span", { class: "note", text: note }), el("span", { class: "count", text: items.length + "건" })
+      ])
+    ]);
+    if (!items.length) {
+      block.appendChild(el("p", { class: "empty", text: "대상 기간 새 소식 없음" }));
+      return block;
+    }
+    var present = (cats || []).filter(function (cat) { return items.some(function (it) { return it[catKey] === cat; }); });
+    if (present.length > 1) {
+      var bar = el("div", { class: "filters", role: "group", "aria-label": "분야로 거르기" });
+      ["전체"].concat(present).forEach(function (cat) {
+        var b = el("button", { type: "button", "aria-pressed": String(cat === "전체"), text: cat });
+        b.addEventListener("click", function () {
+          bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          block.querySelectorAll(".item").forEach(function (row) {
+            row.hidden = !(cat === "전체" || row.getAttribute("data-cat") === cat);
+          });
+        });
+        bar.appendChild(b);
+      });
+      block.appendChild(bar);
+    }
+    block.appendChild(el("ul", { class: "items" }, items.map(function (it) {
+      var cat = it[catKey] || "기타";
+      return el("li", { class: "item", "data-cat": cat }, [
+        el("span", { class: "cat", text: cat }),
+        el("div", { class: "body" }, [
+          el("span", { class: "title", text: it.title || "" }),
+          it.detail ? el("div", { class: "detail" }, paras(it.detail)) : null,
+          it.impact ? el("span", { class: "impact", text: it.impact }) : null,
+          el("div", { class: "meta" }, [
+            el("span", { class: "date", text: it.date || "날짜 미확인" }),
+            it.reported ? el("span", { class: "badge", text: "보도" }) : null
+          ].concat(links(it.sources)))
+        ])
+      ]);
+    })));
+    return block;
+  }
+  app.appendChild(el("section", { style: "display:grid;gap:36px" }, [
+    el("h2", { text: "소식 해설", style: "margin:0" }),
+    newsBlock("domain", "도메인 소식", TRACK.domain.full, domain, "kind", ["사례", "방법론", "제품", "연구"]),
+    newsBlock("tech", "기술 소식", TRACK.tech.full, tech, "area", TECH_AREAS)
+  ]));
+
+  // 확인한 출처
+  var checked = data.checked || {};
+  var rows = [];
+  if ((checked.domain || []).length) rows.push([TRACK.domain.name, checked.domain]);
+  if ((checked.tech || []).length) rows.push([TRACK.tech.name, checked.tech]);
+  if (rows.length) {
+    app.appendChild(el("footer", null, [
+      el("h2", { text: "확인한 출처", style: "margin:0" }),
+      el("dl", null, [].concat.apply([], rows.map(function (r) {
+        return [el("dt", { text: r[0] }), el("dd", { class: "mono", text: r[1].join(" · ") })];
+      })))
+    ]));
+  }
+})();
+</script>
+</body>
+</html>
