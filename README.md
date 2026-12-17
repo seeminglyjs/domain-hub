@@ -2,7 +2,7 @@
 
 의사결정 지원 · 데이터 플랫폼 도메인 지식과 서버 · DB · 아키텍처 · 운영 기술을 평일마다 정리한 지식 노트입니다. 모든 글에 출처 링크가 붙어 있으며, 정확한 내용은 출처 원문에서 확인해야 합니다. 저장소를 내려받은 뒤 `index.html` 을 브라우저로 열면 분야별 색인 화면(찾기 · 펼치기 · 용어 색인)으로 볼 수 있습니다.
 
-개념 풀이 29편 · 용어 201개 · 2026-12-17 갱신 · [용어 색인](glossary.md) · [날짜별 노트](#날짜별-노트)
+개념 풀이 29편 · 용어 202개 · 2026-12-17 갱신 · [용어 색인](glossary.md) · [날짜별 노트](#날짜별-노트)
 
 ## 분야별 편수
 
@@ -120,8 +120,8 @@
 
 ### AI·머신러닝
 
-- [HNSW(Hierarchical Navigable Small World) 인덱스와 근사 최근접 이웃 검색(Approximate Nearest Neighbor Search): 임베딩 수백만 개에서 가까운 벡터를 빠르게 찾기](notes/tech/ai-ml/2026-12-17-hnsw-approximate-nearest-neighbor-search.md) · 2026-12-17  
-  벡터를 여러 층의 그래프로 이어 두고 위층에서 아래층으로 내려가며 가까운 이웃만 따라가, 모든 벡터와 거리를 재지 않고 가까운 벡터를 찾는 인덱스입니다.
+- [HNSW(Hierarchical Navigable Small World) 인덱스와 근사 최근접 이웃 검색(Approximate Nearest Neighbor Search): 수백만 개 데이터에서 뜻이 가까운 것을 빠르게 찾기](notes/tech/ai-ml/2026-12-17-hnsw-approximate-nearest-neighbor-search.md) · 2026-12-17  
+  데이터를 여러 층의 연결망으로 이어 두고 위층에서 큰 방향을 잡은 뒤 아래층으로 내려가며 가까운 것만 따라가서, 전부 비교하지 않고도 뜻이 가까운 데이터를 빨리 찾는 인덱스입니다.
 - [연속 배칭(Continuous Batching): 매 토큰 단계마다 묶음을 다시 짜서 GPU 를 쉬지 않게 하기](notes/tech/ai-ml/2026-12-15-continuous-batching.md) · 2026-12-15  
   연속 배칭은 LLM 추론 서버가 요청 묶음의 구성을 요청 단위가 아니라 토큰 생성 단계마다 바꿔, 먼저 끝난 요청의 자리에 대기 요청을 바로 넣는 스케줄링 방식입니다.
 - [양자화(Quantization): 가중치를 적은 비트로 저장해 GPU 메모리와 메모리 대역폭을 줄이기](notes/tech/ai-ml/2026-12-10-quantization.md) · 2026-12-10  
