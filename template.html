@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
-/* 배치: 질문과 답 → 그림 2~3장 → 설정 표 → 확인 문제 → 접어 둔 자세한 글 → 접어 둔 소식 */
+/* 배치: 주제 이름과 세 문장 → 예시 → 예시를 이어 가는 단계 그림 2~4장 → 기억할 한 가지 → 확인 문제 → 접어 둔 글 · 설정 표 → 접어 둔 소식(사용자 확정 2026-12-29) */
 :root{--bg:#f7f6f3;--sf:#fff;--fg:#1c1b19;--mu:#615f59;--ln:#e4e1da;--ch:#efede8;--tech:#5a4bc2;--ok:#1f7a4d;--okb:#e6f3eb;--bad:#b93a32;--badb:#fbeae8;--mid:#8a5b00;--midb:#fdf1d8;--info:#2f5fb3;--infob:#e8eefa;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#131416;--sf:#1b1c1f;--fg:#e9e7e2;--mu:#a09d96;--ln:#34353a;--ch:#26272b;--tech:#a99cff;--ok:#6fd3a0;--okb:#17302a;--bad:#ff938a;--badb:#3a1f1e;--mid:#f2cf7a;--midb:#3a2f12;--info:#8fb0ff;--infob:#1d2840;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;padding:0 16px;word-break:keep-all}
@@ -32,6 +32,13 @@ details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2p
 .bars{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;display:grid;gap:14px}.bar{display:grid;grid-template-columns:minmax(90px,200px) 1fr;gap:2px 14px;align-items:center;font-size:15px}.bar b{font-weight:600}.trk{display:flex;align-items:center;gap:10px;min-width:0}.trk i{height:22px;min-width:3px;border-radius:4px;background:var(--k);flex:0 1 auto}.trk span{white-space:nowrap;font-weight:600}.bar small{grid-column:2;color:var(--mu);font-size:13.5px}
 .act{fill:var(--infob);stroke:var(--info);stroke-width:1.5}.life{stroke:var(--ln);stroke-width:2;stroke-dasharray:4 5}.msg{fill:none;stroke:var(--k);stroke-width:2.2}.mk{fill:var(--k)}.sq text{font-weight:600}.self{fill:var(--b);stroke:var(--k);stroke-width:1.3}
 .badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--midb);color:var(--mid)}
+.lead{font-size:18px;color:var(--mu)}
+.sum{margin:20px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px 20px}.sum div{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:12px 0}.sum div+div{border-top:1px solid var(--ln)}.sum dt{font-weight:600;color:var(--tech)}.sum dd{margin:0}
+.ex{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px}.ex div{border:1px solid var(--ln);border-radius:12px;padding:14px 18px;background:var(--sf)}.ex .ok,.ex .bad,.ex .mid,.ex .info{background:var(--b);border-color:var(--k)}.ex small{display:block;color:var(--mu);font-size:13.5px}.ex b{font-size:17px}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{display:grid;grid-template-columns:64px 1fr;gap:0 10px;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}.rk li b{font-weight:600}.rk li small{grid-column:2;color:var(--mu);font-size:13.5px}.rk .ok{background:var(--b);border-color:var(--k)}.rk .ok b{color:var(--k)}.pn .ds{font-size:14.5px;color:var(--mu);margin-top:-8px}.pn h3.ok,.pn h3.bad,.pn h3.mid,.pn h3.info{color:var(--k)}
+tr.ok td{background:var(--b)}tr.ok td:first-child,tr.ok td:last-child{font-weight:600;color:var(--k)}.after{margin-top:12px;font-size:15px}
+.take{border:1px solid var(--tech);border-radius:12px;padding:18px 20px;background:var(--sf)}.take h2{color:var(--tech)}
+@media(max-width:720px){.ex{grid-template-columns:1fr}.sum div{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -91,7 +98,11 @@ details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2p
     return el("section", { "class": cls }, [el("h2", { text: title }), sub ? el("p", { "class": "sub", text: sub }) : null].concat(kids));
   }
 
-  // ---------- 그림 종류 다섯 가지 ----------
+  function table(head, rows) {
+    return el("div", { "class": "tb" }, [el("table", null, [el("tr", null, head.map(function (h) { return el("th", { text: h }); }))].concat(rows))]);
+  }
+
+  // ---------- 그림 종류 일곱 가지 ----------
   var FIG = {
     // 칸 채우기: 정해진 자리가 시간에 따라 차는 모습
     fill: function (f) {
@@ -144,6 +155,17 @@ details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2p
         return el("div", { "class": "cut " + tone(s.tone) }, [el("b", { text: s.time }), s.state ? el("em", { text: s.state }) : null, el("div", { "class": "scr", text: s.screen }), s.note ? el("span", { text: s.note }) : null]);
       }));
     },
+    // 목록 비교: 순위나 처리 순서가 있는 목록 1~2개. mark 는 예시에서 따라가는 대상이다
+    ranks: function (f) {
+      return el("div", { "class": "two" + (f.panels.length === 1 ? " one" : "") }, f.panels.map(function (p) {
+        return el("div", { "class": "pn" }, [el("h3", { text: p.title, "class": p.tone ? tone(p.tone) : null }), p.desc ? el("p", { "class": "ds", text: p.desc }) : null,
+          el("ol", { "class": "rk" }, p.rows.map(function (r) { return el("li", { "class": r.mark ? "ok" : null }, [el("span", { text: r.order }), el("b", { text: r.name }), r.note ? el("small", { text: r.note }) : null]); }))]);
+      }));
+    },
+    // 표: 계산 과정이나 항목별 비교
+    table: function (f) {
+      return table(f.head, f.rows.map(function (r) { return el("tr", { "class": r.mark ? "ok" : null }, r.cells.map(function (x) { return el("td", { text: x }); })); }));
+    },
     // 막대: 시간 · 메모리 · 비용 같은 값의 크기 비교
     bars: function (f) {
       var max = Math.max.apply(null, f.items.map(function (i) { return i.value; }));
@@ -179,26 +201,29 @@ details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2p
   app.textContent = "";
   var c = (data.concepts || [])[0] || {}, v = c.visual || null;
 
-  // 머리: 질문과 답
+  // 머리: 주제 이름과 세 문장(무엇 · 왜 · 언제)
   app.appendChild(el("header", null, [
-    el("p", { "class": "day" }, [document.createTextNode(data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " · " + (c.area || "") + (v ? " · " + c.title : "")), el("a", { href: "../index.html", text: "지식 노트 색인 →" })]),
-    el("h1", { text: v ? v.question : c.title }), rich("p", v ? v.answer : c.oneLine, "ans")
+    el("p", { "class": "day" }, [document.createTextNode(data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " · " + (c.area || "")), el("a", { href: "../index.html", text: "지식 노트 색인 →" })]),
+    el("h1", { text: v ? v.name : c.title }), rich("p", v ? v.lead : c.oneLine, v ? "lead" : "ans"),
+    v ? el("dl", { "class": "sum" }, [["무엇인가", v.summary.what], ["왜 필요한가", v.summary.why], ["언제 쓰는가", v.summary.when]].map(function (r) { return el("div", null, [el("dt", { text: r[0] }), rich("dd", r[1])]); })) : null
   ]));
 
   if (v) {
-    v.figures.forEach(function (f, i) { app.appendChild(section("그림 " + (i + 1) + ". " + f.title, f.caption, [FIG[f.type](f)])); });
-    if (v.settings) {
-      app.appendChild(section(v.settings.title, v.settings.caption, [el("div", { "class": "tb" }, [el("table", null, [
-        el("tr", null, ["무엇을 정하나", "기본값", "높이면", "낮추면"].map(function (t) { return el("th", { text: t }); }))
-      ].concat(v.settings.rows.map(function (r) {
-        return el("tr", null, [
-          el("td", null, [document.createTextNode(r.name), r.key ? el("small", { text: r.key }) : null]),
-          el("td", null, [document.createTextNode(r.default || "정해진 값 없음"), r.note ? el("small", { text: r.note }) : null]),
-          el("td", { text: r.up }), el("td", { text: r.down })]);
-      })))])]));
-    }
+    app.appendChild(section("예시 하나로 따라가기", v.example.caption, [el("div", { "class": "ex", style: "--n:" + v.example.items.length }, v.example.items.map(function (x) {
+      return el("div", { "class": x.tone ? tone(x.tone) : null }, [el("small", { text: x.label }), el("b", { text: x.text })]);
+    }))]));
+    v.figures.forEach(function (f, i) { app.appendChild(section((i + 1) + "단계. " + f.title, f.caption, [FIG[f.type](f), f.note ? rich("p", f.note, "after") : null])); });
+    app.appendChild(section("기억할 한 가지", null, [rich("p", v.takeaway)], "take"));
     app.appendChild(section("확인 문제", null, [el("p", { text: v.quiz.question }), el("details", null, [el("summary", { text: "답 보기" }), rich("p", v.quiz.answer)])], "quiz"));
   }
+
+  // 설정 표: 개념을 이해한 뒤에 볼 내용이라 접어 둔다
+  var settings = v && v.settings ? fold("조정할 수 있는 값", [el("p", { text: v.settings.caption }), table(["무엇을 정하나", "기본값", "높이면", "낮추면"], v.settings.rows.map(function (r) {
+    return el("tr", null, [
+      el("td", null, [document.createTextNode(r.name), r.key ? el("small", { text: r.key }) : null]),
+      el("td", null, [document.createTextNode(r.default || "정해진 값 없음"), r.note ? el("small", { text: r.note }) : null]),
+      el("td", { text: r.up }), el("td", { text: r.down })]);
+  }))]) : null;
 
   // 자세한 글: 그림이 있는 노트는 접어 둔다
   app.appendChild(section("더 알고 싶을 때", v ? "누르면 펼쳐집니다." : null, (c.sections || []).map(function (s) {
@@ -206,6 +231,7 @@ details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2p
     if (s.code && s.code.text) kids.push(el("pre", { text: s.code.text }), el("p", { "class": "note", text: s.code.note }));
     return fold(s.heading, kids, !v);
   }).concat([
+    settings,
     fold("용어 풀이", [el("dl", null, [].concat.apply([], (c.glossary || []).map(function (g) { return [el("dt", { text: g.term }), el("dd", { text: g.meaning })]; })))]),
     fold("더 읽을 자료", [links(c.sources)])
   ])));
