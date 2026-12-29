@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 배치: 날짜별 읽을거리. 맨 위 핵심 3건, 그다음 개념 풀이 한 편(긴 글), 그 아래 도메인 · 기술 소식 해설 */
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --fg: #1c1b19;
+  --muted: #615f59;
+  --line: #e4e1da;
+  --accent: #2f5fb3;
+  --domain: #0f7c74;
+  --tech: #5a4bc2;
+  --warn-bg: #fff3d6;
+  --warn-fg: #7a5600;
+  --chip-bg: #efede8;
+  --code-bg: #f1efe9;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+    --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+    --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131416; --surface: #1b1c1f; --fg: #e9e7e2; --muted: #a09d96; --line: #2c2d31;
+  --accent: #8fb0ff; --domain: #4fd1c5; --tech: #a99cff;
+  --warn-bg: #3a2f12; --warn-fg: #f2cf7a; --chip-bg: #26272b; --code-bg: #222327; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.7 var(--font-body); padding: 0 16px; word-break: keep-all; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 44px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+header { display: grid; gap: 10px; }
+.eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+.range { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 13px/1.5 var(--font-mono); color: var(--muted); }
+.tally { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tally a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); text-decoration: none; font-size: 13px; }
+.tally a:hover { border-color: var(--muted); }
+.tally b { font: 500 13px var(--font-mono); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+h2 { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--muted); }
+
+/* 핵심 */
+.highlights { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hl { display: grid; grid-template-columns: 44px 1fr; gap: 4px 14px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.hl .rank { grid-row: span 3; font: 500 26px/1 var(--font-mono); color: var(--c); padding-top: 2px; }
+.hl .who { font-size: 12px; font-weight: 600; color: var(--c); }
+.hl .title { font-size: 17px; font-weight: 600; line-height: 1.45; min-width: 0; }
+.hl .impact { color: var(--muted); min-width: 0; }
+
+/* 개념 풀이 */
+.concepts { display: grid; gap: 28px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; padding: 28px 32px; display: grid; gap: 18px; scroll-margin-top: 16px; }
+.concept .tag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; font-weight: 600; color: var(--c); }
+.concept .tag .area { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--c); }
+.concept h3 { margin: 0; font-size: clamp(21px, 4vw, 26px); line-height: 1.35; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.concept .oneline { margin: 0; font-size: 16px; line-height: 1.7; padding: 12px 16px; border-radius: 8px; background: var(--chip-bg); }
+.concept .related { margin: 0; font-size: 13px; color: var(--muted); }
+.concept .related::before { content: "그날 소식과 연결 · "; font-weight: 600; color: var(--fg); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.csec { display: grid; gap: 6px; scroll-margin-top: 16px; }
+.csec h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--fg); }
+.csec h4 .n { font: 500 13px var(--font-mono); color: var(--c); margin-right: 8px; }
+.csec p { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.csec p + p { margin-top: 8px; }
+pre.code { margin: 6px 0 0; padding: 14px 16px; border-radius: 8px; background: var(--code-bg); font: 13px/1.6 var(--font-mono); overflow-x: auto; max-width: 100%; }
+.code-note { font-size: 12px; color: var(--muted); }
+.glossary { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; padding: 14px 16px; border-radius: 8px; background: var(--chip-bg); font-size: 14px; }
+.glossary dt { font-weight: 600; }
+.glossary dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.refs { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
+.refs a { overflow-wrap: anywhere; }
+
+/* 소식 해설 */
+.block { display: grid; gap: 0; scroll-margin-top: 16px; }
+.section-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding-bottom: 10px; border-bottom: 2px solid var(--c); }
+.section-head h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.section-head .note { color: var(--muted); font-size: 13px; }
+.section-head .count { margin-left: auto; font: 13px var(--font-mono); color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 0 2px; }
+.filters button { font: 500 13px var(--font-body); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.item .cat { align-self: start; justify-self: start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.item .body { display: grid; gap: 6px; min-width: 0; }
+.item .title { font-weight: 600; font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.item .detail { margin: 0; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere; }
+.item .detail p { margin: 0; }
+.item .detail p + p { margin-top: 8px; }
+.item .impact { justify-self: start; max-width: 68ch; padding: 8px 12px; border-radius: 8px; background: var(--chip-bg); overflow-wrap: anywhere; }
+.item .impact::before { content: "확인할 점 · "; font-weight: 600; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta .date { font-family: var(--font-mono); }
+.meta a { overflow-wrap: anywhere; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; background: var(--warn-bg); color: var(--warn-fg); }
+.empty { padding: 18px 0; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+footer { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+footer dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+footer dt { font-weight: 600; color: var(--fg); }
+footer dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.nodata { padding: 40px 0; color: var(--muted); }
+
+@media (max-width: 560px) {
+  .wrap { padding-block: 24px 48px; gap: 32px; }
+  .hl { grid-template-columns: 1fr; padding: 16px; }
+  .hl .rank { grid-row: auto; font-size: 18px; }
+  .concept { padding: 20px 18px; }
+  .item { grid-template-columns: 1fr; gap: 8px; }
+  .glossary, footer dl { grid-template-columns: 1fr; }
+  .glossary dd { margin-bottom: 6px; }
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <p class="nodata">보고서 데이터가 없습니다.</p>
+</main>
+
+<!-- 루틴은 아래 JSON 한 덩어리만 바꿔 넣는다. 그 밖의 줄은 고치지 않는다. -->
+<script id="digest-data" type="application/json">{"date": "2026-12-22", "weekday": "화", "range": {"from": "12-21 10:00", "to": "12-22 10:00"}, "generatedAt": null, "highlights": [{"track": "tech", "title": "Cloudflare 가 전 세계 데이터센터의 요청 수를 합쳐 한도를 적용하는 전역 요청 수 제한을 얼리 액세스로 내놓았습니다.", "impact": "API 키나 세션 ID 로 요청 수를 제한한다면 지금 한도가 데이터센터별인지 전체 합계인지 확인합니다."}, {"track": "tech", "title": "Pinterest 가 악용 탐지 플랫폼을 분석 · 실시간 처리 · 과거 재생의 세 경로로 나누고 색인 대상 컬럼을 2만 개에서 1천 개로 줄였습니다.", "impact": "분석 조회와 실시간 처리가 같은 저장소와 자원을 쓰고 있는지 확인합니다."}, {"track": "tech", "title": "Amazon SQS 가 메시지 하나에 붙일 수 있는 속성을 10개에서 100개로 늘렸습니다.", "impact": "한도 때문에 여러 값을 속성 하나에 합쳐 넣은 코드가 있는지 확인합니다."}], "concepts": [{"track": "tech", "area": "AI·머신러닝", "title": "재순위화(Reranking)와 교차 인코더(Cross-Encoder): 빠르게 찾은 후보를 정확하게 다시 채점하기", "oneLine": "먼저 빠른 방법으로 후보를 넉넉히 찾고, 그 후보만 질문과 함께 꼼꼼히 읽어 순서를 다시 정하는 방법입니다.", "related": null, "sections": [{"heading": "왜 필요한가", "body": "쇼핑몰 도움말에서 \"환불했는데 적립금은 돌려받을 수 있나요\"를 검색했다고 가정합니다. 검색 결과 상위에는 환불 절차 문서와 적립금 사용법 문서가 나오고, 정작 답이 있는 문서는 17번째에 있습니다. 답이 든 문서를 찾기는 했지만 순서가 틀린 상황입니다.\n이런 일은 빠른 검색의 구조에서 생깁니다. 뜻으로 찾는 검색은 문서를 임베딩(Embedding, 글의 뜻을 숫자 목록으로 바꾼 값)으로 미리 바꿔 둡니다. 이때는 앞으로 어떤 질문이 올지 알 수 없으므로, 긴 글의 여러 내용이 숫자 목록 하나로 뭉뚱그려집니다.\n순서가 틀리면 뒤 단계도 영향을 받습니다. 검색 증강 생성(RAG, 찾은 문서를 AI 모델에 함께 넣어 답하게 하는 방식)은 보통 상위 몇 건만 모델에 넣습니다. 17번째 문서는 모델에 전달되지 않으므로 모델은 답의 근거를 보지 못합니다. 그렇다고 20건을 모두 넣으면 입력 토큰 비용과 응답 시간이 늘어납니다.\n재순위화는 이 문제를 줄입니다. 넉넉히 찾은 후보를 더 정확한 모델로 다시 채점해, 적은 수만 넘겨도 답이 든 문서가 포함될 가능성을 높입니다."}, {"heading": "동작 원리", "body": "채용 과정에 빗댈 수 있습니다. 서류 심사로 수천 명을 100명으로 줄이고, 그 100명만 면접으로 자세히 살펴 순서를 정합니다. 다만 재순위화는 1단계에서 떨어진 후보를 되살리지 못합니다.\n1단계는 바이 인코더(Bi-Encoder, 질문과 문서를 따로 읽어 각각 숫자 목록으로 바꾸는 모델)나 단어 일치 검색이 맡습니다. 문서 쪽 계산은 저장할 때 미리 끝낼 수 있습니다. 검색할 때는 질문 하나만 숫자로 바꾸고 가까운 문서를 찾으면 되므로, 문서가 수백만 건이어도 빠릅니다.\n2단계는 교차 인코더가 맡습니다. 이 모델은 질문과 문서를 한 줄로 이어 붙여 함께 읽습니다. 모델 안에서 질문의 단어와 문서의 단어가 서로를 참고하므로 \"환불한 뒤의 적립금\"처럼 단어 사이의 관계까지 점수에 반영됩니다. 출력은 숫자 목록이 아니라 관련도 점수 하나입니다.\n정확한 대신 미리 계산해 둘 수 없습니다. 점수가 질문과 문서의 짝마다 달라지기 때문입니다. 후보가 100건이면 검색 한 번에 짝 100개를 모델에 통과시켜야 합니다.\nSentence-BERT 논문이 이 차이를 숫자로 보여 줍니다. 문장 1만 개에서 가장 가까운 짝을 찾을 때, 짝마다 함께 읽는 방식은 약 5천만 번을 계산해 약 65시간이 걸립니다. 문장마다 숫자 목록을 만들어 비교하면 약 5초입니다.\n검색 한 번의 비용도 계산할 수 있습니다. 공개 모델 ms-marco-MiniLM-L6-v2(질문과 문단의 관련도를 매기도록 학습한 작은 교차 인코더)의 모델 카드는 V100 GPU 에서 초당 1,800건을 처리한다고 적습니다. 이 속도로 단순하게 나누면 후보 100건은 약 0.06초이고, 문서 100만 건을 모두 채점하면 약 9분입니다. 그래서 전체가 아니라 후보에만 씁니다.\n이 모델은 파라미터가 2,270만 개입니다. 하나를 4바이트로 저장한다고 계산하면 가중치는 약 91MB 입니다. 따라서 작은 재순위화 모델에서는 GPU 메모리보다 짝의 수와 글 길이가 만드는 연산량이 먼저 부담이 됩니다."}, {"heading": "예시 장면", "body": "도움말 문서 30만 건을 가진 가상의 예약 서비스를 예로 듭니다. 아래 순위와 건수는 설명을 위한 예시 수치입니다.\n① 이용자가 \"태풍으로 비행기가 취소되면 숙소도 무료로 취소되나요\"라고 묻습니다.\n② 1단계 검색이 30만 건에서 후보 100건을 찾습니다. 1위는 \"숙소 무료 취소 기한\"이고, 답이 든 \"천재지변 때의 숙소 취소 규정\"은 23위입니다.\n③ 교차 인코더가 질문과 후보 100건을 한 짝씩 채점합니다. 1위였던 문서는 태풍이나 결항을 다루지 않아 내려가고, 23위 문서가 2위로 올라옵니다.\n④ 서비스는 상위 5건만 AI 모델에 넣습니다. 재순위화가 없었다면 답이 든 문서는 이 5건에 포함되지 않습니다.\n⑤ 저녁에 동시 검색이 늘어납니다. 위의 초당 1,800건을 기준으로 후보가 100건이면 GPU 한 장이 처리하는 검색은 초당 약 18번입니다. 그보다 많이 들어오면 대기가 길어지므로, 후보를 50건으로 줄이면 초당 약 36번까지 받을 수 있습니다.\n공개된 연구에서도 같은 두 단계를 씁니다. 2019년 논문 \"Passage Re-ranking with BERT\"는 단어 일치 검색으로 찾은 상위 1,000개 문단을 다시 채점했습니다. 이 논문은 정답이 상위 10건 가운데 얼마나 앞에 오는지를 나타내는 지표(MRR@10)를 이전 최고 기록보다 상대적으로 27% 높였다고 보고했습니다."}, {"heading": "실무에서 확인할 점", "body": "후보 수(1단계에서 몇 건을 넘길지 정하는 값): 올리면 답이 든 문서를 놓칠 가능성이 줄어들고, 채점 시간은 거의 비례해 늘어납니다. Sentence Transformers(임베딩과 재순위화 모델을 다루는 파이썬 라이브러리) 문서는 100건을 예로 듭니다. Elasticsearch(검색 엔진)에서는 rank_window_size 가 이 값이며, 공식 예제도 100입니다.\n모델 크기(정확도와 속도를 정하는 선택): 같은 계열에서 층이 6개인 모델은 NDCG@10(좋은 문서가 위에 올수록 높은 순위 점수)이 74.30 이고 초당 1,800건을 처리합니다. 층이 12개인 모델은 74.31 이고 초당 960건입니다. 이 시험에서는 처리량이 거의 절반으로 줄어도 점수 차이가 0.01뿐이므로, 큰 모델이 늘 유리하지는 않습니다.\n입력 길이 max_length(질문과 문서를 합쳐 몇 토큰까지 읽을지 정하는 값): 올리면 긴 문서의 뒷부분까지 읽고, 한 짝을 채점하는 시간이 늘어납니다. 상한을 넘는 글은 잘리므로, 문서를 저장할 때 나눈 조각의 길이가 이 값보다 짧은지 확인합니다.\n모델을 직접 띄운다면 Text Embeddings Inference(Hugging Face 가 만든 임베딩 · 재순위화 모델 서버)의 한도를 봅니다. max-client-batch-size(요청 하나에 담을 수 있는 글의 수): 기본값은 32이므로, 후보 100건을 한 번에 보내려면 값을 올리거나 나눠 보냅니다.\nmax-batch-tokens(GPU 가 한 번에 처리할 토큰의 합): 기본값은 16,384 이며, 올리면 처리량이 늘 수 있지만 GPU 메모리를 더 씁니다.\nmax-concurrent-requests(동시에 받을 요청 수): 기본값은 512이며, 낮추면 오래 기다리게 하는 대신 빨리 거절합니다.\nSpring Boot 서버가 재순위화를 외부 호출로 쓴다면 짧은 타임아웃을 둡니다. 시간 안에 답이 없으면 1단계 순서를 그대로 쓰면 검색은 계속 동작합니다. 또한 외부 응답을 기다리는 동안 DB 커넥션을 잡고 있지 않은지 확인합니다.\n지표는 1단계와 2단계를 나눠 기록합니다. 1단계는 답이 든 문서가 후보 안에 있는 비율(재현율, Recall)로 보고, 2단계는 그 문서가 상위 몇 건 안에 오는지로 봅니다.", "code": {"lang": "python", "text": "from sentence_transformers import CrossEncoder\n\nmodel = CrossEncoder(\"cross-encoder/ms-marco-MiniLM-L6-v2\")\n\nquery = \"Who wrote 'To Kill a Mockingbird'?\"\ndocuments = [...]  # 1단계 검색이 찾은 후보 문서 목록\n\n# 점수가 높은 순서로 정렬된 목록이 나온다\nmodel.rank(query, documents, return_documents=True)", "note": "Sentence Transformers 공식 문서 CrossEncoder 의 rank() 예제를 줄여 옮겼습니다. 주석은 새로 붙였습니다."}}, {"heading": "흔한 함정", "body": "1단계가 놓친 문서를 재순위화가 찾아 줄 것으로 기대하는 경우입니다. 후보에 없는 문서는 채점 대상이 아니므로 결과가 바뀌지 않습니다. 이때는 후보 수를 늘리거나 단어 일치 검색과 뜻 검색을 함께 써서 1단계를 먼저 고쳐야 합니다.\n점수를 정답일 확률로 읽는 경우입니다. 위 모델의 원래 점수는 대략 -10에서 10 사이이고, 시그모이드(Sigmoid, 어떤 수든 0과 1 사이로 바꾸는 함수)를 적용해야 0에서 1 사이가 됩니다. 재순위화 API 를 제공하는 Cohere 의 문서도 점수가 몇 배 높다고 해서 관련도가 그만큼 몇 배라고 볼 수는 없다고 주의를 줍니다. 최소 점수로 결과를 거르려면 실제 질문과 정답 묶음으로 기준값을 정해야 하고, 모델을 바꾸면 다시 정해야 합니다.\n긴 문서를 통째로 넣는 경우입니다. 모델이 읽을 수 있는 길이를 넘으면 뒷부분이 잘릴 수 있습니다. 답이 뒷부분에 있으면 관련 있는 문서가 오히려 낮은 점수를 받습니다. 오류가 나지 않아 알아채기 어려우므로, 잘린 문서의 비율을 기록해 두는 편이 안전합니다."}], "glossary": [{"term": "재순위화(Reranking)", "meaning": "먼저 찾은 후보를 더 정확한 방법으로 다시 채점해 순서를 바꾸는 단계입니다."}, {"term": "교차 인코더(Cross-Encoder)", "meaning": "질문과 문서를 이어 붙여 함께 읽고 관련도 점수 하나를 내는 모델입니다."}, {"term": "바이 인코더(Bi-Encoder)", "meaning": "질문과 문서를 따로 읽어 각각 숫자 목록으로 바꾸는 모델이며, 문서 쪽을 미리 계산할 수 있습니다."}, {"term": "임베딩(Embedding)", "meaning": "글의 뜻을 숫자 목록으로 바꾼 값이며, 뜻이 가까운 글은 가까운 값을 갖습니다."}, {"term": "검색 증강 생성(RAG)", "meaning": "질문과 관련된 문서를 먼저 찾아 AI 모델의 입력에 함께 넣고 답을 만들게 하는 방식입니다."}, {"term": "재현율(Recall)", "meaning": "찾아야 할 문서 가운데 실제로 찾은 문서의 비율입니다."}, {"term": "시그모이드(Sigmoid)", "meaning": "어떤 크기의 수든 0과 1 사이의 값으로 바꾸는 함수입니다."}, {"term": "Text Embeddings Inference", "meaning": "Hugging Face 가 만든, 임베딩 모델과 재순위화 모델을 API 로 띄우는 서버입니다."}], "sources": [{"label": "Sentence Transformers 문서: Retrieve & Re-Rank", "url": "https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html"}, {"label": "Sentence Transformers 문서: 교차 인코더 공개 모델과 성능 표", "url": "https://sbert.net/docs/cross_encoder/pretrained_models.html"}, {"label": "Sentence Transformers 문서: CrossEncoder API", "url": "https://sbert.net/docs/package_reference/cross_encoder/cross_encoder.html"}, {"label": "Hugging Face 모델 카드: ms-marco-MiniLM-L6-v2", "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2"}, {"label": "논문: Passage Re-ranking with BERT", "url": "https://arxiv.org/abs/1901.04085"}, {"label": "논문: Sentence-BERT", "url": "https://arxiv.org/abs/1908.10084"}, {"label": "Elastic 문서: Semantic reranking", "url": "https://www.elastic.co/docs/solutions/search/ranking/semantic-reranking"}, {"label": "Cohere 문서: Reranking best practices", "url": "https://docs.cohere.com/docs/reranking-best-practices"}, {"label": "Text Embeddings Inference 문서: 실행 옵션", "url": "https://huggingface.co/docs/text-embeddings-inference/en/cli_arguments"}]}], "tech": [{"area": "인프라·보안", "title": "Cloudflare 가 전 세계 데이터센터의 요청 수를 합쳐 한도를 적용하는 전역 요청 수 제한(Global Rate Limiting)을 얼리 액세스로 내놓았습니다.", "detail": "Cloudflare(웹 서비스 앞에서 트래픽을 받아 전달하고 공격을 막는 회사)의 요청 수 제한은 정해진 시간에 너무 많이 들어온 요청을 막는 기능입니다. 지금까지는 데이터센터마다 따로 집계했습니다. 전역 제한을 켜기 전에는 한도가 10초에 10건일 때 샌프란시스코로 6건, 런던으로 6건이 들어오면 둘 다 통과해 원본 서버가 12건을 받았고, 켠 뒤에는 두 곳의 수를 합친 값으로 판단합니다.\n집계는 요청을 붙잡지 않는 비동기 방식입니다. 각 데이터센터는 자기가 아는 최신 합계로 바로 판단하고, 집계값은 뒤에서 여러 계층을 거쳐 서로 맞춥니다. 그래서 요청이 갑자기 몰리면 합계가 늦게 맞춰져 한도를 넘는 요청이 일부 통과할 수 있습니다. 합계를 맞추지 못하는 동안에는 기존처럼 데이터센터별 한도가 적용됩니다.\nCloudflare 의 표본 분석으로는 집계 항목의 약 99%가 데이터센터 한 곳에서만 늘어납니다. 그래서 두 곳 이상에서 나타난 항목을 찾아내 그것만 전 세계로 복제합니다. IP 주소가 아니라 API 키나 세션 ID 로 한도를 거는 서비스에 쓸모가 있습니다.", "impact": "Advanced Rate Limiting 을 쓴다면 규칙의 characteristics 에 cf.colo.id 가 들어 있는지 보고, 전역 적용이 필요하면 계정 담당자에게 얼리 액세스를 신청합니다.", "date": "2026-12-21", "reported": false, "sources": [{"label": "Cloudflare 블로그", "url": "https://blog.cloudflare.com/global-rate-limiting/"}]}, {"area": "데이터·DB", "title": "Pinterest 가 실시간 악용 탐지 플랫폼 Guardian 을 분석 · 실시간 처리 · 과거 재생의 세 경로로 나눠 다시 만들었습니다.", "detail": "Guardian 은 스팸 같은 악용 행위를 찾아 조치하는 Pinterest 의 내부 플랫폼입니다. 이전에는 분석가의 조회, 실시간 이벤트 처리, 과거 데이터 재처리가 한 시스템에서 함께 돌았습니다. 그래서 조회나 색인 작업이 실패하면 악용 판정까지 방해를 받았습니다.\n새 구조는 일마다 다른 엔진을 씁니다. 분석은 StarRocks(대량 데이터를 빠르게 집계하는 분석용 DB)가, 실시간 처리는 Apache Flink(계속 들어오는 이벤트를 처리하는 엔진)가 맡습니다. 과거 재생은 Apache Iceberg(파일 묶음을 테이블처럼 다루는 형식)에 보관한 최대 30일치 데이터를 씁니다. 분석가가 쓰던 질의 언어는 유지하고, 변환 서비스가 엔진에 맞는 SQL 로 바꿔 줍니다.\n색인 대상 컬럼은 약 2만 개에서 1천 개로 줄었습니다. 바꾸기 전에는 특징을 찾는 조회가 몇 초 걸렸고, 바꾼 뒤에는 일부 조회가 1초 안에 끝납니다. 분석과 실시간 처리가 한 시스템에서 서로를 느리게 만드는 서비스에 참고가 됩니다.", "impact": "무거운 분석 조회가 실시간 처리와 같은 DB 를 쓴다면 자원을 나눌 수 있는지 보고, 실제로 조회에 쓰이는 컬럼만 색인하고 있는지 확인합니다.", "date": "2026-12-21", "reported": false, "sources": [{"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse/"}]}, {"area": "백엔드", "title": "Amazon SQS 가 메시지 하나에 붙일 수 있는 메시지 속성(Message Attribute)을 10개에서 100개로 늘렸습니다.", "detail": "Amazon SQS(AWS 의 관리형 메시지 큐)는 한 서버가 맡긴 일을 다른 서버가 나중에 꺼내 처리하게 하는 서비스입니다. 메시지 속성은 본문과 별도로 붙이는 이름표이며, 추적 번호나 이벤트 종류 같은 값을 담습니다. 한도가 바뀌기 전에는 이름표가 10개를 넘으면 여러 값을 하나로 합치거나 본문에 넣어야 했고, 바뀐 뒤에는 100개까지 따로 붙일 수 있습니다.\n표준 큐와 순서를 지키는 FIFO 큐에 모두 적용됩니다. 메시지 전체 크기 한도 1MiB 는 그대로입니다. Amazon SNS(메시지를 여러 곳에 뿌리는 AWS 서비스)에서 원본 그대로 전달하는 설정을 켜고 SQS 로 보내는 경우에도 적용됩니다. 기존 전송 API 를 그대로 쓰며, 모든 상용 리전에서 쓸 수 있습니다.", "impact": "속성 수 한도 때문에 값을 합쳐 넣은 코드가 있는지 보고, 속성을 늘리기 전에 받는 쪽 코드가 10개를 전제로 만들어지지 않았는지 확인합니다.", "date": "2026-12-21", "reported": false, "sources": [{"label": "AWS What's New", "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/"}]}, {"area": "인프라·보안", "title": "Amazon VPC 에서 보안 그룹(Security Group)마다 규칙 수 한도를 따로 정할 수 있게 되었습니다.", "detail": "Amazon VPC(AWS 안에 만드는 전용 네트워크)의 보안 그룹은 서버에 들어오고 나가는 통신을 허용하는 규칙 묶음입니다. 지금까지 규칙 수 한도는 계정 전체에 하나뿐이었습니다. 규칙이 많이 필요한 그룹이 하나만 있어도 계정 한도를 올려야 했고, 그러면 네트워크 인터페이스(서버의 네트워크 연결 지점) 하나에 붙일 수 있는 그룹 수가 줄었습니다.\n바뀌기 전에는 한 그룹 때문에 모든 그룹의 한도가 함께 커졌고, 바뀐 뒤에는 그 그룹의 한도만 키울 수 있습니다. 네트워크 인터페이스 하나에는 그룹을 최대 16개까지 붙일 수 있습니다. 한도는 그룹을 만들 때 정하거나 나중에 AWS CLI 와 SDK 로 바꿉니다. 모든 리전에서 추가 비용 없이 쓸 수 있습니다.", "impact": "계정의 규칙 수 한도를 올려 둔 적이 있다면, 실제로 규칙이 많은 그룹만 한도를 따로 정하는 방식으로 바꿀 수 있는지 확인합니다.", "date": "2026-12-21", "reported": false, "sources": [{"label": "AWS What's New", "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/"}]}, {"area": "아키텍처·운영", "title": "Kubernetes 1.38 에서 kubectl 의 개인 설정 파일 kuberc 가 정식 기능이 되었습니다.", "detail": "kubectl 은 Kubernetes(컨테이너를 여러 서버에 배치하고 관리하는 도구)에 명령을 내리는 명령줄 프로그램입니다. Kubernetes 는 기존 사용 방식이 깨지지 않게 하려고 명령의 기본 동작을 쉽게 바꾸지 않습니다. 그래서 실수로 지우는 일을 막는 안전장치도 모두에게 기본으로 켜기 어려웠습니다.\nkuberc 는 이런 기본값을 사용자마다 정하게 하는 파일이며, 기본 위치는 ~/.kube/kuberc 입니다. 이 설정이 없을 때는 delete 명령이 바로 실행되고, interactive 를 기본값으로 정한 뒤에는 지우기 전에 확인을 받습니다. 자주 쓰는 명령에 짧은 별칭을 붙일 수도 있습니다.\n인증 정보를 얻으려고 실행하는 외부 프로그램(Credential Plugin)을 제한하는 정책도 있습니다. 기본값은 모두 허용(AllowAll)이고, 모두 막거나 정한 프로그램만 허용하게 바꿀 수 있습니다. 여러 사람이 운영 클러스터에 직접 명령을 내리는 팀에 쓸모가 있습니다.", "impact": "kubectl 1.38 이상에서 kubectl kuberc view 로 설정을 확인하고, 삭제 전 확인과 외부 프로그램 실행 정책을 정합니다.", "date": "2026-12-21", "reported": false, "sources": [{"label": "Kubernetes 블로그", "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/"}]}], "checked": {"tech": ["spring.io/blog", "inside.java", "Next.js 블로그", "React 블로그", "Node.js 블로그", "postgresql.org 뉴스", "Kubernetes 블로그", "AWS What's New", "InfoQ", "Hacker News", "GeekNews", "Cloudflare 블로그", "Cloudflare 상태 페이지", "토스 기술 블로그", "우아한형제들 기술블로그"]}}</script>
+
+<script>
+(function () {
+  var TRACK = {
+    domain: { name: "도메인", full: "의사결정 지원 · 데이터 플랫폼", color: "var(--domain)" },
+    tech: { name: "기술", full: "서버 · DB · 프레임워크 · 아키텍처 · 운영", color: "var(--tech)" }
+  };
+  var TECH_AREAS = ["백엔드", "프론트", "데이터·DB", "인프라·보안", "아키텍처·운영"];
+
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : null; }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
+  function links(sources) {
+    return (sources || []).map(function (s) {
+      var u = safeUrl(s.url);
+      return u ? el("a", { href: u, target: "_blank", rel: "noopener noreferrer", text: s.label || hostOf(u) }) : null;
+    });
+  }
+  function paras(text) {
+    return String(text || "").split(/\n\s*\n|\n/).filter(function (t) { return t.trim(); }).map(function (t) { return el("p", { text: t.trim() }); });
+  }
+
+  var concepts = Array.isArray(data.concepts) ? data.concepts : [];
+  var domain = Array.isArray(data.domain) ? data.domain : [];
+  var tech = Array.isArray(data.tech) ? data.tech : [];
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+
+  // 머리
+  var tally = el("div", { class: "tally" }, [
+    el("a", { href: "#concepts", style: "--c:var(--accent)" }, [el("span", { class: "dot" }), el("span", { text: "개념 풀이" }), el("b", { text: String(concepts.length) })]),
+    el("a", { href: "#domain", style: "--c:" + TRACK.domain.color }, [el("span", { class: "dot" }), el("span", { text: "도메인 소식" }), el("b", { text: String(domain.length) })]),
+    el("a", { href: "#tech", style: "--c:" + TRACK.tech.color }, [el("span", { class: "dot" }), el("span", { text: "기술 소식" }), el("b", { text: String(tech.length) })])
+  ]);
+  app.appendChild(el("header", null, [
+    el("div", { class: "eyebrow", text: "지식 노트 · 도메인과 기술" }),
+    el("h1", { text: data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " 지식 노트" }),
+    el("div", { class: "range" }, [
+      el("span", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") }),
+      data.generatedAt ? el("span", { text: "작성 " + data.generatedAt }) : null,
+      el("a", { href: "../index.html", text: "지식 노트 색인 →" })
+    ]),
+    tally
+  ]));
+
+  // 핵심
+  var hls = data.highlights || [];
+  var hlSection = el("section", null, [el("h2", { text: "핵심" })]);
+  if (hls.length) {
+    hlSection.appendChild(el("ol", { class: "highlights" }, hls.slice(0, 3).map(function (h, i) {
+      var m = TRACK[h.track] || { name: "", color: "var(--accent)" };
+      return el("li", { class: "hl", style: "--c:" + m.color }, [
+        el("span", { class: "rank", text: String(i + 1).padStart(2, "0") }),
+        el("span", { class: "who", text: m.name }),
+        el("span", { class: "title", text: h.title || "" }),
+        h.impact ? el("span", { class: "impact", text: h.impact }) : null
+      ]);
+    })));
+  } else {
+    hlSection.appendChild(el("p", { class: "empty", text: "대상 기간에 영향이 큰 새 소식이 없습니다." }));
+  }
+  app.appendChild(hlSection);
+
+  // 개념 풀이
+  var cSection = el("section", { id: "concepts", style: "scroll-margin-top:16px" }, [el("h2", { text: "개념 풀이" })]);
+  if (!concepts.length) {
+    cSection.appendChild(el("p", { class: "empty", text: "이번 회차 개념 풀이 없음" }));
+  } else {
+    var wrap = el("div", { class: "concepts" });
+    concepts.forEach(function (c, ci) {
+      var m = TRACK[c.track] || { name: "", color: "var(--accent)" };
+      var cid = "c" + (ci + 1);
+      var secs = Array.isArray(c.sections) ? c.sections : [];
+      var art = el("article", { class: "concept", id: cid, style: "--c:" + m.color }, [
+        el("div", { class: "tag" }, [el("span", { text: m.name + " 개념" }), c.area ? el("span", { class: "area", text: c.area }) : null]),
+        el("h3", { text: c.title || "" }),
+        c.oneLine ? el("p", { class: "oneline", text: c.oneLine }) : null,
+        c.related ? el("p", { class: "related", text: c.related }) : null,
+        secs.length > 2 ? el("nav", { class: "toc", "aria-label": "목차" }, secs.map(function (s, si) {
+          return el("a", { href: "#" + cid + "-" + (si + 1), text: (si + 1) + ". " + (s.heading || "") });
+        })) : null
+      ]);
+      secs.forEach(function (s, si) {
+        var sec = el("section", { class: "csec", id: cid + "-" + (si + 1) }, [
+          el("h4", null, [el("span", { class: "n", text: String(si + 1).padStart(2, "0") }), document.createTextNode(s.heading || "")])
+        ].concat(paras(s.body)));
+        if (s.code && s.code.text) {
+          sec.appendChild(el("pre", { class: "code" }, [el("code", { text: s.code.text })]));
+          if (s.code.note) sec.appendChild(el("span", { class: "code-note", text: s.code.note }));
+        }
+        art.appendChild(sec);
+      });
+      var gl = Array.isArray(c.glossary) ? c.glossary : [];
+      if (gl.length) {
+        art.appendChild(el("dl", { class: "glossary" }, [].concat.apply([], gl.map(function (g) {
+          return [el("dt", { text: g.term || "" }), el("dd", { text: g.meaning || "" })];
+        }))));
+      }
+      var refs = links(c.sources).filter(Boolean);
+      if (refs.length) {
+        art.appendChild(el("div", null, [
+          el("h2", { text: "더 읽을 자료", style: "margin:0 0 6px" }),
+          el("ol", { class: "refs" }, refs.map(function (a) { return el("li", null, [a]); }))
+        ]));
+      }
+      wrap.appendChild(art);
+    });
+    cSection.appendChild(wrap);
+  }
+  app.appendChild(cSection);
+
+  // 소식 해설
+  function newsBlock(id, title, note, items, catKey, cats) {
+    var m = TRACK[id];
+    var block = el("section", { class: "block", id: id, style: "--c:" + m.color }, [
+      el("div", { class: "section-head" }, [
+        el("h3", { text: title }), el("span", { class: "note", text: note }), el("span", { class: "count", text: items.length + "건" })
+      ])
+    ]);
+    if (!items.length) {
+      block.appendChild(el("p", { class: "empty", text: "대상 기간 새 소식 없음" }));
+      return block;
+    }
+    var present = (cats || []).filter(function (cat) { return items.some(function (it) { return it[catKey] === cat; }); });
+    if (present.length > 1) {
+      var bar = el("div", { class: "filters", role: "group", "aria-label": "분야로 거르기" });
+      ["전체"].concat(present).forEach(function (cat) {
+        var b = el("button", { type: "button", "aria-pressed": String(cat === "전체"), text: cat });
+        b.addEventListener("click", function () {
+          bar.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+          block.querySelectorAll(".item").forEach(function (row) {
+            row.hidden = !(cat === "전체" || row.getAttribute("data-cat") === cat);
+          });
+        });
+        bar.appendChild(b);
+      });
+      block.appendChild(bar);
+    }
+    block.appendChild(el("ul", { class: "items" }, items.map(function (it) {
+      var cat = it[catKey] || "기타";
+      return el("li", { class: "item", "data-cat": cat }, [
+        el("span", { class: "cat", text: cat }),
+        el("div", { class: "body" }, [
+          el("span", { class: "title", text: it.title || "" }),
+          it.detail ? el("div", { class: "detail" }, paras(it.detail)) : null,
+          it.impact ? el("span", { class: "impact", text: it.impact }) : null,
+          el("div", { class: "meta" }, [
+            el("span", { class: "date", text: it.date || "날짜 미확인" }),
+            it.reported ? el("span", { class: "badge", text: "보도" }) : null
+          ].concat(links(it.sources)))
+        ])
+      ]);
+    })));
+    return block;
+  }
+  app.appendChild(el("section", { style: "display:grid;gap:36px" }, [
+    el("h2", { text: "소식 해설", style: "margin:0" }),
+    newsBlock("domain", "도메인 소식", TRACK.domain.full, domain, "kind", ["사례", "방법론", "제품", "연구"]),
+    newsBlock("tech", "기술 소식", TRACK.tech.full, tech, "area", TECH_AREAS)
+  ]));
+
+  // 확인한 출처
+  var checked = data.checked || {};
+  var rows = [];
+  if ((checked.domain || []).length) rows.push([TRACK.domain.name, checked.domain]);
+  if ((checked.tech || []).length) rows.push([TRACK.tech.name, checked.tech]);
+  if (rows.length) {
+    app.appendChild(el("footer", null, [
+      el("h2", { text: "확인한 출처", style: "margin:0" }),
+      el("dl", null, [].concat.apply([], rows.map(function (r) {
+        return [el("dt", { text: r[0] }), el("dd", { class: "mono", text: r[1].join(" · ") })];
+      })))
+    ]));
+  }
+})();
+</script>
+</body>
+</html>

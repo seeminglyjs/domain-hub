@@ -2,7 +2,7 @@
 
 의사결정 지원 · 데이터 플랫폼 도메인 지식과 서버 · DB · 아키텍처 · 운영 기술을 평일마다 정리한 지식 노트입니다. 모든 글에 출처 링크가 붙어 있으며, 정확한 내용은 출처 원문에서 확인해야 합니다. 저장소를 내려받은 뒤 `index.html` 을 브라우저로 열면 분야별 색인 화면(찾기 · 펼치기 · 용어 색인)으로 볼 수 있습니다.
 
-개념 풀이 31편 · 용어 215개 · 2026-12-21 갱신 · [용어 색인](glossary.md) · [날짜별 노트](#날짜별-노트)
+개념 풀이 37편 · 용어 246개 · 2026-12-29 갱신 · [용어 색인](glossary.md) · [날짜별 노트](#날짜별-노트)
 
 ## 분야별 편수
 
@@ -20,13 +20,13 @@
 | 기술 | DB | 2 |
 | 기술 | 프레임워크 | 2 |
 | 기술 | 시스템 | 2 |
-| 기술 | 아키텍처 | 2 |
+| 기술 | 아키텍처 | 3 |
 | 기술 | 언어 | 2 |
 | 기술 | 서비스 운영 | 2 |
 | 기술 | 대용량 처리 | 2 |
-| 기술 | 과부하 | 2 |
-| 기술 | 장애 대응 | 2 |
-| 기술 | AI·머신러닝 | 7 |
+| 기술 | 과부하 | 3 |
+| 기술 | 장애 대응 | 3 |
+| 기술 | AI·머신러닝 | 10 |
 
 ## 도메인
 
@@ -82,6 +82,8 @@
 
 ### 아키텍처
 
+- [멱등 키(Idempotency Key): 응답을 못 받아 다시 보낸 요청이 두 번 처리되지 않게 하기](notes/tech/architecture/2026-12-25-idempotency-key.md) · 2026-12-25  
+  요청마다 고유한 번호를 붙여, 같은 번호의 요청이 여러 번 와도 실제 처리는 한 번만 하고 같은 결과를 돌려주는 방법입니다.
 - [트랜잭셔널 아웃박스(Transactional Outbox): DB 저장과 발행할 메시지 기록을 한 트랜잭션으로 묶기](notes/tech/architecture/2026-12-02-transactional-outbox.md) · 2026-12-02  
   보낼 메시지를 업무 데이터와 같은 DB 트랜잭션 안에서 아웃박스 테이블에 저장하고, 별도 전달 프로세스가 그 행을 메시지 브로커로 보내는 설계입니다.
 - [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) · 2026-11-12  
@@ -110,6 +112,8 @@
 
 ### 과부하
 
+- [부하 차단(Load Shedding)과 동시 처리 한도(Concurrency Limit): 일부 요청을 빨리 거절해 나머지를 제시간에 처리하기](notes/tech/overload/2026-12-23-load-shedding-concurrency-limit.md) · 2026-12-23  
+  서버가 감당할 수 있는 만큼만 받고 넘치는 요청은 바로 거절해서, 받은 요청은 제시간에 끝내는 방법입니다.
 - [재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기](notes/tech/overload/2026-11-30-retry-storm-backoff-jitter-budget.md) · 2026-11-30  
   서버가 느려져 요청이 실패하면 클라이언트는 같은 요청을 다시 보내는데, 이 재시도가 서버 부하를 크게 키우지 않도록 제어하는 설계입니다. 재시도 간격을 점점 늘리고(지수 백오프), 간격을 무작위로 흩뜨리며(지터), 재시도 총량을 제한합니다(재시도 예산).
 - [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) · 2026-11-10  
@@ -117,6 +121,8 @@
 
 ### 장애 대응
 
+- [서킷 브레이커(Circuit Breaker): 고장 난 외부 서비스 호출을 잠시 끊어 내 서버까지 멈추지 않게 하기](notes/tech/incident-response/2026-12-28-circuit-breaker.md) · 2026-12-28  
+  계속 실패하거나 느린 상대에게는 한동안 요청을 보내지 않고 바로 실패로 처리해, 기다리느라 내 서버가 함께 멈추는 일을 막는 장치입니다.
 - [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) · 2026-12-04  
   새 버전을 배포할 때 트래픽의 일부만 먼저 새 버전으로 보냅니다. 새 버전과 기존 버전의 지표를 비교해 나쁘면 자동으로 되돌려, 장애가 영향을 주는 범위를 줄이는 배포 방식입니다.
 - [복구 시간 목표 · 복구 시점 목표(RTO · RPO, Recovery Time · Point Objective) — 얼마나 빨리, 어디까지 되살릴지 정하기](notes/tech/incident-response/2026-11-16-rto-rpo.md) · 2026-11-16  
@@ -124,6 +130,12 @@
 
 ### AI·머신러닝
 
+- [하이브리드 검색(Hybrid Search)과 순위 결합(Reciprocal Rank Fusion): 글자로 찾은 결과와 뜻으로 찾은 결과를 한 목록으로 합치기](notes/tech/ai-ml/2026-12-29-hybrid-search-reciprocal-rank-fusion.md) · 2026-12-29  
+  글자가 같은 문서와 뜻이 가까운 문서를 따로 찾은 뒤, 점수가 아니라 등수로 합쳐 한 목록을 만드는 방법입니다.
+- [제약 디코딩(Constrained Decoding): 모델이 정해진 JSON 모양을 벗어나지 못하게 하기](notes/tech/ai-ml/2026-12-24-constrained-decoding.md) · 2026-12-24  
+  모델이 다음 글자를 쓸 때마다 정해진 모양에 어긋나는 후보를 미리 막아, 끝까지 쓴 답이 항상 그 모양을 지키게 하는 방법입니다.
+- [재순위화(Reranking)와 교차 인코더(Cross-Encoder): 빠르게 찾은 후보를 정확하게 다시 채점하기](notes/tech/ai-ml/2026-12-22-cross-encoder-reranking.md) · 2026-12-22  
+  먼저 빠른 방법으로 후보를 넉넉히 찾고, 그 후보만 질문과 함께 꼼꼼히 읽어 순서를 다시 정하는 방법입니다.
 - [HNSW(Hierarchical Navigable Small World) 인덱스와 근사 최근접 이웃 검색(Approximate Nearest Neighbor Search): 수백만 개 데이터에서 뜻이 가까운 것을 빠르게 찾기](notes/tech/ai-ml/2026-12-17-hnsw-approximate-nearest-neighbor-search.md) · 2026-12-17  
   데이터를 여러 층의 연결망으로 이어 두고 위층에서 큰 방향을 잡은 뒤 아래층으로 내려가며 가까운 것만 따라가서, 전부 비교하지 않고도 뜻이 가까운 데이터를 빨리 찾는 인덱스입니다.
 - [연속 배칭(Continuous Batching): 매 토큰 단계마다 묶음을 다시 짜서 GPU 를 쉬지 않게 하기](notes/tech/ai-ml/2026-12-15-continuous-batching.md) · 2026-12-15  
@@ -141,6 +153,12 @@
 
 ## 날짜별 노트
 
+- [2026-12-29](daily/2026-12-29.md)
+- [2026-12-28](daily/2026-12-28.md)
+- [2026-12-25](daily/2026-12-25.md)
+- [2026-12-24](daily/2026-12-24.md)
+- [2026-12-23](daily/2026-12-23.md)
+- [2026-12-22](daily/2026-12-22.md)
 - [2026-12-21](daily/2026-12-21.md)
 - [2026-12-18](daily/2026-12-18.md)
 - [2026-12-17](daily/2026-12-17.md)
