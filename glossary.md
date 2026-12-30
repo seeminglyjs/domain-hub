@@ -45,6 +45,7 @@
 | Resilience4j | 재시도 · 서킷 브레이커 · 호출 제한 같은 장애 대비 기능을 제공하는 Java 라이브러리입니다. | [재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기](notes/tech/overload/2026-11-30-retry-storm-backoff-jitter-budget.md) · [서킷 브레이커(Circuit Breaker): 고장 난 외부 서비스 호출을 잠시 끊어 내 서버까지 멈추지 않게 하기](notes/tech/incident-response/2026-12-28-circuit-breaker.md) |
 | SIGKILL | 프로세스를 즉시 강제로 끝내는 신호이며, 프로세스가 받아서 처리할 수 없습니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | SIGTERM | 프로세스에 정상 종료를 요청하는 신호이며, 프로세스가 받아서 정리 작업을 할 수 있습니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
+| SKIP LOCKED | 다른 트랜잭션이 잠근 행을 기다리지 않고 결과에서 제외하는 조회 옵션입니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | ShedLock | 정기 작업이 여러 서버에서 겹쳐 돌지 않도록 DB · Redis 등에 락을 거는 Java 라이브러리입니다. | [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) |
 | Spring Boot Actuator | Spring Boot 애플리케이션의 상태 · 지표를 HTTP 주소로 보여 주는 운영용 모듈입니다. | [활성 검사와 준비 검사(Liveness Probe · Readiness Probe): 헬스 체크를 둘로 나눠 연쇄 재시작 막기](notes/tech/service-operations/2026-12-21-liveness-readiness-probes.md) |
 | TTL(Time To Live) | 캐시 항목이 저장된 뒤 만료될 때까지의 시간입니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) |
@@ -130,6 +131,7 @@
 | 복구 시간 목표(Recovery Time Objective) | RTO 라고 줄여 쓰며, 서비스가 끊긴 때부터 다시 열릴 때까지 허용할 수 있는 최대 시간입니다. | [복구 시간 목표 · 복구 시점 목표(RTO · RPO, Recovery Time · Point Objective) — 얼마나 빨리, 어디까지 되살릴지 정하기](notes/tech/incident-response/2026-11-16-rto-rpo.md) |
 | 복구 시점 목표(Recovery Point Objective) | RPO 라고 줄여 쓰며, 마지막 복구 지점 이후 잃어도 되는 데이터의 최대 시간 범위입니다. | [복구 시간 목표 · 복구 시점 목표(RTO · RPO, Recovery Time · Point Objective) — 얼마나 빨리, 어디까지 되살릴지 정하기](notes/tech/incident-response/2026-11-16-rto-rpo.md) |
 | 복구 지점(Recovery Point) | 여러 단계로 된 작업에서 어디까지 끝났는지 남기는 기록이며, 재시도는 그 다음 단계부터 이어 갑니다. | [멱등 키(Idempotency Key): 응답을 못 받아 다시 보낸 요청이 두 번 처리되지 않게 하기](notes/tech/architecture/2026-12-25-idempotency-key.md) |
+| 부분 인덱스(Partial Index) | 조건에 맞는 행만 담아 크기를 줄인 인덱스입니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | 부하 균형 보조 손실(Load Balancing Auxiliary Loss) | 학습 때 토큰이 전문가들에 고르게 나뉘도록 전체 손실에 더하는 항입니다. | [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) |
 | 부하 차단(Load Shedding) | 과부하에 가까워질 때 일부 요청을 일부러 거절해 나머지를 정상 처리하는 방법입니다. | [부하 차단(Load Shedding)과 동시 처리 한도(Concurrency Limit): 일부 요청을 빨리 거절해 나머지를 제시간에 처리하기](notes/tech/overload/2026-12-23-load-shedding-concurrency-limit.md) |
 | 분산 락(Distributed Lock) | 여러 서버 가운데 한 번에 하나만 어떤 작업을 하도록 공유 저장소에 거는 잠금입니다. | [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) |
@@ -179,8 +181,10 @@
 | 임베딩(Embedding) | 글이나 이미지의 뜻을 고정 길이 숫자 목록으로 바꾼 값이며, 뜻이 가까우면 벡터 사이 거리도 가깝습니다. | [HNSW(Hierarchical Navigable Small World) 인덱스와 근사 최근접 이웃 검색(Approximate Nearest Neighbor Search): 수백만 개 데이터에서 뜻이 가까운 것을 빠르게 찾기](notes/tech/ai-ml/2026-12-17-hnsw-approximate-nearest-neighbor-search.md) · [재순위화(Reranking)와 교차 인코더(Cross-Encoder): 빠르게 찾은 후보를 정확하게 다시 채점하기](notes/tech/ai-ml/2026-12-22-cross-encoder-reranking.md) |
 | 자격 조건(Eligibility) | 법이나 업무상 반드시 지켜야 하는 조건으로, 어긋나는 후보를 가장 먼저 제외합니다. | [다음 최선 행동(Next Best Action) — 걸러내기와 점수 매기기로 지금 할 제안 하나 고르기](notes/domain/recommendation-systems/2026-11-17-next-best-action.md) |
 | 자동 롤백(Automated Rollback) | 지표 판정이 실패하면 사람의 조작 없이 기존 버전으로 트래픽을 되돌리는 동작입니다. | [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) |
+| 자동 정리(Autovacuum) | PostgreSQL 이 죽은 행의 공간을 주기적으로 회수하는 작업입니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | 자동 커밋(Autocommit) | 트랜잭션으로 묶지 않은 SQL 문장을 실행할 때마다 바로 커밋하는 실행 모드로, JDBC 연결의 기본값입니다. | [대량 적재(Bulk Loading) — PostgreSQL 에 수백만 행을 빠르게 넣기](notes/tech/high-volume-processing/2026-11-18-bulk-loading.md) · [요청 끝까지 열린 영속성 컨텍스트(OSIV, Open Session in View): Spring 이 DB 커넥션을 오래 잡는 이유](notes/tech/framework/2026-11-23-open-session-in-view.md) |
 | 작업 스레드 풀(Worker Thread Pool) | 요청을 실제로 처리하는 스레드를 미리 만들어 두고 돌려 쓰는 묶음입니다. | [작업 스레드 풀과 연결 대기열(Worker Thread Pool · Accept Queue): Tomcat 이 요청을 받아 처리하기까지](notes/tech/server/2026-11-19-tomcat-thread-pool-accept-queue.md) |
+| 작업 큐(Job Queue) | 나중에 처리할 일을 적어 두고 처리기가 차례로 가져가는 목록입니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | 재순위화(Reranking) | 먼저 찾은 후보를 더 정확한 방법으로 다시 채점해 순서를 바꾸는 단계입니다. | [재순위화(Reranking)와 교차 인코더(Cross-Encoder): 빠르게 찾은 후보를 정확하게 다시 채점하기](notes/tech/ai-ml/2026-12-22-cross-encoder-reranking.md) |
 | 재시도 예산(Retry Budget) | 전체 요청 가운데 재시도가 차지할 수 있는 비율이나 건수의 상한입니다. | [재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기](notes/tech/overload/2026-11-30-retry-storm-backoff-jitter-budget.md) |
 | 재시도 폭풍(Retry Storm) | 느려진 서버에 재시도 요청이 몰려 부하와 실패가 서로를 키우는 현상입니다. | [재시도 폭풍(Retry Storm): 지수 백오프(Exponential Backoff) · 지터(Jitter) · 재시도 예산(Retry Budget)으로 과부하를 키우지 않기](notes/tech/overload/2026-11-30-retry-storm-backoff-jitter-budget.md) |
@@ -197,6 +201,7 @@
 | 정규식 서비스 거부(ReDoS) | 특정 입력에서 처리 시간이 폭증하는 정규식을 이용해 서버를 멈추게 만드는 공격이나 현상입니다. | [이벤트 루프 블로킹(Event Loop Blocking): Node.js 서버에서 무거운 작업 하나가 모든 요청을 멈추게 하는 이유](notes/tech/language/2026-12-18-event-loop-blocking-nodejs.md) |
 | 종료 유예 시간(terminationGracePeriodSeconds) | Kubernetes 가 파드 종료를 시작한 뒤 SIGKILL 을 보내기까지 기다리는 최대 시간이며, 기본값은 30초입니다. preStop 훅이 실행되는 시간도 이 안에 포함됩니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | 죽은 튜플(Dead Tuple) | 지워졌고 어떤 트랜잭션에게도 더 이상 보이지 않아 회수할 수 있는 행 버전입니다. | [다중 버전 동시성 제어(MVCC, Multi-Version Concurrency Control) 와 VACUUM: PostgreSQL 에 죽은 튜플(Dead Tuple)이 쌓이는 이유](notes/tech/database/2026-11-20-postgresql-mvcc-vacuum-dead-tuples.md) |
+| 죽은 행(Dead Tuple) | 수정되거나 삭제되었지만 디스크에서 아직 정리되지 않은 옛 행입니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | 준비 검사(Readiness Probe) | 지금 요청을 받아도 되는지 묻는 검사이며, 실패하면 재시작 없이 요청 목록에서만 빠집니다. | [활성 검사와 준비 검사(Liveness Probe · Readiness Probe): 헬스 체크를 둘로 나눠 연쇄 재시작 막기](notes/tech/service-operations/2026-12-21-liveness-readiness-probes.md) |
 | 준비 상태 프로브(Readiness Probe) | 컨테이너가 지금 요청을 받을 수 있는지 Kubernetes 가 주기적으로 묻는 검사입니다. | [그레이스풀 셧다운(Graceful Shutdown): 배포 중에 처리 중인 요청을 끊지 않고 서버 내리기](notes/tech/service-operations/2026-11-27-graceful-shutdown.md) |
 | 준비된 문장(Prepared Statement) | 한 번 파싱해 둔 문장을 값만 바꿔 여러 번 실행하는 방식입니다. | [대량 적재(Bulk Loading) — PostgreSQL 에 수백만 행을 빠르게 넣기](notes/tech/high-volume-processing/2026-11-18-bulk-loading.md) |
@@ -213,6 +218,7 @@
 | 청크 프리필(Chunked Prefill) | 긴 프리필을 여러 조각으로 나눠 진행 중인 디코드와 같은 단계에 넣는 방식입니다. | [연속 배칭(Continuous Batching): 매 토큰 단계마다 묶음을 다시 짜서 GPU 를 쉬지 않게 하기](notes/tech/ai-ml/2026-12-15-continuous-batching.md) |
 | 체크포인트(Checkpoint) | 메모리에서 바뀐 데이터 페이지를 모두 디스크에 기록하는 시점으로, 잦아지면 디스크 쓰기가 늘어납니다. | [대량 적재(Bulk Loading) — PostgreSQL 에 수백만 행을 빠르게 넣기](notes/tech/high-volume-processing/2026-11-18-bulk-loading.md) |
 | 초안 모델(Draft Model) | 대상 모델보다 작고 빠르며 다음 토큰 후보를 먼저 제안하는 모델입니다. | [추측 디코딩(Speculative Decoding): 작은 모델이 초안을 쓰고 큰 모델이 한 번에 검증하기](notes/tech/ai-ml/2026-12-03-speculative-decoding.md) |
+| 최소 한 번 실행(At Least Once) | 작업이 빠지지는 않지만 두 번 이상 실행될 수 있는 보장 수준입니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | 최소 한 번 전달(At-Least-Once Delivery) | 메시지가 사라지지는 않지만 같은 메시지가 두 번 이상 전달될 수 있는 보장 수준입니다. | [트랜잭셔널 아웃박스(Transactional Outbox): DB 저장과 발행할 메시지 기록을 한 트랜잭션으로 묶기](notes/tech/architecture/2026-12-02-transactional-outbox.md) |
 | 카나리 배포(Canary Release) | 새 버전을 일부 서버나 일부 트래픽에만 먼저 내보내 평가한 뒤 단계적으로 넓히는 배포 방식입니다. | [카나리 배포(Canary Release)와 자동 롤백(Automated Rollback): 새 버전의 장애를 일부 트래픽에서 먼저 잡기](notes/tech/incident-response/2026-12-04-canary-release-automated-rollback.md) |
 | 캐리어 스레드(Carrier Thread) | 가상 스레드를 실제로 실행하는 플랫폼 스레드이며, 기본적으로 CPU 코어 수만큼 있습니다. | [가상 스레드(Virtual Thread)와 고정(Pinning): 적은 OS 스레드로 많은 요청을 기다리게 하기](notes/tech/language/2026-11-25-virtual-threads-and-pinning.md) |
@@ -246,6 +252,7 @@
 | 학습 후 양자화(Post-Training Quantization) | 다시 학습하지 않고 이미 학습한 모델의 가중치를 양자화하는 방식입니다. | [양자화(Quantization): 가중치를 적은 비트로 저장해 GPU 메모리와 메모리 대역폭을 줄이기](notes/tech/ai-ml/2026-12-10-quantization.md) |
 | 합의 알고리즘(Consensus Algorithm) | 일부 서버가 죽거나 끊겨도 여러 서버가 같은 값에 동의하게 하는 절차로, Raft · Paxos 가 대표적입니다. | [펜싱 토큰(Fencing Token) — 락이 만료된 뒤 늦게 도착한 쓰기 막기](notes/tech/architecture/2026-11-12-fencing-token.md) |
 | 행 생성자 비교(Row Constructor Comparison) | (a, b) > (c, d) 처럼 여러 값을 왼쪽부터 차례로 비교하다가 처음으로 다른 쌍에서 결과를 정하는 PostgreSQL 의 비교 방식입니다. | [키셋 페이지네이션(Keyset Pagination): OFFSET 없이 큰 테이블을 끝까지 나눠 조회하기](notes/tech/high-volume-processing/2026-12-07-keyset-pagination.md) |
+| 행 잠금(Row Lock) | 한 행을 다른 트랜잭션이 고치거나 잠그지 못하게 막는 표시이며 트랜잭션이 끝나면 풀립니다. | [잠긴 행 건너뛰기(SKIP LOCKED)와 작업 큐(Job Queue): 서버 여러 대가 밀린 작업을 겹치지 않게 나눠 처리하기](notes/tech/high-volume-processing/2026-12-30-skip-locked-job-queue.md) |
 | 확률적 조기 만료(Probabilistic Early Expiration) | 만료 시각에 가까울수록 높아지는 확률로 각 요청이 미리 재계산할지 정하게 해 재계산 시점을 흩어 놓는 방법입니다. | [캐시 스탬피드(Cache Stampede) — 만료 순간 몰리는 재계산 막기](notes/tech/overload/2026-11-10-cache-stampede.md) |
 | 활성 검사(Liveness Probe) | 프로세스를 다시 시작해야 할 만큼 고장 났는지 묻는 검사이며, 실패하면 컨테이너가 재시작됩니다. | [활성 검사와 준비 검사(Liveness Probe · Readiness Probe): 헬스 체크를 둘로 나눠 연쇄 재시작 막기](notes/tech/service-operations/2026-12-21-liveness-readiness-probes.md) |
 | 활성 파라미터(Active Parameter) | 토큰 하나를 계산할 때 실제로 곱셈에 쓰이는 파라미터의 수입니다. | [전문가 혼합(Mixture of Experts): 파라미터는 많이 두고 토큰마다 일부만 계산하는 모델 구조](notes/tech/ai-ml/2026-12-01-mixture-of-experts.md) |
