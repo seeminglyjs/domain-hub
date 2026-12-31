@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 배치: 주제 이름과 세 문장 → 예시 → 예시를 이어 가는 단계 그림 2~4장 → 기억할 한 가지 → 확인 문제 → 접어 둔 글 · 설정 표 → 접어 둔 소식(사용자 확정 2026-12-29) */
+:root{--bg:#f7f6f3;--sf:#fff;--fg:#1c1b19;--mu:#615f59;--ln:#e4e1da;--ch:#efede8;--tech:#5a4bc2;--ok:#1f7a4d;--okb:#e6f3eb;--bad:#b93a32;--badb:#fbeae8;--mid:#8a5b00;--midb:#fdf1d8;--info:#2f5fb3;--infob:#e8eefa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131416;--sf:#1b1c1f;--fg:#e9e7e2;--mu:#a09d96;--ln:#34353a;--ch:#26272b;--tech:#a99cff;--ok:#6fd3a0;--okb:#17302a;--bad:#ff938a;--badb:#3a1f1e;--mid:#f2cf7a;--midb:#3a2f12;--info:#8fb0ff;--infob:#1d2840;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;padding:0 16px;word-break:keep-all}
+main{max-width:900px;margin:0 auto;padding:36px 0 64px;display:grid;gap:40px}main>*{min-width:0}p{margin:0}a{color:var(--tech)}
+.day{color:var(--mu);font-size:14px}h1{margin:6px 0 12px;font-size:clamp(26px,5vw,38px);line-height:1.3;letter-spacing:-.02em;text-wrap:balance}.ans{font-size:18px}.ans b{color:var(--tech)}
+h2{margin:0 0 4px;font-size:21px;line-height:1.4}.sub{color:var(--mu);font-size:14px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pn{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;display:grid;gap:14px;align-content:start}.pn h3{margin:0;font-size:16px}
+.snap{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:center}.snap b{font-size:14px}.snap span{grid-column:2;font-size:14px;color:var(--mu)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.dots i{aspect-ratio:1;border-radius:3px;background:var(--ch);border:1px solid var(--ln)}.dots .on{background:var(--k);border-color:var(--k)}
+.res{padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}.res{background:var(--b);color:var(--k)}
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;overflow-x:auto}svg{display:block;width:100%;min-width:680px}svg text{text-anchor:middle;fill:var(--fg);font-size:14px}
+.bx{fill:var(--b);stroke:var(--k);stroke-width:1.5}.nm{font-size:17px!important;font-weight:700;fill:var(--k)!important}.nd{fill:var(--sf);stroke:var(--k);stroke-width:2}.wr{fill:none;stroke:var(--k);stroke-width:3;stroke-linecap:round}
+.ok{--k:var(--ok);--b:var(--okb)}.bad{--k:var(--bad);--b:var(--badb)}.mid{--k:var(--mid);--b:var(--midb)}.info{--k:var(--info);--b:var(--infob)}.ar path{fill:none;stroke:var(--mu);stroke-width:1.8;marker-end:url(#a)}.hd{fill:var(--mu)}.lb text{font-size:13px;font-weight:600}.bgk{fill:var(--sf)}
+.strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}.cut{background:var(--sf);border:1px solid var(--ln);border-top:6px solid var(--k);border-radius:10px;padding:12px 14px;display:grid;gap:8px;align-content:start;font-size:14px}.cut b{font-size:15px}.cut em{font-style:normal;color:var(--k);font-weight:600}
+.scr{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--bg);line-height:1.5;min-height:64px}
+.tb{overflow-x:auto}table{width:100%;min-width:640px;border-collapse:collapse;background:var(--sf);font-size:15px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:13px;color:var(--mu)}td small{display:block;color:var(--mu);font-size:12.5px}
+details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2px;font-weight:600}.txt{padding:0 2px 18px 18px;display:grid;gap:10px;max-width:70ch}.txt dl{margin:0}.txt dt{font-weight:600}.txt dd{margin:0 0 6px}code,pre{font-family:Consolas,monospace;font-size:14px;background:var(--ch);border-radius:4px}code{padding:1px 5px}pre{padding:12px;overflow-x:auto;margin:0}.note{font-size:13px;color:var(--mu)}
+.quiz{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px}.quiz details{border:0}
+@media(max-width:720px){.two{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}}
+.day a{margin-left:10px}.one{grid-template-columns:1fr}
+.bars{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;display:grid;gap:14px}.bar{display:grid;grid-template-columns:minmax(90px,200px) 1fr;gap:2px 14px;align-items:center;font-size:15px}.bar b{font-weight:600}.trk{display:flex;align-items:center;gap:10px;min-width:0}.trk i{height:22px;min-width:3px;border-radius:4px;background:var(--k);flex:0 1 auto}.trk span{white-space:nowrap;font-weight:600}.bar small{grid-column:2;color:var(--mu);font-size:13.5px}
+.act{fill:var(--infob);stroke:var(--info);stroke-width:1.5}.life{stroke:var(--ln);stroke-width:2;stroke-dasharray:4 5}.msg{fill:none;stroke:var(--k);stroke-width:2.2}.mk{fill:var(--k)}.sq text{font-weight:600}.self{fill:var(--b);stroke:var(--k);stroke-width:1.3}
+.badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--midb);color:var(--mid)}
+.lead{font-size:18px;color:var(--mu)}
+.sum{margin:20px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px 20px}.sum div{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:12px 0}.sum div+div{border-top:1px solid var(--ln)}.sum dt{font-weight:600;color:var(--tech)}.sum dd{margin:0}
+.ex{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px}.ex div{border:1px solid var(--ln);border-radius:12px;padding:14px 18px;background:var(--sf)}.ex .ok,.ex .bad,.ex .mid,.ex .info{background:var(--b);border-color:var(--k)}.ex small{display:block;color:var(--mu);font-size:13.5px}.ex b{font-size:17px}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{display:grid;grid-template-columns:64px 1fr;gap:0 10px;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}.rk li b{font-weight:600}.rk li small{grid-column:2;color:var(--mu);font-size:13.5px}.rk .ok{background:var(--b);border-color:var(--k)}.rk .ok b{color:var(--k)}.pn .ds{font-size:14.5px;color:var(--mu);margin-top:-8px}.pn h3.ok,.pn h3.bad,.pn h3.mid,.pn h3.info{color:var(--k)}
+tr.ok td{background:var(--b)}tr.ok td:first-child,tr.ok td:last-child{font-weight:600;color:var(--k)}.after{margin-top:12px;font-size:15px}
+.take{border:1px solid var(--tech);border-radius:12px;padding:18px 20px;background:var(--sf)}.take h2{color:var(--tech)}
+@media(max-width:720px){.ex{grid-template-columns:1fr}.sum div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app"><p>보고서 데이터가 없습니다.</p></main>
+
+<!-- 렌더 스크립트는 아래 JSON 한 덩어리만 바꿔 넣는다. -->
+<script id="digest-data" type="application/json">{"date": "2026-12-31", "weekday": "목", "range": {"from": "12-30 10:00", "to": "12-31 10:00"}, "generatedAt": null, "concepts": [{"track": "tech", "area": "AI·머신러닝", "title": "청크 단위 프리필(Chunked Prefill): 긴 입력 하나가 다른 사용자의 답변을 멈추지 않게 나눠 읽기", "oneLine": "AI 모델이 긴 글을 한 번에 다 읽지 않고 조각으로 나눠 읽어서, 그동안 다른 사람의 답변이 멈추지 않게 하는 방법입니다.", "related": null, "sections": [{"heading": "왜 필요한가", "body": "AI 상담 화면에서 답변이 한 글자씩 잘 나오다가 갑자기 2초쯤 멈추는 일이 있습니다. 내 질문은 짧았고 서버도 고장 나지 않았습니다. 같은 서버에 다른 사용자가 아주 긴 문서를 보냈기 때문입니다.\n언어 모델은 두 가지 일을 합니다. 먼저 입력을 모두 읽는 프리필(Prefill, 입력 전체를 계산해 답변을 준비하는 단계)이 있습니다. 그다음 답변을 토큰(Token, 모델이 글을 다루는 조각 단위) 하나씩 만드는 디코드(Decode, 답변 생성 단계)가 있습니다.\n두 일은 같은 GPU 에서 돌아갑니다. GPU 가 긴 입력을 한 번에 읽는 동안에는 다른 사용자의 다음 토큰을 만들지 못합니다. Sarathi-Serve(LLM 서버의 작업 순서를 연구한 2024년 논문)는 이 현상을 생성 멈춤(Generation Stall)이라고 부릅니다. 이 논문은 긴 프리필이 몇 초까지 걸릴 수 있다고 설명합니다."}, {"heading": "동작 원리", "body": "은행 창구에서 한 고객이 서류 100장을 가져온 장면과 같습니다. 직원이 서류를 끝까지 처리하면 뒷사람이 모두 기다리므로, 몇 장 처리하고 다른 고객의 짧은 일을 봐 주는 식으로 번갈아 합니다. 다만 GPU 는 번갈아 하지 않고 두 일을 한 번의 계산에 함께 넣는다는 점이 다릅니다.\n서버는 계산을 단계로 나눠 반복하고, 한 단계에서 처리할 토큰 수의 상한을 정해 둡니다. 이 상한을 토큰 예산(Token Budget)이라고 합니다. 논문은 예산을 세 순서로 채웁니다. 첫째로 답변을 받는 중인 요청의 다음 토큰을 모두 넣습니다. 둘째로 읽다 만 입력의 다음 조각을 넣습니다. 셋째로 그래도 자리가 남으면 새 요청을 받습니다.\n예시 수치로 보면, 예산이 512토큰이고 12명이 답변을 받는 중이면 12토큰을 먼저 씁니다. 남은 500토큰으로 긴 입력의 한 조각을 읽습니다. 8,000토큰짜리 입력은 16단계에 나눠 읽게 됩니다. 이 16단계 동안에도 12명은 매 단계 토큰을 하나씩 받습니다.\n두 일을 함께 넣어도 되는 이유는 GPU 에서 부족해지는 자원이 서로 다르기 때문입니다. 프리필은 많은 토큰을 동시에 계산하므로 연산 능력을 거의 다 씁니다. 디코드는 요청마다 토큰 하나만 계산하므로 연산 능력이 남고, 메모리에서 값을 읽어 오는 속도에 막힙니다. 그래서 디코드만 하는 단계에 프리필 조각을 더하면 남던 연산 능력을 쓰게 됩니다.\n조각을 나누는 비용도 있습니다. 앞 조각에서 계산한 KV 캐시(KV Cache, 이미 읽은 토큰의 계산 결과를 GPU 메모리에 보관한 것)를 다음 조각마다 다시 읽어야 합니다. N개로 나누면 첫 조각의 값은 N-1번 다시 읽힙니다. 단계마다 드는 고정 비용도 단계 수만큼 늘어납니다. 논문의 측정에서 조각이 512토큰이면 프리필이 최대 약 25% 느려졌고, 예산이 2,048토큰이면 거의 차이가 없었습니다."}, {"heading": "예시 장면", "body": "숙소 예약 서비스의 AI 상담을 가정합니다. 숫자는 모두 예시입니다. 민지를 포함한 12명이 답변을 받고 있고, 서버는 1초에 입력 4,000토큰을 읽습니다.\n준호가 8,000토큰 길이의 약관을 붙여 넣고 환불 조건을 묻습니다. 나누지 않는 서버는 약관을 읽는 2.0초 동안 다른 계산을 하지 못합니다. 민지의 화면은 문장 중간에서 2.0초 멈춥니다.\n예산을 512토큰으로 정한 서버는 약관을 500토큰씩 16번에 나눠 읽습니다. 한 단계가 0.15초라면 민지는 0.15초마다 다음 토큰을 받습니다. 준호는 16단계가 끝나는 2.4초 뒤에 첫 글자를 봅니다. 준호는 0.4초 더 기다리고, 민지를 포함한 12명은 멈춤을 겪지 않습니다.\n공개된 측정에서도 같은 방향의 결과가 나왔습니다. Sarathi-Serve 논문은 긴 논문 요약 요청을 Yi-34B 모델과 A100 GPU 2장으로 시험했습니다. 두 일을 한 단계에 섞기만 했을 때는 토큰 사이 간격의 p99(100번 중 가장 느린 1번의 경계값)가 1.38초였습니다. 입력을 나누는 방법까지 더하자 0.17초로 줄었습니다. 첫 토큰까지 걸린 시간의 중앙값은 3.78초에서 3.90초로 조금 늘었습니다."}, {"heading": "실무에서 확인할 점", "body": "모델을 직접 띄운다면 먼저 쓰는 서버가 이 기능을 켜 두었는지 확인합니다. vLLM(언어 모델을 여러 사용자에게 제공하는 오픈소스 서버)은 현재 문서 기준으로 가능한 경우 기본으로 켭니다.\nmax_num_batched_tokens(한 단계에서 처리할 토큰 수의 상한): 값을 올리면 첫 글자가 빨리 나오고 전체 처리량이 늘지만, 답변 중간의 간격이 길어집니다. 낮추면 그 반대입니다.\n지표는 두 개를 나눠 봅니다. vllm:time_to_first_token_seconds 는 질문을 보내고 첫 토큰이 나올 때까지의 시간입니다. vllm:inter_token_latency_seconds 는 답변 중 토큰 사이의 간격입니다. 평균에는 가끔 생기는 멈춤이 묻히므로 p99 를 봅니다.\nvllm:num_preemptions(KV 캐시 자리가 부족해 요청을 중단한 횟수)도 함께 확인합니다. 중단된 요청은 나중에 처음부터 다시 계산하므로, 이 숫자가 늘면 예산이 아니라 GPU 메모리가 부족한 상황입니다.\n외부 AI API 를 호출하는 서비스는 이 설정을 바꿀 수 없습니다. 대신 첫 토큰까지의 시간과 토큰 사이 간격을 호출하는 쪽에서 따로 기록합니다. 응답 전체에 타임아웃 하나만 두면 느린 시작과 중간 멈춤을 구분하지 못합니다. 긴 문서를 읽는 정기 작업은 사용자가 기다리는 시간대를 피하거나 별도 모델 서버로 보내면 서로 주는 영향이 줄어듭니다.", "code": {"lang": "python", "text": "from vllm import LLM\n\n# Set max_num_batched_tokens to tune performance\nllm = LLM(model=\"meta-llama/Llama-3.1-8B-Instruct\", max_num_batched_tokens=16384)", "note": "vLLM 공식 문서 Optimization and Tuning 의 Chunked Prefill 절 예제입니다. 16384 는 처리량을 우선한 큰 값이며, 답변 간격이 중요하면 더 작은 값을 시험합니다."}}, {"heading": "흔한 함정", "body": "첫째는 예산을 아주 작게 정하는 경우입니다. 답변 간격은 짧아지지만 단계 수가 늘어 긴 입력의 첫 글자가 늦어집니다. 예산보다 많은 사용자가 동시에 답변을 받으면 입력을 읽을 자리도 남지 않습니다.\n둘째는 처리량 지표만 보고 예산을 크게 올리는 경우입니다. 초당 토큰 수는 좋아져도 답변 중간의 멈춤이 다시 생깁니다. 사용자는 전체 속도보다 멈춘 화면을 먼저 알아차립니다.\n셋째는 이 방법이 GPU 용량을 늘려 준다고 기대하는 경우입니다. 읽어야 할 토큰의 수는 그대로이므로, 요청이 처리 능력을 계속 넘으면 대기 요청이 늘어납니다. 이때는 입력을 줄이거나, 같은 앞부분의 계산을 재사용하거나, GPU 를 늘려야 합니다."}], "glossary": [{"term": "프리필(Prefill)", "meaning": "모델이 답변을 시작하기 전에 입력 전체를 읽고 계산하는 단계입니다."}, {"term": "디코드(Decode)", "meaning": "모델이 답변을 토큰 하나씩 만들어 내는 단계입니다."}, {"term": "토큰(Token)", "meaning": "모델이 글을 읽고 쓸 때 다루는 조각 단위로, 낱말이나 낱말의 일부입니다."}, {"term": "토큰 예산(Token Budget)", "meaning": "서버가 계산 한 단계에서 처리할 토큰 수의 상한입니다."}, {"term": "생성 멈춤(Generation Stall)", "meaning": "다른 요청의 입력을 읽느라 진행 중이던 답변이 멈추는 현상입니다."}, {"term": "KV 캐시(KV Cache)", "meaning": "이미 읽은 토큰의 계산 결과를 다시 쓰려고 GPU 메모리에 보관한 값입니다."}, {"term": "vLLM", "meaning": "언어 모델을 여러 사용자에게 동시에 제공하는 오픈소스 추론 서버입니다."}], "sources": [{"label": "Sarathi-Serve 논문(arXiv 2403.02310)", "url": "https://arxiv.org/abs/2403.02310"}, {"label": "vLLM 문서: Optimization and Tuning", "url": "https://docs.vllm.ai/en/latest/configuration/optimization.html"}, {"label": "vLLM 문서: Scheduler 설정", "url": "https://docs.vllm.ai/en/latest/api/vllm/config/scheduler.html"}, {"label": "vLLM 문서: Production Metrics", "url": "https://docs.vllm.ai/en/latest/usage/metrics.html"}], "visual": {"name": "청크 단위 프리필(Chunked Prefill)", "lead": "AI 모델이 긴 입력을 조각으로 나눠 읽으며 답변도 함께 만드는 방법입니다.", "summary": {"what": "긴 입력 한 조각과 다른 사람들의 다음 글자를 한 번에 함께 계산합니다.", "why": "나누지 않으면 긴 입력을 읽는 동안 다른 사람의 답변이 모두 멈춥니다.", "when": "짧은 대화와 긴 문서 질문을 같은 AI 서버가 받는 서비스에 씁니다."}, "example": {"caption": "숙소 예약 서비스의 AI 상담입니다. 숫자는 모두 예시입니다. 서버는 1초에 입력 4,000토큰을 읽고, 토큰은 모델이 글을 다루는 조각 단위입니다.", "items": [{"label": "민지", "text": "답변을 받는 중인 12명 가운데 한 명입니다.", "tone": "info"}, {"label": "준호", "text": "8,000토큰 약관을 붙여 넣고 환불 조건을 묻습니다.", "tone": "mid"}, {"label": "되어야 하는 일", "text": "준호의 약관을 읽는 동안에도 민지의 답변이 계속 나옵니다.", "tone": "ok"}]}, "figures": [{"type": "scenes", "title": "약관을 한 번에 읽으면 민지의 답변이 2초 멈춥니다", "caption": "민지의 화면을 시간 순서로 보여 줍니다. 8,000토큰을 1초에 4,000토큰씩 읽으므로 2.0초가 걸립니다.", "scenes": [{"time": "0초", "state": "정상", "tone": "ok", "screen": "체크인은 오후", "note": "답변이 이어집니다"}, {"time": "1초", "state": "약관 도착", "tone": "mid", "screen": "체크인은 오후 3시", "note": "준호가 약관을 보냅니다"}, {"time": "2초", "state": "멈춤", "tone": "bad", "screen": "체크인은 오후 3시", "note": "GPU가 약관만 읽습니다"}, {"time": "3초", "state": "다시 시작", "tone": "ok", "screen": "체크인은 오후 3시부터", "note": "약관을 다 읽었습니다"}]}, {"type": "table", "title": "한 단계에 512토큰까지만 넣고, 답변을 먼저 채웁니다", "caption": "단계는 GPU가 한 번에 하는 계산입니다. 답변을 받는 12명의 토큰을 먼저 넣고, 남은 500자리에 약관 한 조각을 넣습니다.", "note": "약관 8,000토큰을 500토큰씩 읽으면 16단계입니다. 17단계부터는 준호도 답변을 받으므로 13명이 됩니다.", "head": ["단계", "답변 토큰", "약관 토큰", "합계"], "rows": [{"cells": ["1단계", "12", "500", "512"], "mark": false}, {"cells": ["2단계", "12", "500", "512"], "mark": false}, {"cells": ["3~15단계", "매번 12", "매번 500", "매번 512"], "mark": false}, {"cells": ["16단계", "12", "500(끝)", "512"], "mark": true}, {"cells": ["17단계", "13", "0", "13"], "mark": false}]}, {"type": "bars", "title": "민지의 답변이 멈추는 시간은 2.0초에서 0.15초로 줄어듭니다", "caption": "민지가 다음 글자를 받을 때까지 가장 오래 기다린 시간입니다. 한 단계가 끝날 때마다 글자를 받으므로 단계가 짧을수록 좋습니다.", "items": [{"label": "한 번에 읽기", "value": 2.0, "display": "2.0초", "tone": "bad", "note": null}, {"label": "512토큰씩", "value": 0.15, "display": "0.15초", "tone": "ok", "note": null}]}, {"type": "bars", "title": "대신 준호의 첫 글자는 0.4초 늦어집니다", "caption": "준호가 첫 글자를 볼 때까지 기다린 시간입니다. 0.15초짜리 단계를 16번 거치므로 2.4초입니다.", "note": "500토큰만 읽으면 0.125초지만, 단계마다 준비 시간이 들고 앞에서 읽은 내용을 다시 불러오므로 0.15초로 잡았습니다.", "items": [{"label": "한 번에 읽기", "value": 2.0, "display": "2.0초", "tone": "info", "note": null}, {"label": "512토큰씩", "value": 2.4, "display": "2.4초", "tone": "mid", "note": null}]}], "takeaway": "긴 입력을 나눠 읽으면 **한 사람이 조금 더 기다리는 대신 나머지 사람의 답변이 멈추지 않습니다.** 읽을 양이 줄지는 않으므로, 서버의 처리 능력 자체가 부족할 때는 해결책이 되지 않습니다.", "settings": {"caption": "vLLM(언어 모델을 여러 사용자에게 제공하는 오픈소스 서버)의 설정입니다. 기본값은 문서에서 숫자를 확인한 것만 적었습니다.", "rows": [{"name": "한 단계의 토큰 상한", "key": "max_num_batched_tokens", "default": null, "note": "버전에 따라 기본값이 다르므로 쓰는 버전의 문서를 확인합니다.", "up": "첫 글자가 빨라지고 처리량이 늘지만 답변 간격이 길어집니다.", "down": "답변 간격이 짧아지지만 긴 입력의 첫 글자가 늦어집니다."}, {"name": "한 단계의 요청 수 상한", "key": "max_num_seqs", "default": null, "note": null, "up": "더 많은 요청을 함께 처리하지만 GPU 메모리를 더 씁니다.", "down": "메모리 부족으로 중단되는 요청이 줄지만 대기가 늘어납니다."}, {"name": "긴 입력으로 보는 길이", "key": "long_prefill_token_threshold", "default": "0", "note": "0이면 이 제한을 쓰지 않습니다.", "up": "긴 입력으로 분류되는 요청이 줄어듭니다.", "down": "더 많은 요청이 긴 입력으로 분류되어 제한을 받습니다."}]}, "quiz": {"question": "답변을 받는 사람이 12명이 아니라 112명이고 한 단계의 상한은 512토큰 그대로입니다. 준호의 8,000토큰 약관을 다 읽으려면 몇 단계가 필요합니까?", "answer": "답변에 112토큰을 먼저 쓰므로 약관에는 400토큰이 남습니다. 8,000 ÷ 400 = 20단계이며, 12명일 때의 16단계보다 준호의 첫 글자가 늦어집니다."}}}], "tech": [{"area": "데이터·DB", "title": "Uber 가 750PB 데이터 저장소를 멈추지 않고 3년에 걸쳐 클라우드로 옮긴 방법을 InfoQ 가 소개했습니다.", "detail": "데이터 레이크(Data Lake)는 분석에 쓸 원본 데이터를 형식에 상관없이 한곳에 모아 두는 저장소입니다. Uber 는 자체 데이터센터의 Hadoop(여러 서버에 데이터를 나눠 저장하고 처리하는 오픈소스)에 있던 750PB 와 150만 코어 규모의 작업을 Google Cloud 로 옮겼습니다. 데이터센터 7곳의 폐쇄 일정이 정해져 있었고 두 환경을 잇는 네트워크 용량도 한정되어 있었습니다.\n그래서 한 번에 전환하지 않고 두 환경을 하나의 저장소처럼 보이게 묶었습니다. 데이터 묶음마다 쓰기는 한쪽 환경에서만 허용하고 다른 쪽에는 복사본을 두었습니다. 조회는 최신 복사본이 있는 환경으로 보내고, 복사가 아직 끝나지 않았으면 작업 시작을 잠시 미뤘습니다. 이전 전에는 작업이 데이터센터의 파일 주소를 읽었고, 이전 뒤에는 실행 중에 주소를 클라우드 위치로 바꿔 주어 약 99%의 작업을 담당자가 고치지 않고 옮겼습니다.\n복사 지연은 90%가 2분 미만이었습니다. 큰 저장소를 무중단으로 옮겨야 하는 팀에 참고가 됩니다.", "impact": "저장소를 옮길 계획이 있다면 데이터 묶음마다 쓰기를 받는 곳이 한 곳인지, 복사가 늦을 때 조회와 정기 작업이 어떻게 동작하는지부터 정합니다.", "date": "2026-12-30", "reported": false, "sources": [{"label": "Uber 기술 블로그(2026-12-14)", "url": "https://www.uber.com/us/en/blog/uber-data-lake/"}, {"label": "InfoQ(2026-12-30)", "url": "https://www.infoq.com/news/2026/12/uber-data-lake-migration/"}]}, {"area": "프론트", "title": "웹 빌드 도구 Parcel 3 알파가 Rust 로 전부 다시 작성되어 첫 빌드 시간과 메모리 사용량이 크게 줄었습니다.", "detail": "Parcel 은 여러 개의 JavaScript · CSS · 이미지 파일을 브라우저가 받을 파일로 묶어 주는 번들러(Bundler)입니다. 11월에 공개된 3 알파를 InfoQ 가 12월 30일에 소개했습니다. 버전 2는 핵심 부분이 JavaScript 여서 스레드끼리 메모리를 공유하지 못했고, 데이터를 주고받을 때마다 변환 비용이 들었습니다. 버전 3은 모든 부분을 Rust(메모리를 직접 관리하는 컴파일 언어)로 만든 실행 파일 하나에 담았습니다.\n공식 글의 측정에서 한 문서 사이트의 첫 빌드는 업그레이드 전에는 87.59초와 13.9GB, 업그레이드 뒤에는 810ms 와 2.1GB 가 들었습니다. 디스크에 저장하던 빌드 캐시를 없애고 메모리 안에서만 바뀐 부분을 다시 빌드합니다. 오래된 캐시 때문에 생기던 오류를 막으려는 선택입니다.\n아직 알파이며 TypeScript 타입 선언 파일 생성과 JavaScript 용 프로그램 호출 API 는 빠져 있습니다. Parcel 을 쓰면서 CI(코드를 올릴 때마다 자동으로 빌드하는 환경)의 메모리 부족을 겪는 팀에 쓸모가 있습니다.", "impact": "Parcel 2 를 쓴다면 @parcel/parcel3 를 따로 설치해 기존 버전과 나란히 시험하고, 빠진 기능을 쓰고 있는지 확인합니다. 운영 빌드는 정식 버전까지 바꾸지 않습니다.", "date": "2026-12-30", "reported": false, "sources": [{"label": "Parcel 공식 블로그", "url": "https://v3.parceljs.org/blog/v3-alpha/"}, {"label": "InfoQ(2026-12-30)", "url": "https://www.infoq.com/news/2026/12/parcel-3-alpha-rust/"}]}, {"area": "아키텍처·운영", "title": "Agoda 가 복잡한 검색 필터를 DB 에 저장하지 않고 주소(URL)에 담아 공유하는 방식을 InfoQ 가 소개했습니다.", "detail": "RSQL 은 검색 조건을 주소에 넣을 수 있는 짧은 글로 적는 문법입니다. 여행 예약 회사 Agoda 는 내부 관리 화면의 필터를 RSQL 로 바꿔 주소에 담았습니다. 필터가 수십 개 항목을 AND 와 OR 로 겹쳐 묶는 구조여서 단순한 주소 매개변수로는 표현하기 어려웠습니다.\n바꾸기 전에는 주소를 복사해 보내도 동료 화면에 같은 조건이 나오지 않을 수 있었고, 바꾼 뒤에는 주소만 열면 같은 필터가 복원됩니다. 프론트는 이 글을 해석해 필터 화면을 되살리고, 백엔드는 같은 글을 따로 해석해 DB 조회 조건을 만듭니다. 백엔드는 허용한 항목과 연산자만 받고, 값은 SQL 매개변수로 따로 전달하며, 조회는 읽기 전용 DB 에서 실행합니다.\n조건이 아주 많으면 주소가 길어지는 한계가 있습니다. 관리 화면의 목록 조건을 공유하거나 즐겨찾기로 저장하게 하려는 팀에 쓸모가 있습니다.", "impact": "검색 조건을 주소로 받는다면 허용 목록에 없는 항목을 거절하는지, 값이 SQL 문장에 직접 붙지 않는지, 주소를 받은 사람의 권한을 다시 확인하는지 점검합니다.", "date": "2026-12-30", "reported": false, "sources": [{"label": "InfoQ(2026-12-30)", "url": "https://www.infoq.com/news/2026/12/agoda-rsql-filter-state/"}]}], "checked": {"tech": ["spring.io/blog", "inside.java", "Next.js 블로그", "React 블로그", "postgresql.org 뉴스", "AWS What's New", "InfoQ", "GeekNews", "Hacker News", "Cloudflare 블로그", "Kubernetes 블로그", "Node.js 블로그", "oss-security", "토스 기술 블로그", "우아한형제들 기술 블로그"]}}</script>
+
+<script>
+(function () {
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var TONES = { ok: 1, bad: 1, mid: 1, info: 1 };
+
+  function add(n, attrs, kids) {
+    for (var k in attrs || {}) {
+      if (attrs[k] == null) continue;
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function el(tag, attrs, kids) { return add(document.createElement(tag), attrs, kids); }
+  function sv(tag, attrs, kids) { return add(document.createElementNS(NS, tag), attrs, kids); }
+  function tone(t) { return TONES[t] ? t : "info"; }
+  // `이름` 은 코드, **글** 은 굵게 표시한다
+  function rich(tag, text, cls) {
+    var n = el(tag, { "class": cls });
+    String(text || "").split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (p) {
+      if (/^`[^`]+`$/.test(p)) n.appendChild(el("code", { text: p.slice(1, -1) }));
+      else if (/^\*\*[^*]+\*\*$/.test(p)) n.appendChild(el("b", { text: p.slice(2, -2) }));
+      else if (p) n.appendChild(document.createTextNode(p));
+    });
+    return n;
+  }
+  function paras(text) {
+    return String(text || "").split("\n").filter(function (t) { return t.trim(); }).map(function (t) { return rich("p", t.trim()); });
+  }
+  function links(sources) {
+    var p = el("p", { "class": "note" });
+    (sources || []).filter(function (s) { return /^https?:\/\//i.test(s.url || ""); }).forEach(function (s, i) {
+      if (i) p.appendChild(document.createTextNode(" · "));
+      p.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.label || s.url }));
+    });
+    return p;
+  }
+  function fold(title, kids, open) {
+    var d = el("details", null, [el("summary", { text: title }), el("div", { "class": "txt" }, kids)]);
+    if (open) d.open = true;
+    return d;
+  }
+  function section(title, sub, kids, cls) {
+    return el("section", { "class": cls }, [el("h2", { text: title }), sub ? el("p", { "class": "sub", text: sub }) : null].concat(kids));
+  }
+
+  function table(head, rows) {
+    return el("div", { "class": "tb" }, [el("table", null, [el("tr", null, head.map(function (h) { return el("th", { text: h }); }))].concat(rows))]);
+  }
+
+  // ---------- 그림 종류 일곱 가지 ----------
+  var FIG = {
+    // 칸 채우기: 정해진 자리가 시간에 따라 차는 모습
+    fill: function (f) {
+      return el("div", { "class": "two" + (f.panels.length === 1 ? " one" : "") }, f.panels.map(function (p) {
+        return el("div", { "class": "pn" }, [el("h3", { text: p.title })].concat(p.steps.map(function (s) {
+          var cells = [], total = Math.round(f.total / f.unit), on = Math.round(s.value / f.unit);
+          for (var i = 0; i < total; i++) cells.push(el("i", { "class": i < on ? "on " + tone(s.tone) : null }));
+          return el("div", { "class": "snap" }, [el("b", { text: s.label }), el("div", { "class": "dots" }, cells), el("span", { text: s.note })]);
+        }), [p.result ? el("p", { "class": "res " + tone(p.resultTone), text: p.result }) : null]));
+      }));
+    },
+    // 상태 흐름: 왼쪽에서 오른쪽으로 2~4개 상태, 되돌아가는 화살표와 처음으로 가는 화살표는 선택
+    states: function (f) {
+      var n = f.nodes.length, gap = 110, w = (790 - gap * (n - 1)) / n, h = 156, g = [];
+      if (n === 4) { gap = 84; w = (790 - gap * 3) / 4; }
+      function x(i) { return 5 + i * (w + gap); }
+      function label(cx, y, text) {
+        String(text).split("\n").forEach(function (t, i, a) { g.push(sv("g", { "class": "lb" }, [sv("text", { x: cx, y: y - (a.length - 1 - i) * 17, text: t })])); });
+      }
+      function arrow(d) { g.push(sv("g", { "class": "ar" }, [sv("path", { d: d })])); }
+      f.nodes.forEach(function (s, i) {
+        var X = x(i), L = X + 24, R = X + w - 46, wire = null, y0 = s.wire ? 146 : 116;
+        if (s.wire) {
+          var mid = (L + 22 + R) / 2, a = { "class": "wr", d: "M" + (L + 22) + " 101H" + R };
+          if (s.wire === "open") a.d = "M" + (L + 22) + " 101H" + (mid - 19) + "L" + (mid + 11) + " 84M" + (mid + 21) + " 101H" + R;
+          if (s.wire === "dashed") a["stroke-dasharray"] = "5 7";
+          wire = sv("g", null, [sv("rect", { "class": "nd", x: L, y: 88, width: 22, height: 26, rx: 4 }), sv("rect", { "class": "nd", x: R, y: 88, width: 22, height: 26, rx: 4 }), sv("path", a)]);
+        }
+        g.push(sv("g", { "class": tone(s.tone) }, [
+          sv("rect", { "class": "bx", x: X, y: 40, width: w, height: h, rx: 12 }), sv("text", { "class": "nm", x: X + w / 2, y: 70, text: s.name }), wire
+        ].concat((s.lines || []).map(function (t, k) { return sv("text", { x: X + w / 2, y: y0 + k * 22, text: t }); }))));
+        if (i < n - 1) {
+          var a0 = X + w + 4, a1 = x(i + 1) - 6, c = (a0 + a1) / 2, back = (f.back || [])[i], y = back ? 92 : 118;
+          arrow("M" + a0 + " " + y + "H" + a1); label(c, y - 10, f.forward[i]);
+          if (back) { arrow("M" + (a1 + 2) + " 150H" + (a0 + 2)); label(c, 170 + (String(back).split("\n").length - 1) * 17, back); }
+        }
+      });
+      if (f.loop) {
+        var e = x(n - 1) + w / 2, s0 = x(0) + w / 2, wd = f.loop.length * 14 + 24;
+        arrow("M" + e + " 200V240H" + s0 + "V202");
+        g.push(sv("rect", { "class": "bgk", x: 400 - wd / 2, y: 228, width: wd, height: 24 })); label(400, 245, f.loop);
+      }
+      return el("div", { "class": "fig" }, [sv("svg", { viewBox: "0 20 800 " + (f.loop ? 240 : 190), role: "img", "aria-label": f.title }, [
+        sv("defs", null, [sv("marker", { id: "a", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, [sv("path", { "class": "hd", d: "M0 0L10 5L0 10z" })])])
+      ].concat(g))]);
+    },
+    // 장면: 시간 순서로 보이는 화면이나 상황 3~5개
+    scenes: function (f) {
+      return el("div", { "class": "strip", style: "--n:" + f.scenes.length }, f.scenes.map(function (s) {
+        return el("div", { "class": "cut " + tone(s.tone) }, [el("b", { text: s.time }), s.state ? el("em", { text: s.state }) : null, el("div", { "class": "scr", text: s.screen }), s.note ? el("span", { text: s.note }) : null]);
+      }));
+    },
+    // 목록 비교: 순위나 처리 순서가 있는 목록 1~2개. mark 는 예시에서 따라가는 대상이다
+    ranks: function (f) {
+      return el("div", { "class": "two" + (f.panels.length === 1 ? " one" : "") }, f.panels.map(function (p) {
+        return el("div", { "class": "pn" }, [el("h3", { text: p.title, "class": p.tone ? tone(p.tone) : null }), p.desc ? el("p", { "class": "ds", text: p.desc }) : null,
+          el("ol", { "class": "rk" }, p.rows.map(function (r) { return el("li", { "class": r.mark ? "ok" : null }, [el("span", { text: r.order }), el("b", { text: r.name }), r.note ? el("small", { text: r.note }) : null]); }))]);
+      }));
+    },
+    // 표: 계산 과정이나 항목별 비교
+    table: function (f) {
+      return table(f.head, f.rows.map(function (r) { return el("tr", { "class": r.mark ? "ok" : null }, r.cells.map(function (x) { return el("td", { text: x }); })); }));
+    },
+    // 막대: 시간 · 메모리 · 비용 같은 값의 크기 비교
+    bars: function (f) {
+      var max = Math.max.apply(null, f.items.map(function (i) { return i.value; }));
+      return el("div", { "class": "bars" }, f.items.map(function (i) {
+        return el("div", { "class": "bar " + tone(i.tone) }, [el("b", { text: i.label }),
+          el("div", { "class": "trk" }, [el("i", { style: "width:" + (max ? i.value / max * 100 : 0) + "%" }), el("span", { text: i.display })]), i.note ? el("small", { text: i.note }) : null]);
+      }));
+    },
+    // 주고받기: 2~4 참여자가 시간 순서로 주고받는 요청과 응답
+    sequence: function (f) {
+      var n = f.actors.length, sp = 800 / n, step = 50, H = 70 + f.messages.length * step + 14, g = [];
+      function cx(i) { return sp * (i + .5); }
+      f.actors.forEach(function (a, i) {
+        g.push(sv("path", { "class": "life", d: "M" + cx(i) + " 44V" + H }));
+        g.push(sv("rect", { "class": "act", x: cx(i) - Math.min(80, sp / 2 - 6), y: 6, width: Math.min(160, sp - 12), height: 38, rx: 8 }), sv("text", { x: cx(i), y: 30, text: a }));
+      });
+      f.messages.forEach(function (m, k) {
+        var y = 92 + k * step, a = cx(m.from), b = cx(m.to), t = tone(m.tone), kids;
+        if (m.from === m.to) {
+          kids = [sv("rect", { "class": "self", x: a - sp / 2 + 8, y: y - 24, width: sp - 16, height: 32, rx: 6 }), sv("text", { x: a, y: y - 3, text: m.label })];
+        } else {
+          var d = b > a ? 1 : -1;
+          kids = [sv("path", { "class": "msg", d: "M" + (a + 4 * d) + " " + y + "H" + (b - 11 * d) }), sv("path", { "class": "mk", d: "M" + (b - 3 * d) + " " + y + "l" + (-10 * d) + " -5v10z" }), sv("text", { x: (a + b) / 2, y: y - 9, text: m.label })];
+        }
+        g.push(sv("g", { "class": t }, kids));
+      });
+      return el("div", { "class": "fig" }, [sv("svg", { "class": "sq", viewBox: "0 0 800 " + H, role: "img", "aria-label": f.title }, g)]);
+    }
+  };
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+  var c = (data.concepts || [])[0] || {}, v = c.visual || null;
+
+  // 머리: 주제 이름과 세 문장(무엇 · 왜 · 언제)
+  app.appendChild(el("header", null, [
+    el("p", { "class": "day" }, [document.createTextNode(data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " · " + (c.area || "")), el("a", { href: "../index.html", text: "지식 노트 색인 →" })]),
+    el("h1", { text: v ? v.name : c.title }), rich("p", v ? v.lead : c.oneLine, v ? "lead" : "ans"),
+    v ? el("dl", { "class": "sum" }, [["무엇인가", v.summary.what], ["왜 필요한가", v.summary.why], ["언제 쓰는가", v.summary.when]].map(function (r) { return el("div", null, [el("dt", { text: r[0] }), rich("dd", r[1])]); })) : null
+  ]));
+
+  if (v) {
+    app.appendChild(section("예시 하나로 따라가기", v.example.caption, [el("div", { "class": "ex", style: "--n:" + v.example.items.length }, v.example.items.map(function (x) {
+      return el("div", { "class": x.tone ? tone(x.tone) : null }, [el("small", { text: x.label }), el("b", { text: x.text })]);
+    }))]));
+    v.figures.forEach(function (f, i) { app.appendChild(section((i + 1) + "단계. " + f.title, f.caption, [FIG[f.type](f), f.note ? rich("p", f.note, "after") : null])); });
+    app.appendChild(section("기억할 한 가지", null, [rich("p", v.takeaway)], "take"));
+    app.appendChild(section("확인 문제", null, [el("p", { text: v.quiz.question }), el("details", null, [el("summary", { text: "답 보기" }), rich("p", v.quiz.answer)])], "quiz"));
+  }
+
+  // 설정 표: 개념을 이해한 뒤에 볼 내용이라 접어 둔다
+  var settings = v && v.settings ? fold("조정할 수 있는 값", [el("p", { text: v.settings.caption }), table(["무엇을 정하나", "기본값", "높이면", "낮추면"], v.settings.rows.map(function (r) {
+    return el("tr", null, [
+      el("td", null, [document.createTextNode(r.name), r.key ? el("small", { text: r.key }) : null]),
+      el("td", null, [document.createTextNode(r.default || "정해진 값 없음"), r.note ? el("small", { text: r.note }) : null]),
+      el("td", { text: r.up }), el("td", { text: r.down })]);
+  }))]) : null;
+
+  // 자세한 글: 그림이 있는 노트는 접어 둔다
+  app.appendChild(section("더 알고 싶을 때", v ? "누르면 펼쳐집니다." : null, (c.sections || []).map(function (s) {
+    var kids = paras(s.body);
+    if (s.code && s.code.text) kids.push(el("pre", { text: s.code.text }), el("p", { "class": "note", text: s.code.note }));
+    return fold(s.heading, kids, !v);
+  }).concat([
+    settings,
+    fold("용어 풀이", [el("dl", null, [].concat.apply([], (c.glossary || []).map(function (g) { return [el("dt", { text: g.term }), el("dd", { text: g.meaning })]; })))]),
+    fold("더 읽을 자료", [links(c.sources)])
+  ])));
+
+  // 소식: 제목 한 줄, 누르면 해설
+  var news = (data.domain || []).concat(data.tech || []);
+  app.appendChild(section("기술 소식 " + news.length + "건", news.length ? "누르면 해설이 펼쳐집니다." : "대상 기간 새 소식이 없습니다.", news.map(function (t) {
+    var p = rich("p", "**확인할 점** " + (t.impact || "")), m = el("p", { "class": "note", text: (t.area || t.kind || "") + " · " + (t.date || "날짜 미확인") + " " });
+    if (t.reported) m.appendChild(el("span", { "class": "badge", text: "보도" }));
+    return fold(t.title, paras(t.detail).concat([p, m, links(t.sources)]));
+  })));
+
+  var ck = (data.checked || {}).tech || [];
+  app.appendChild(el("footer", { "class": "note" }, [
+    el("p", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") + (data.generatedAt ? " · 작성 " + data.generatedAt : "") }),
+    ck.length ? el("p", { text: "확인한 출처: " + ck.join(" · ") }) : null
+  ]));
+})();
+</script>
+</body>
+</html>
