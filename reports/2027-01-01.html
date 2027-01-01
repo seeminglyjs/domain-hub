@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지식 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 배치: 주제 이름과 세 문장 → 예시 → 예시를 이어 가는 단계 그림 2~4장 → 기억할 한 가지 → 확인 문제 → 접어 둔 글 · 설정 표 → 접어 둔 소식(사용자 확정 2026-12-29) */
+:root{--bg:#f7f6f3;--sf:#fff;--fg:#1c1b19;--mu:#615f59;--ln:#e4e1da;--ch:#efede8;--tech:#5a4bc2;--ok:#1f7a4d;--okb:#e6f3eb;--bad:#b93a32;--badb:#fbeae8;--mid:#8a5b00;--midb:#fdf1d8;--info:#2f5fb3;--infob:#e8eefa;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#131416;--sf:#1b1c1f;--fg:#e9e7e2;--mu:#a09d96;--ln:#34353a;--ch:#26272b;--tech:#a99cff;--ok:#6fd3a0;--okb:#17302a;--bad:#ff938a;--badb:#3a1f1e;--mid:#f2cf7a;--midb:#3a2f12;--info:#8fb0ff;--infob:#1d2840;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 "IBM Plex Sans KR","Malgun Gothic",sans-serif;padding:0 16px;word-break:keep-all}
+main{max-width:900px;margin:0 auto;padding:36px 0 64px;display:grid;gap:40px}main>*{min-width:0}p{margin:0}a{color:var(--tech)}
+.day{color:var(--mu);font-size:14px}h1{margin:6px 0 12px;font-size:clamp(26px,5vw,38px);line-height:1.3;letter-spacing:-.02em;text-wrap:balance}.ans{font-size:18px}.ans b{color:var(--tech)}
+h2{margin:0 0 4px;font-size:21px;line-height:1.4}.sub{color:var(--mu);font-size:14px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pn{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;display:grid;gap:14px;align-content:start}.pn h3{margin:0;font-size:16px}
+.snap{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;align-items:center}.snap b{font-size:14px}.snap span{grid-column:2;font-size:14px;color:var(--mu)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}.dots i{aspect-ratio:1;border-radius:3px;background:var(--ch);border:1px solid var(--ln)}.dots .on{background:var(--k);border-color:var(--k)}
+.res{padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}.res{background:var(--b);color:var(--k)}
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px;overflow-x:auto}svg{display:block;width:100%;min-width:680px}svg text{text-anchor:middle;fill:var(--fg);font-size:14px}
+.bx{fill:var(--b);stroke:var(--k);stroke-width:1.5}.nm{font-size:17px!important;font-weight:700;fill:var(--k)!important}.nd{fill:var(--sf);stroke:var(--k);stroke-width:2}.wr{fill:none;stroke:var(--k);stroke-width:3;stroke-linecap:round}
+.ok{--k:var(--ok);--b:var(--okb)}.bad{--k:var(--bad);--b:var(--badb)}.mid{--k:var(--mid);--b:var(--midb)}.info{--k:var(--info);--b:var(--infob)}.ar path{fill:none;stroke:var(--mu);stroke-width:1.8;marker-end:url(#a)}.hd{fill:var(--mu)}.lb text{font-size:13px;font-weight:600}.bgk{fill:var(--sf)}
+.strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px}.cut{background:var(--sf);border:1px solid var(--ln);border-top:6px solid var(--k);border-radius:10px;padding:12px 14px;display:grid;gap:8px;align-content:start;font-size:14px}.cut b{font-size:15px}.cut em{font-style:normal;color:var(--k);font-weight:600}
+.scr{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--bg);line-height:1.5;min-height:64px}
+.tb{overflow-x:auto}table{width:100%;min-width:640px;border-collapse:collapse;background:var(--sf);font-size:15px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--ln);vertical-align:top}th{font-size:13px;color:var(--mu)}td small{display:block;color:var(--mu);font-size:12.5px}
+details{border-bottom:1px solid var(--ln)}summary{cursor:pointer;padding:12px 2px;font-weight:600}.txt{padding:0 2px 18px 18px;display:grid;gap:10px;max-width:70ch}.txt dl{margin:0}.txt dt{font-weight:600}.txt dd{margin:0 0 6px}code,pre{font-family:Consolas,monospace;font-size:14px;background:var(--ch);border-radius:4px}code{padding:1px 5px}pre{padding:12px;overflow-x:auto;margin:0}.note{font-size:13px;color:var(--mu)}
+.quiz{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px}.quiz details{border:0}
+@media(max-width:720px){.two{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}}
+.day a{margin-left:10px}.one{grid-template-columns:1fr}
+.bars{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px 20px;display:grid;gap:14px}.bar{display:grid;grid-template-columns:minmax(90px,200px) 1fr;gap:2px 14px;align-items:center;font-size:15px}.bar b{font-weight:600}.trk{display:flex;align-items:center;gap:10px;min-width:0}.trk i{height:22px;min-width:3px;border-radius:4px;background:var(--k);flex:0 1 auto}.trk span{white-space:nowrap;font-weight:600}.bar small{grid-column:2;color:var(--mu);font-size:13.5px}
+.act{fill:var(--infob);stroke:var(--info);stroke-width:1.5}.life{stroke:var(--ln);stroke-width:2;stroke-dasharray:4 5}.msg{fill:none;stroke:var(--k);stroke-width:2.2}.mk{fill:var(--k)}.sq text{font-weight:600}.self{fill:var(--b);stroke:var(--k);stroke-width:1.3}
+.badge{font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--midb);color:var(--mid)}
+.lead{font-size:18px;color:var(--mu)}
+.sum{margin:20px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px 20px}.sum div{display:grid;grid-template-columns:104px 1fr;gap:4px 16px;padding:12px 0}.sum div+div{border-top:1px solid var(--ln)}.sum dt{font-weight:600;color:var(--tech)}.sum dd{margin:0}
+.ex{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px}.ex div{border:1px solid var(--ln);border-radius:12px;padding:14px 18px;background:var(--sf)}.ex .ok,.ex .bad,.ex .mid,.ex .info{background:var(--b);border-color:var(--k)}.ex small{display:block;color:var(--mu);font-size:13.5px}.ex b{font-size:17px}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rk li{display:grid;grid-template-columns:64px 1fr;gap:0 10px;padding:9px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}.rk li b{font-weight:600}.rk li small{grid-column:2;color:var(--mu);font-size:13.5px}.rk .ok{background:var(--b);border-color:var(--k)}.rk .ok b{color:var(--k)}.pn .ds{font-size:14.5px;color:var(--mu);margin-top:-8px}.pn h3.ok,.pn h3.bad,.pn h3.mid,.pn h3.info{color:var(--k)}
+tr.ok td{background:var(--b)}tr.ok td:first-child,tr.ok td:last-child{font-weight:600;color:var(--k)}.after{margin-top:12px;font-size:15px}
+.take{border:1px solid var(--tech);border-radius:12px;padding:18px 20px;background:var(--sf)}.take h2{color:var(--tech)}
+@media(max-width:720px){.ex{grid-template-columns:1fr}.sum div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="app"><p>보고서 데이터가 없습니다.</p></main>
+
+<!-- 렌더 스크립트는 아래 JSON 한 덩어리만 바꿔 넣는다. -->
+<script id="digest-data" type="application/json">{"date": "2027-01-01", "weekday": "금", "range": {"from": "12-31 10:00", "to": "01-01 10:00"}, "generatedAt": null, "concepts": [{"track": "tech", "area": "서버", "title": "임시 포트 고갈(Ephemeral Port Exhaustion)과 TIME_WAIT: 외부 API 를 부를 때마다 새로 연결하면 포트가 바닥나는 이유", "oneLine": "다른 서버를 부를 때마다 연결을 새로 만들면, 이미 끝난 연결이 번호를 1분씩 붙잡고 있어서 어느 순간 새 연결을 만들지 못합니다.", "related": null, "sections": [{"heading": "왜 필요한가", "body": "예약 서비스에 사람이 몰리는 저녁, 결제 요청이 갑자기 실패하기 시작합니다. 결제 업체는 정상이고, 예약 서버의 CPU 와 메모리도 여유가 있습니다. 로그에는 \"Cannot assign requested address\"라는 낯선 오류만 반복됩니다.\n이 오류는 상대 서버가 거절했다는 뜻이 아닙니다. 예약 서버가 연결에 붙일 자기 쪽 번호를 구하지 못해, 요청을 보내 보지도 못했다는 뜻입니다.\n이 번호를 임시 포트(Ephemeral Port, 서버가 밖으로 연결할 때 운영체제가 잠깐 빌려주는 번호)라고 합니다. 리눅스 기본 설정에서는 약 2만 8천 개입니다. 넉넉해 보이지만, 연결이 끝난 뒤에도 번호가 바로 돌아오지 않기 때문에 초당 수백 건의 호출로도 모두 쓸 수 있습니다."}, {"heading": "동작 원리", "body": "물품 보관함을 떠올리면 쉽습니다. 짐을 꺼낸 뒤에도 그 칸을 1분 동안 잠가 두는 보관함이라면, 쓰는 사람이 많지 않아도 빈칸이 금방 없어집니다. 다만 실제 포트는 목적지가 다르면 같은 번호를 함께 쓸 수 있다는 점이 보관함과 다릅니다.\nTCP(데이터를 순서대로 빠짐없이 전달하는 통신 규칙) 연결 하나는 네 가지 값으로 구분합니다. 출발지 주소 · 출발지 포트 · 목적지 주소 · 목적지 포트입니다. 같은 서버가 같은 결제 주소로 연결하면 세 값이 고정됩니다. 바꿀 수 있는 값은 출발지 포트뿐이므로, 포트 수가 곧 연결 수의 한도가 됩니다.\n연결을 먼저 끊은 쪽은 TIME_WAIT(끝난 연결을 잠시 기억해 두는 상태)에 들어갑니다. 여기에는 두 가지 이유가 있습니다. 첫째, 네트워크에서 늦게 도착한 옛 데이터가 같은 번호를 쓰는 새 연결에 섞이지 않게 합니다. 둘째, 마지막 확인 신호가 사라졌을 때 상대도 연결을 제대로 끝낼 수 있게 합니다.\n리눅스에서 이 시간은 60초로 커널 코드에 고정되어 있습니다. 기본 포트 범위는 32768번부터 60999번까지이며 모두 28,232개입니다. 28,232개를 60초로 나누면 약 470입니다. 같은 목적지로 새 연결을 초당 약 470개 넘게 계속 만들면 포트가 바닥난다는 뜻입니다.\nTIME_WAIT 이 많다고 메모리가 크게 줄지는 않습니다. 리눅스 네트워크를 분석한 Vincent Bernat 의 글은 밖으로 나간 연결 4만 개가 TIME_WAIT 이어도 10MB 남짓이라고 계산합니다. 부족해지는 것은 메모리가 아니라 번호입니다."}, {"heading": "예시 장면", "body": "가상의 예약 서비스를 예로 듭니다. 숫자는 모두 예시입니다. 서버 한 대가 예약 1건마다 결제 API 를 한 번 부르고, 응답을 받으면 연결을 끊습니다.\n낮에는 초당 300건입니다. 1분 동안 만든 연결 18,000개가 TIME_WAIT 으로 남습니다. 1분이 지난 것부터 풀리므로 18,000개 근처에서 더 늘지 않고, 아무 문제가 없습니다.\n저녁에 초당 600건이 됩니다. 1분을 버티려면 36,000개가 필요한데 포트는 28,232개입니다. 약 47초 뒤에 빈 번호가 없어지고 결제 요청이 실패합니다. 47초 전까지는 모든 지표가 정상이었으므로 원인을 찾기 어렵습니다.\n개발자가 연결을 끊지 않고 다시 쓰도록 바꿉니다. 결제 응답이 0.1초 걸린다면 동시에 필요한 연결은 600 × 0.1 = 60개입니다. 같은 600건을 포트 약 60개로 처리합니다."}, {"heading": "실무에서 확인할 점", "body": "먼저 지금 상태를 봅니다. 리눅스에서 `ss -tan state time-wait` 명령을 실행하면 TIME_WAIT 연결이 목적지와 함께 나옵니다. 전체 수보다 같은 목적지 하나에 몇 개가 몰렸는지가 중요합니다.\nHTTP 클라이언트를 요청마다 새로 만들지 않는지 확인합니다. Spring 에서는 클라이언트를 한 번 만들어 Bean(Spring 이 만들어 두고 함께 쓰게 하는 객체)으로 공유해야 그 안의 연결도 다시 쓰입니다.\n목적지별 최대 연결 수(한 주소로 동시에 열어 둘 연결의 상한): 올리면 동시에 더 많이 부를 수 있고, 너무 올리면 상대 서버에 부담을 줍니다. Apache HttpClient 5(Java 용 HTTP 통신 라이브러리)의 연결 풀 소스에는 목적지별 5개, 전체 25개가 기본값으로 적혀 있습니다. 응답이 0.1초 걸리면 5개로는 초당 50건까지만 처리합니다.\nnginx(요청을 받아 뒤쪽 서버로 넘기는 웹 서버)도 뒤쪽 서버로 연결할 때 같은 문제를 겪습니다. 1.29.7 버전부터는 연결 재사용이 기본으로 켜져 있습니다. 그 이전 버전에서는 직접 설정해야 합니다.\n서버 여러 대가 NAT 게이트웨이(내부 서버들이 공인 주소를 함께 쓰며 밖으로 나가게 하는 장치)를 거치면 한도를 함께 씁니다. AWS 의 NAT 게이트웨이는 주소 하나로 같은 목적지에 동시에 55,000개까지 연결합니다. ErrorPortAllocation 지표가 0보다 크면 포트를 배정하지 못한 적이 있다는 뜻입니다."}, {"heading": "흔한 함정", "body": "첫째, 포트 범위만 넓히고 끝내는 경우입니다. 번호가 두 배가 되면 버티는 호출 수도 두 배가 될 뿐이고, 호출이 더 늘면 같은 장애가 다시 옵니다.\n둘째, tcp_fin_timeout 이라는 설정을 줄이는 경우입니다. 이름 때문에 TIME_WAIT 시간을 줄인다고 오해하기 쉽습니다. 실제로는 연결을 끊는 중간 단계의 대기 시간을 정하는 값이라 TIME_WAIT 은 그대로 60초입니다.\n셋째, 오래된 글을 보고 tcp_tw_recycle 을 켜려는 경우입니다. 이 설정은 같은 공유기 뒤에 있는 여러 사용자의 접속을 막는 문제가 있었고, 리눅스 4.12에서 삭제되었습니다.\n넷째, 연결을 재사용하게 바꾼 뒤 응답 본문을 끝까지 읽지 않거나 닫지 않는 경우입니다. 연결이 풀로 돌아오지 않아, 이번에는 풀의 빈 연결을 기다리다 시간 초과가 납니다."}], "glossary": [{"term": "임시 포트(Ephemeral Port)", "meaning": "서버가 밖으로 연결할 때 운영체제가 자기 쪽에 잠깐 붙여 주는 번호입니다."}, {"term": "TIME_WAIT", "meaning": "연결을 먼저 끊은 쪽이 끝난 연결을 일정 시간 기억해 두는 TCP 상태이며, 리눅스에서는 60초입니다."}, {"term": "연결 풀(Connection Pool)", "meaning": "한 번 만든 연결을 끊지 않고 모아 두었다가 다음 요청에 다시 쓰는 저장소입니다."}, {"term": "EADDRNOTAVAIL", "meaning": "쓸 수 있는 임시 포트가 남지 않았을 때 연결 시도가 돌려받는 리눅스 오류 이름입니다."}, {"term": "NAT 게이트웨이(NAT Gateway)", "meaning": "내부 서버 여러 대가 공인 주소를 함께 쓰며 인터넷으로 나가게 해 주는 장치입니다."}, {"term": "ss", "meaning": "리눅스에서 현재 네트워크 연결과 그 상태를 보여 주는 명령입니다."}], "sources": [{"label": "Linux 커널 문서: IP Sysctl", "url": "https://www.kernel.org/doc/Documentation/networking/ip-sysctl.txt"}, {"label": "Vincent Bernat: Coping with the TCP TIME-WAIT state", "url": "https://vincent.bernat.ch/en/blog/2014-tcp-time-wait-state-linux"}, {"label": "Cloudflare 블로그: 임시 포트 고갈과 오래 유지하는 연결", "url": "https://blog.cloudflare.com/how-to-stop-running-out-of-ephemeral-ports-and-start-to-love-long-lived-connections/"}, {"label": "Linux 매뉴얼: connect(2)", "url": "https://man7.org/linux/man-pages/man2/connect.2.html"}, {"label": "nginx 문서: upstream 모듈", "url": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html"}, {"label": "AWS 문서: NAT 게이트웨이 기본", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"}, {"label": "AWS 문서: NAT 게이트웨이 지표", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/metrics-dimensions-nat-gateway.html"}, {"label": "Apache HttpClient 5 연결 풀 소스", "url": "https://raw.githubusercontent.com/apache/httpcomponents-client/master/httpclient5/src/main/java/org/apache/hc/client5/http/impl/io/PoolingHttpClientConnectionManager.java"}], "visual": {"name": "임시 포트 고갈(Ephemeral Port Exhaustion)", "lead": "서버가 밖으로 연결할 때 쓰는 번호가 모두 사용 중이라 새 연결을 못 만드는 상태입니다.", "summary": {"what": "끝난 연결도 번호를 60초 동안 붙잡아 두어 빈 번호가 점점 줄어듭니다.", "why": "번호가 바닥나면 상대 서버가 멀쩡해도 요청을 보내지 못하고 실패합니다.", "when": "결제 · 알림 같은 외부 API 를 초당 수백 번 부르는 서비스에서 확인합니다."}, "example": {"caption": "예약 1건마다 결제 API 를 한 번 부르는 예약 서버 한 대입니다. 호출 수와 응답 시간은 예시 수치입니다.", "items": [{"label": "낮", "text": "결제 호출이 초당 300건이고 모두 성공합니다.", "tone": "ok"}, {"label": "저녁", "text": "초당 600건이 되자 약 47초 뒤부터 결제 호출이 실패합니다.", "tone": "bad"}, {"label": "되어야 하는 일", "text": "초당 600건도 실패 없이 결제되어야 합니다. 결제 응답은 0.1초 걸립니다.", "tone": "info"}]}, "figures": [{"type": "sequence", "title": "결제 호출 한 번이 끝나도 번호는 60초 동안 돌아오지 않습니다", "caption": "위에서 아래로 시간이 흐릅니다. 40001번은 운영체제가 이 연결에 빌려준 번호(포트)의 예입니다.", "note": "늦게 도착한 옛 데이터가 새 연결에 섞이지 않도록, 연결을 먼저 끊은 쪽이 번호를 60초 동안 비워 둡니다. 이 상태의 이름이 TIME_WAIT 입니다.", "actors": ["예약 서버", "결제 API"], "messages": [{"from": 0, "to": 1, "label": "40001번으로 연결", "tone": "info"}, {"from": 0, "to": 1, "label": "결제 요청", "tone": "info"}, {"from": 1, "to": 0, "label": "결제 완료 (0.1초)", "tone": "ok"}, {"from": 0, "to": 1, "label": "연결 끊기", "tone": "info"}, {"from": 0, "to": 0, "label": "40001번 60초 잠김", "tone": "bad"}]}, {"type": "fill", "title": "저녁에는 잠긴 번호가 풀리기 전에 빈 번호가 먼저 없어집니다", "caption": "칸 하나가 번호 500개입니다. 리눅스 기본 설정에서 같은 결제 주소로 쓸 수 있는 번호는 모두 28,232개입니다.", "note": "낮에는 60초가 지나면 새로 잠기는 수와 풀리는 수가 같아져 18,000개에서 멈춥니다. 저녁에는 60초 동안 36,000개가 필요하므로 28,232 ÷ 600, 약 47초에 바닥납니다.", "unit": 500, "total": 28232, "panels": [{"title": "낮: 초당 300건", "steps": [{"label": "10초", "value": 3000, "tone": "ok", "note": "3,000개 잠김"}, {"label": "30초", "value": 9000, "tone": "ok", "note": "9,000개 잠김"}, {"label": "60초", "value": 18000, "tone": "ok", "note": "18,000개 잠김"}], "result": "18,000개에서 유지, 모두 성공", "resultTone": "ok"}, {"title": "저녁: 초당 600건", "steps": [{"label": "10초", "value": 6000, "tone": "ok", "note": "6,000개 잠김"}, {"label": "30초", "value": 18000, "tone": "mid", "note": "18,000개 잠김"}, {"label": "47초", "value": 28232, "tone": "bad", "note": "빈 번호 없음"}], "result": "새 연결 실패, 결제 오류", "resultTone": "bad"}]}, {"type": "table", "title": "연결을 끊지 않고 다시 쓰면 같은 600건을 번호 60개로 처리합니다", "caption": "저녁 초당 600건을 두 방식으로 계산한 표입니다. 강조한 줄의 수를 28,232개와 비교합니다.", "note": "응답이 0.1초면 연결 하나가 1초에 10건을 처리합니다. 그래서 600건에는 60개면 됩니다. 연결을 끊지 않으므로 60초씩 잠기는 번호도 거의 생기지 않습니다.", "head": ["항목", "매번 새로 연결", "연결 재사용"], "rows": [{"cells": ["초당 결제 호출", "600건", "600건"], "mark": false}, {"cells": ["번호 계산", "600건 × 60초", "600건 × 0.1초"], "mark": false}, {"cells": ["필요한 번호", "36,000개", "60개"], "mark": true}, {"cells": ["결과", "47초 뒤 실패", "모두 성공"], "mark": false}]}], "takeaway": "포트 고갈은 **연결을 많이 써서가 아니라 너무 자주 새로 만들어서** 생깁니다. 다만 응답이 아주 느려 동시에 열린 연결 자체가 수만 개라면 재사용만으로는 해결되지 않습니다.", "settings": {"caption": "연결 재사용을 먼저 확인하고, 포트 범위는 그다음에 봅니다.", "rows": [{"name": "목적지별 최대 연결 수", "key": "setDefaultMaxPerRoute", "default": "5", "note": "Apache HttpClient 5 연결 풀 소스 기준입니다.", "up": "동시에 더 많이 호출하지만 상대 서버의 부담이 커집니다.", "down": "상대 서버는 편해지지만 빈 연결을 기다리는 시간이 늘어납니다."}, {"name": "nginx 가 보관할 유휴 연결 수", "key": "keepalive", "default": "32", "note": "작업 프로세스마다 적용되며 1.29.7부터 기본으로 켜집니다.", "up": "재사용이 늘지만 뒤쪽 서버가 열린 연결을 더 많이 유지합니다.", "down": "뒤쪽 서버의 연결은 줄지만 새 연결을 더 자주 만듭니다."}, {"name": "임시 포트 범위", "key": "net.ipv4.ip_local_port_range", "default": "32768 60999", "note": "서버 프로그램이 쓰는 포트와 겹치지 않게 정합니다.", "up": "범위를 넓히면 바닥나는 시점이 늦어지지만 다른 프로그램의 포트와 겹칠 수 있습니다.", "down": "범위를 좁히면 겹칠 위험은 줄지만 더 빨리 바닥납니다."}]}, "quiz": {"question": "예약 서버가 초당 400건을 처리합니다. 예약 1건마다 같은 결제 주소를 두 번 부르고, 부를 때마다 새로 연결한 뒤 먼저 끊습니다. 포트 28,232개로 버틸 수 있습니까?", "answer": "버티지 못합니다. 새 연결이 초당 800개이므로 60초 동안 48,000개가 필요하고, 28,232 ÷ 800, 약 35초 뒤에 바닥납니다."}}}], "tech": [{"area": "프론트", "title": "Nuxt 4.7 이 나왔고, 한 사용자의 페이지 데이터가 다른 사용자에게 보일 수 있는 캐시 문제를 고쳤습니다.", "detail": "Nuxt 는 Vue(화면을 만드는 JavaScript 라이브러리)로 웹 서비스를 만들 때 쓰는 프레임워크입니다. InfoQ 가 12월 31일 4.7 버전을 소개했고, 공식 글은 보안 문제 3건을 고쳤다고 밝혔습니다.\n가장 눈여겨볼 문제는 페이지 데이터를 담은 _payload.json 파일의 캐시입니다. 여러 주소를 한꺼번에 캐시하는 규칙과 특정 페이지만 따로 정한 규칙을 함께 쓰면, 이 파일에는 넓은 규칙만 적용되었습니다. 업그레이드 전에는 캐시하지 않기로 한 페이지의 데이터가 저장되어 다른 사용자에게 전달될 수 있었고, 업그레이드 뒤에는 이 문제가 고쳐집니다.\n성능도 달라졌습니다. 공식 측정에서 기본 앱의 서버 처리량은 초당 245건에서 292건으로 늘었고, 서버 출력물은 2.17MB에서 1.23MB로 줄었습니다. Nuxt 로 로그인 사용자별 화면을 캐시하는 서비스에 특히 중요한 소식입니다.", "impact": "Nuxt 를 쓰는 서비스라면 4.7로 올린 뒤 CDN(사용자 가까운 곳에 파일을 저장해 두는 서버망)에 남아 있는 _payload.json 도 비워야 합니다.", "date": "2026-12-31", "reported": false, "sources": [{"label": "Nuxt 공식 블로그", "url": "https://nuxt.com/blog/v4-7"}, {"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/"}]}, {"area": "데이터·DB", "title": "DBTrail 이 PostgreSQL 을 지원해, 무거운 통계 조회를 운영 DB 대신 파일 복제본에서 실행할 수 있게 되었습니다.", "detail": "DBTrail 은 운영 DB 의 데이터를 따로 복제해 두고 통계 · 보고서 조회를 대신 처리하는 오픈소스 도구입니다. 12월 31일 InfoQ 가 PostgreSQL 지원이 추가되었다고 소개했습니다.\n논리 복제(Logical Replication, 바뀐 행의 내용을 다른 곳으로 계속 보내는 기능)로 변경을 받아 Parquet(열 단위로 저장해 집계가 빠른 파일 형식) 파일에 적습니다. 조회는 DuckDB(프로그램 안에서 바로 실행되는 분석용 DB)가 처리합니다.\n도입 전에는 월별 집계가 운영 DB 나 그 복제 서버의 자원을 쓰고, 도입 뒤에는 같은 조회가 파일 복제본에서 실행됩니다. 소개된 시험에서는 분석 쿼리 22개가 같은 크기의 PostgreSQL 복제 서버보다 10.5배 빨랐습니다. 복제 지연은 보통 약 5초였습니다. 공식 인증을 받은 성능 결과는 아닙니다.", "impact": "도입을 검토한다면 wal_level 을 logical 로 바꿀 때 DB 재시작이 필요하다는 점과, 도구가 멈추면 변경 기록(WAL)이 지워지지 않아 디스크가 찰 수 있다는 점을 먼저 확인합니다.", "date": "2026-12-31", "reported": false, "sources": [{"label": "InfoQ", "url": "https://www.infoq.com/news/2026/12/dbtrail-postgresql-analytics/"}]}, {"area": "인프라·보안", "title": "Kubernetes 1.38 에서 서버를 비우는 작업이 진행 중인지 끝났는지를 노드 상태로 확인하는 알파 기능이 들어갔습니다.", "detail": "Kubernetes 는 컨테이너를 여러 서버에 나눠 띄우고 관리하는 도구입니다. 서버(노드)를 점검하기 전에는 kubectl drain 명령으로 그 위의 컨테이너를 다른 서버로 옮깁니다.\n지금까지는 이 작업의 진행 상황이 명령을 실행한 사람의 화면에만 나왔습니다. 다른 자동화 도구는 비우기가 끝났는지 알 방법이 없었습니다. 새 기능은 노드 상태에 DrainInProgress(비우는 중)와 Drained(비우기 완료)를 기록합니다.\n켜기 전에는 점검 도구가 완료 시점을 추측해야 했고, 켠 뒤에는 노드 상태를 읽어 확인할 수 있습니다. 서버 점검이나 교체를 자동화한 팀에 쓸모가 있습니다.", "impact": "환경 변수 KUBECTL_DRAIN_NODE_CONDITIONS=true 로 직접 켜야 하며, Drained 표시는 명령이 정한 기준을 채웠다는 뜻일 뿐 서버를 꺼도 된다는 보장은 아니므로 종료 조건으로 단독 사용하지 않습니다.", "date": "2026-12-31", "reported": false, "sources": [{"label": "Kubernetes 블로그", "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/"}]}], "checked": {"tech": ["spring.io/blog", "inside.java", "Next.js 블로그", "React 블로그", "postgresql.org 뉴스", "AWS What's New", "InfoQ", "Hacker News", "GeekNews", "Cloudflare 블로그", "Kubernetes 블로그", "oss-security", "토스 · 우아한형제들 · 카카오 기술 블로그", "Node.js 블로그"]}}</script>
+
+<script>
+(function () {
+  var data;
+  try { data = JSON.parse(document.getElementById("digest-data").textContent || "{}"); } catch (e) { data = {}; }
+  if (!data || !data.date) return;
+  var NS = "http://www.w3.org/2000/svg";
+  var TONES = { ok: 1, bad: 1, mid: 1, info: 1 };
+
+  function add(n, attrs, kids) {
+    for (var k in attrs || {}) {
+      if (attrs[k] == null) continue;
+      if (k === "text") n.textContent = attrs[k];
+      else if (k === "style") n.style.cssText = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function el(tag, attrs, kids) { return add(document.createElement(tag), attrs, kids); }
+  function sv(tag, attrs, kids) { return add(document.createElementNS(NS, tag), attrs, kids); }
+  function tone(t) { return TONES[t] ? t : "info"; }
+  // `이름` 은 코드, **글** 은 굵게 표시한다
+  function rich(tag, text, cls) {
+    var n = el(tag, { "class": cls });
+    String(text || "").split(/(`[^`]+`|\*\*[^*]+\*\*)/).forEach(function (p) {
+      if (/^`[^`]+`$/.test(p)) n.appendChild(el("code", { text: p.slice(1, -1) }));
+      else if (/^\*\*[^*]+\*\*$/.test(p)) n.appendChild(el("b", { text: p.slice(2, -2) }));
+      else if (p) n.appendChild(document.createTextNode(p));
+    });
+    return n;
+  }
+  function paras(text) {
+    return String(text || "").split("\n").filter(function (t) { return t.trim(); }).map(function (t) { return rich("p", t.trim()); });
+  }
+  function links(sources) {
+    var p = el("p", { "class": "note" });
+    (sources || []).filter(function (s) { return /^https?:\/\//i.test(s.url || ""); }).forEach(function (s, i) {
+      if (i) p.appendChild(document.createTextNode(" · "));
+      p.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.label || s.url }));
+    });
+    return p;
+  }
+  function fold(title, kids, open) {
+    var d = el("details", null, [el("summary", { text: title }), el("div", { "class": "txt" }, kids)]);
+    if (open) d.open = true;
+    return d;
+  }
+  function section(title, sub, kids, cls) {
+    return el("section", { "class": cls }, [el("h2", { text: title }), sub ? el("p", { "class": "sub", text: sub }) : null].concat(kids));
+  }
+
+  function table(head, rows) {
+    return el("div", { "class": "tb" }, [el("table", null, [el("tr", null, head.map(function (h) { return el("th", { text: h }); }))].concat(rows))]);
+  }
+
+  // ---------- 그림 종류 일곱 가지 ----------
+  var FIG = {
+    // 칸 채우기: 정해진 자리가 시간에 따라 차는 모습
+    fill: function (f) {
+      return el("div", { "class": "two" + (f.panels.length === 1 ? " one" : "") }, f.panels.map(function (p) {
+        return el("div", { "class": "pn" }, [el("h3", { text: p.title })].concat(p.steps.map(function (s) {
+          var cells = [], total = Math.round(f.total / f.unit), on = Math.round(s.value / f.unit);
+          for (var i = 0; i < total; i++) cells.push(el("i", { "class": i < on ? "on " + tone(s.tone) : null }));
+          return el("div", { "class": "snap" }, [el("b", { text: s.label }), el("div", { "class": "dots" }, cells), el("span", { text: s.note })]);
+        }), [p.result ? el("p", { "class": "res " + tone(p.resultTone), text: p.result }) : null]));
+      }));
+    },
+    // 상태 흐름: 왼쪽에서 오른쪽으로 2~4개 상태, 되돌아가는 화살표와 처음으로 가는 화살표는 선택
+    states: function (f) {
+      var n = f.nodes.length, gap = 110, w = (790 - gap * (n - 1)) / n, h = 156, g = [];
+      if (n === 4) { gap = 84; w = (790 - gap * 3) / 4; }
+      function x(i) { return 5 + i * (w + gap); }
+      function label(cx, y, text) {
+        String(text).split("\n").forEach(function (t, i, a) { g.push(sv("g", { "class": "lb" }, [sv("text", { x: cx, y: y - (a.length - 1 - i) * 17, text: t })])); });
+      }
+      function arrow(d) { g.push(sv("g", { "class": "ar" }, [sv("path", { d: d })])); }
+      f.nodes.forEach(function (s, i) {
+        var X = x(i), L = X + 24, R = X + w - 46, wire = null, y0 = s.wire ? 146 : 116;
+        if (s.wire) {
+          var mid = (L + 22 + R) / 2, a = { "class": "wr", d: "M" + (L + 22) + " 101H" + R };
+          if (s.wire === "open") a.d = "M" + (L + 22) + " 101H" + (mid - 19) + "L" + (mid + 11) + " 84M" + (mid + 21) + " 101H" + R;
+          if (s.wire === "dashed") a["stroke-dasharray"] = "5 7";
+          wire = sv("g", null, [sv("rect", { "class": "nd", x: L, y: 88, width: 22, height: 26, rx: 4 }), sv("rect", { "class": "nd", x: R, y: 88, width: 22, height: 26, rx: 4 }), sv("path", a)]);
+        }
+        g.push(sv("g", { "class": tone(s.tone) }, [
+          sv("rect", { "class": "bx", x: X, y: 40, width: w, height: h, rx: 12 }), sv("text", { "class": "nm", x: X + w / 2, y: 70, text: s.name }), wire
+        ].concat((s.lines || []).map(function (t, k) { return sv("text", { x: X + w / 2, y: y0 + k * 22, text: t }); }))));
+        if (i < n - 1) {
+          var a0 = X + w + 4, a1 = x(i + 1) - 6, c = (a0 + a1) / 2, back = (f.back || [])[i], y = back ? 92 : 118;
+          arrow("M" + a0 + " " + y + "H" + a1); label(c, y - 10, f.forward[i]);
+          if (back) { arrow("M" + (a1 + 2) + " 150H" + (a0 + 2)); label(c, 170 + (String(back).split("\n").length - 1) * 17, back); }
+        }
+      });
+      if (f.loop) {
+        var e = x(n - 1) + w / 2, s0 = x(0) + w / 2, wd = f.loop.length * 14 + 24;
+        arrow("M" + e + " 200V240H" + s0 + "V202");
+        g.push(sv("rect", { "class": "bgk", x: 400 - wd / 2, y: 228, width: wd, height: 24 })); label(400, 245, f.loop);
+      }
+      return el("div", { "class": "fig" }, [sv("svg", { viewBox: "0 20 800 " + (f.loop ? 240 : 190), role: "img", "aria-label": f.title }, [
+        sv("defs", null, [sv("marker", { id: "a", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" }, [sv("path", { "class": "hd", d: "M0 0L10 5L0 10z" })])])
+      ].concat(g))]);
+    },
+    // 장면: 시간 순서로 보이는 화면이나 상황 3~5개
+    scenes: function (f) {
+      return el("div", { "class": "strip", style: "--n:" + f.scenes.length }, f.scenes.map(function (s) {
+        return el("div", { "class": "cut " + tone(s.tone) }, [el("b", { text: s.time }), s.state ? el("em", { text: s.state }) : null, el("div", { "class": "scr", text: s.screen }), s.note ? el("span", { text: s.note }) : null]);
+      }));
+    },
+    // 목록 비교: 순위나 처리 순서가 있는 목록 1~2개. mark 는 예시에서 따라가는 대상이다
+    ranks: function (f) {
+      return el("div", { "class": "two" + (f.panels.length === 1 ? " one" : "") }, f.panels.map(function (p) {
+        return el("div", { "class": "pn" }, [el("h3", { text: p.title, "class": p.tone ? tone(p.tone) : null }), p.desc ? el("p", { "class": "ds", text: p.desc }) : null,
+          el("ol", { "class": "rk" }, p.rows.map(function (r) { return el("li", { "class": r.mark ? "ok" : null }, [el("span", { text: r.order }), el("b", { text: r.name }), r.note ? el("small", { text: r.note }) : null]); }))]);
+      }));
+    },
+    // 표: 계산 과정이나 항목별 비교
+    table: function (f) {
+      return table(f.head, f.rows.map(function (r) { return el("tr", { "class": r.mark ? "ok" : null }, r.cells.map(function (x) { return el("td", { text: x }); })); }));
+    },
+    // 막대: 시간 · 메모리 · 비용 같은 값의 크기 비교
+    bars: function (f) {
+      var max = Math.max.apply(null, f.items.map(function (i) { return i.value; }));
+      return el("div", { "class": "bars" }, f.items.map(function (i) {
+        return el("div", { "class": "bar " + tone(i.tone) }, [el("b", { text: i.label }),
+          el("div", { "class": "trk" }, [el("i", { style: "width:" + (max ? i.value / max * 100 : 0) + "%" }), el("span", { text: i.display })]), i.note ? el("small", { text: i.note }) : null]);
+      }));
+    },
+    // 주고받기: 2~4 참여자가 시간 순서로 주고받는 요청과 응답
+    sequence: function (f) {
+      var n = f.actors.length, sp = 800 / n, step = 50, H = 70 + f.messages.length * step + 14, g = [];
+      function cx(i) { return sp * (i + .5); }
+      f.actors.forEach(function (a, i) {
+        g.push(sv("path", { "class": "life", d: "M" + cx(i) + " 44V" + H }));
+        g.push(sv("rect", { "class": "act", x: cx(i) - Math.min(80, sp / 2 - 6), y: 6, width: Math.min(160, sp - 12), height: 38, rx: 8 }), sv("text", { x: cx(i), y: 30, text: a }));
+      });
+      f.messages.forEach(function (m, k) {
+        var y = 92 + k * step, a = cx(m.from), b = cx(m.to), t = tone(m.tone), kids;
+        if (m.from === m.to) {
+          kids = [sv("rect", { "class": "self", x: a - sp / 2 + 8, y: y - 24, width: sp - 16, height: 32, rx: 6 }), sv("text", { x: a, y: y - 3, text: m.label })];
+        } else {
+          var d = b > a ? 1 : -1;
+          kids = [sv("path", { "class": "msg", d: "M" + (a + 4 * d) + " " + y + "H" + (b - 11 * d) }), sv("path", { "class": "mk", d: "M" + (b - 3 * d) + " " + y + "l" + (-10 * d) + " -5v10z" }), sv("text", { x: (a + b) / 2, y: y - 9, text: m.label })];
+        }
+        g.push(sv("g", { "class": t }, kids));
+      });
+      return el("div", { "class": "fig" }, [sv("svg", { "class": "sq", viewBox: "0 0 800 " + H, role: "img", "aria-label": f.title }, g)]);
+    }
+  };
+
+  document.title = "지식 노트 " + data.date;
+  var app = document.getElementById("app");
+  app.textContent = "";
+  var c = (data.concepts || [])[0] || {}, v = c.visual || null;
+
+  // 머리: 주제 이름과 세 문장(무엇 · 왜 · 언제)
+  app.appendChild(el("header", null, [
+    el("p", { "class": "day" }, [document.createTextNode(data.date + (data.weekday ? " (" + data.weekday + ")" : "") + " · " + (c.area || "")), el("a", { href: "../index.html", text: "지식 노트 색인 →" })]),
+    el("h1", { text: v ? v.name : c.title }), rich("p", v ? v.lead : c.oneLine, v ? "lead" : "ans"),
+    v ? el("dl", { "class": "sum" }, [["무엇인가", v.summary.what], ["왜 필요한가", v.summary.why], ["언제 쓰는가", v.summary.when]].map(function (r) { return el("div", null, [el("dt", { text: r[0] }), rich("dd", r[1])]); })) : null
+  ]));
+
+  if (v) {
+    app.appendChild(section("예시 하나로 따라가기", v.example.caption, [el("div", { "class": "ex", style: "--n:" + v.example.items.length }, v.example.items.map(function (x) {
+      return el("div", { "class": x.tone ? tone(x.tone) : null }, [el("small", { text: x.label }), el("b", { text: x.text })]);
+    }))]));
+    v.figures.forEach(function (f, i) { app.appendChild(section((i + 1) + "단계. " + f.title, f.caption, [FIG[f.type](f), f.note ? rich("p", f.note, "after") : null])); });
+    app.appendChild(section("기억할 한 가지", null, [rich("p", v.takeaway)], "take"));
+    app.appendChild(section("확인 문제", null, [el("p", { text: v.quiz.question }), el("details", null, [el("summary", { text: "답 보기" }), rich("p", v.quiz.answer)])], "quiz"));
+  }
+
+  // 설정 표: 개념을 이해한 뒤에 볼 내용이라 접어 둔다
+  var settings = v && v.settings ? fold("조정할 수 있는 값", [el("p", { text: v.settings.caption }), table(["무엇을 정하나", "기본값", "높이면", "낮추면"], v.settings.rows.map(function (r) {
+    return el("tr", null, [
+      el("td", null, [document.createTextNode(r.name), r.key ? el("small", { text: r.key }) : null]),
+      el("td", null, [document.createTextNode(r.default || "정해진 값 없음"), r.note ? el("small", { text: r.note }) : null]),
+      el("td", { text: r.up }), el("td", { text: r.down })]);
+  }))]) : null;
+
+  // 자세한 글: 그림이 있는 노트는 접어 둔다
+  app.appendChild(section("더 알고 싶을 때", v ? "누르면 펼쳐집니다." : null, (c.sections || []).map(function (s) {
+    var kids = paras(s.body);
+    if (s.code && s.code.text) kids.push(el("pre", { text: s.code.text }), el("p", { "class": "note", text: s.code.note }));
+    return fold(s.heading, kids, !v);
+  }).concat([
+    settings,
+    fold("용어 풀이", [el("dl", null, [].concat.apply([], (c.glossary || []).map(function (g) { return [el("dt", { text: g.term }), el("dd", { text: g.meaning })]; })))]),
+    fold("더 읽을 자료", [links(c.sources)])
+  ])));
+
+  // 소식: 제목 한 줄, 누르면 해설
+  var news = (data.domain || []).concat(data.tech || []);
+  app.appendChild(section("기술 소식 " + news.length + "건", news.length ? "누르면 해설이 펼쳐집니다." : "대상 기간 새 소식이 없습니다.", news.map(function (t) {
+    var p = rich("p", "**확인할 점** " + (t.impact || "")), m = el("p", { "class": "note", text: (t.area || t.kind || "") + " · " + (t.date || "날짜 미확인") + " " });
+    if (t.reported) m.appendChild(el("span", { "class": "badge", text: "보도" }));
+    return fold(t.title, paras(t.detail).concat([p, m, links(t.sources)]));
+  })));
+
+  var ck = (data.checked || {}).tech || [];
+  app.appendChild(el("footer", { "class": "note" }, [
+    el("p", { text: "대상 기간 " + (data.range ? data.range.from + " ~ " + data.range.to : "미기재") + (data.generatedAt ? " · 작성 " + data.generatedAt : "") }),
+    ck.length ? el("p", { text: "확인한 출처: " + ck.join(" · ") }) : null
+  ]));
+})();
+</script>
+</body>
+</html>
